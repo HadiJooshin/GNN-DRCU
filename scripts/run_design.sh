@@ -8,7 +8,7 @@ set -u
 D=$1; shift
 BIN=/home/hadi/drcu/build/ispd19dr
 B=/home/hadi/drcu/DART/benchmarks/ispd/$D
-OUT=/home/hadi/drcu/run/nn_v1/$D
+OUT=${OUTDIR:-/home/hadi/drcu/run/nn_v1/$D}
 G=$B/$D.input.guide; [ -e $G ] || G=$B/$D.guide
 P=/home/hadi/drcu/nnproj
 [ -e "$OUT" ] && { echo "refusing: $OUT exists"; exit 2; }
@@ -33,6 +33,6 @@ printf "%s\t%s\t%s\t%s\t%s\tpeakGB=%s\t%s\t%s\n" "$D" "$START" "$END" "$RC" "$(c
 mkdir -p $P/results/runs/$D
 cp $OUT/$D.log $OUT/cmdline.txt $P/results/runs/$D/ 2>/dev/null
 cp $OUT/$D.solution.def.timing.csv $P/results/runs/$D/ 2>/dev/null
-gzip -c $OUT/$D.solution.def.census.csv > $P/results/runs/$D/census.csv.gz 2>/dev/null
+[ "$(head -2 $OUT/$D.solution.def.census.csv 2>/dev/null | wc -l)" -ge 2 ] && gzip -c $OUT/$D.solution.def.census.csv > $P/results/runs/$D/census.csv.gz
 echo "$D rc=$RC peak=${PEAK}G $START -> $END"
 exit $RC
