@@ -1,0 +1,229 @@
+[   0.000] ------------------------------------------------------------------------------ 
+[   0.000]                     ISPD 2019 - Detailed Routing Contest                       
+[   0.000]                              Team number : 15                                  
+[   0.000]                              Team name: Dr. CU                                 
+[   0.000]         Members: Gengjie Chen, Haocheng Li, Bentian Jiang, Jingsong Chen,      
+[   0.000]                  Evangeline F.Y. Young                                         
+[   0.000]         Affiliation: The Chinese University of Hong Kong                       
+[   0.000] ------------------------------------------------------------------------------ 
+[   0.000] Input .lef file   : /home/hadi/drcu/DART/benchmarks/ispd/ispd19_test9/ispd19_test9.input.lef
+[   0.000] Input .def file.  : /home/hadi/drcu/DART/benchmarks/ispd/ispd19_test9/ispd19_test9.input.def
+[   0.000] Input .guide file : /home/hadi/drcu/DART/benchmarks/ispd/ispd19_test9/ispd19_test9.input.guide
+[   0.000] # of threads      : 8
+[   0.000] Runtime limit (sec): 2000000000
+[   0.000] Output file name  : /home/hadi/drcu/run/nn_v1/ispd19_test9_pinsonly/ispd19_test9.solution.def
+[   0.000] multiNetVerbose   : HIGH
+[   0.000] dumpNetPinsFile   : /home/hadi/drcu/run/nn_v1/ispd19_test9_pinsonly/ispd19_test9.pins.csv
+[   0.000] exitAfterDumpNetPins: true
+[   0.000] dbVerbose         : MIDDLE
+[   0.001] 
+WARNING: Ignoring TRISTATE OUTPUT statement in pin ECK. Pin direction is replaced to OUTPUT [LEF CONTROL PARSER]
+[  18.666] 
+[  18.666] ################################################################
+[  18.666] Start initializing database
+[  18.666] 
+[  18.666] Die region (in DBU): [x: (0, 4012400), y: (0, 4301400)]
+[  18.666] 
+[  18.666] Init RouteGrid ...
+[  18.670] Warning in CutLayer: For VIA12_PG , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA12_2C_W , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA12_2C_CH , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA12_2C_E , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA12_2C_S , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA12_2C_CV , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA12_2C_N , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA23_PG , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA23_2C_W , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA23_2C_CH , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA23_2C_E , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA23_2C_S , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA23_2C_CV , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA23_2C_N , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA34_PG , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA34_2C_W , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA34_2C_CH , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA34_2C_E , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA34_2C_S , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA34_2C_CV , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA34_2C_N , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA45_PG , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA45_2C_W , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA45_2C_CH , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA45_2C_E , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA45_2C_S , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA45_2C_CV , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA45_2C_N , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA56_PG , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA56_2C_W , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA56_2C_CH , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA56_2C_E , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA56_2C_S , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA56_2C_CV , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA56_2C_N , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA67_PG , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA67_2C_W , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA67_2C_CH , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA67_2C_E , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA67_2C_S , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA67_2C_CV , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA67_2C_N , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA78_PG , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA78_2C_W , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA78_2C_CH , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA78_2C_E , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA78_2C_S , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA78_2C_CV , has not exactly one metal layer bound or more than one cut layer bound... 
+[  18.670] Warning in CutLayer: For VIA78_2C_N , has not exactly one metal layer bound or more than one cut layer bound... 
+[  20.937] Set unit vio cost with discount of 1 
+[  20.937] METAL LAYERS
+[  20.937] Metal1: dir=X, idx=0, tracks=(locs=100-4012300,pitch=200,#=20062), crossPts=(locs=100-4301300,#=21507), #grids=431473434)
+[  20.937] Metal2: dir=Y, idx=1, tracks=(locs=100-4301300,pitch=200,#=21507), crossPts=(locs=100-4012300,#=20062), #grids=431473434)
+[  20.937] Metal3: dir=X, idx=2, tracks=(locs=100-4012300,pitch=200,#=20062), crossPts=(locs=100-4301300,#=21507), #grids=431473434)
+[  20.937] Metal4: dir=Y, idx=3, tracks=(locs=100-4301300,pitch=200,#=21507), crossPts=(locs=100-4012300,#=20062), #grids=431473434)
+[  20.937] Metal5: dir=X, idx=4, tracks=(locs=100-4012300,pitch=200,#=20062), crossPts=(locs=100-4301300,#=28676), #grids=575297912)
+[  20.937] Metal6: dir=Y, idx=5, tracks=(locs=400-4301200,pitch=300,#=14337), crossPts=(locs=100-4012300,#=26749), #grids=383500413)
+[  20.937] Metal7: dir=X, idx=6, tracks=(locs=400-4012300,pitch=300,#=13374), crossPts=(locs=400-4301300,#=21506), #grids=287621244)
+[  20.937] Metal8: dir=Y, idx=7, tracks=(locs=500-4301300,pitch=400,#=10753), crossPts=(locs=400-4012300,#=20061), #grids=215715933)
+[  20.937] Metal9: dir=X, idx=8, tracks=(locs=500-4012100,pitch=400,#=10030), crossPts=(locs=500-4301300,#=10753), #grids=107852590)
+[  20.937] The total number of grid points is -999085468
+[  20.937] The total length of tracks is 632772926700 DBU 
+[  20.937] (Note: dir=Y means that each track is horizontal and has differnt Y)
+[  20.937] Metal layer design rules: 
+[  20.937] Metal1: width=100, paraSpace=(default=100, 0:[100, 100, 100, 100, 100], 200:[100, 120, 120, 120, 120], 560:[100, 200, 200, 200, 200], 940:[100, 200, 260, 260, 260], 1260:[100, 200, 260, 300, 300], 3000:[100, 200, 260, 300, 1000]), eolSpace=(120:120, ), minArea=46000
+[  20.937] Metal2: width=100, paraSpace=(default=100, 0:[100, 100, 100, 100, 100], 180:[100, 120, 120, 120, 120], 320:[100, 200, 200, 200, 200], 940:[100, 200, 260, 260, 260], 1260:[100, 200, 260, 300, 300], 3000:[100, 200, 260, 300, 1000]), eolSpace=(160:160, 160:200, ), minArea=56000
+[  20.937] Metal3: width=100, paraSpace=(default=100, 0:[100, 100, 100, 100, 100], 180:[100, 120, 120, 120, 120], 320:[100, 200, 200, 200, 200], 940:[100, 200, 260, 260, 260], 1260:[100, 200, 260, 300, 300], 3000:[100, 200, 260, 300, 1000]), eolSpace=(160:160, 160:200, ), minArea=68000
+[  20.937] Metal4: width=100, paraSpace=(default=100, 0:[100, 100, 100, 100, 100], 180:[100, 120, 120, 120, 120], 320:[100, 200, 200, 200, 200], 940:[100, 200, 260, 260, 260], 1260:[100, 200, 260, 300, 300], 3000:[100, 200, 260, 300, 1000]), eolSpace=(160:160, 160:200, ), minArea=68000
+[  20.937] Metal5: width=100, paraSpace=(default=100, 0:[100, 100, 100, 100, 100], 180:[100, 120, 120, 120, 120], 320:[100, 200, 200, 200, 200], 940:[100, 200, 260, 260, 260], 1260:[100, 200, 260, 300, 300], 3000:[100, 200, 260, 300, 1000]), eolSpace=(160:160, 160:200, ), minArea=68000
+[  20.937] Metal6: width=140, paraSpace=(default=160, 0:[160, 160, 160, 160, 160], 200:[160, 240, 240, 240, 240], 320:[160, 240, 300, 300, 300], 940:[160, 240, 300, 360, 360], 1260:[160, 240, 300, 360, 500], 3000:[160, 240, 300, 360, 1000]), eolSpace=(200:200, 200:240, ), minArea=100000
+[  20.937] Metal7: width=140, paraSpace=(default=160, 0:[160, 160, 160, 160, 160], 200:[160, 240, 240, 240, 240], 320:[160, 240, 300, 300, 300], 940:[160, 240, 300, 360, 360], 1260:[160, 240, 300, 360, 500], 3000:[160, 240, 300, 360, 1000]), eolSpace=(200:200, 200:240, ), minArea=100000
+[  20.937] Metal8: width=200, paraSpace=(default=200, 0:[200, 200, 200, 200, 200], 400:[200, 300, 300, 300, 300], 800:[200, 300, 400, 400, 400], 3000:[200, 300, 400, 600, 1000]), eolSpace=(240:240, ), minArea=208000
+[  20.937] Metal9: width=200, paraSpace=(default=200, 0:[200, 200, 200, 200, 200], 400:[200, 300, 300, 300, 300], 800:[200, 300, 400, 400, 400], 3000:[200, 300, 400, 600, 1000]), eolSpace=(240:240, ), minArea=208000
+[  20.937] Wire conflict LUT: 
+[  20.937] Metal1: wire(21507,(-1, 1)), wireTopVia(3,1,3)
+[  20.937] Metal2: wire(20062,(-1, 1)), wireBotVia(3,1,3), wireTopVia(5,1,3)
+[  20.942] Metal3: wire(21507,(-1, 1)), wireBotVia(5,1,3), wireTopVia(5,1,3)
+[  20.942] Metal4: wire(20062,(-1, 1)), wireBotVia(5,1,3), wireTopVia(1,1,3)
+[  20.942] Metal5: wire(28676,(-2, 2)), wireBotVia(1,1,5), wireTopVia(1,3,5)
+[  20.943] Metal6: wire(26749,(-2, 2)), wireBotVia(1,1,7), wireTopVia(1,1,7)
+[  20.944] Metal7: wire(21506,(-2, 2)), wireBotVia(1,1,5), wireTopVia(1,3,9)
+[  20.944] Metal8: wire(20061,(-2, 2)), wireBotVia(1,1,9), wireTopVia(1,1,9)
+[  20.944] Metal9: wire(10753,(-1, 1)), wireBotVia(1,1,5)
+[  20.944] CUT LAYERS
+[  20.944] Via1: idx=0, viaTypes=VIA12_1C (VIA12_1C_H VIA12_1C_V ), #vias=431473434
+[  21.035] Via2: idx=1, viaTypes=VIA23_1C (VIA23_1C_H VIA23_1C_V VIA23_1ST_E VIA23_1ST_W ), #vias=431473434
+[  21.276] Via3: idx=2, viaTypes=VIA34_1C (VIA34_1C_H VIA34_1C_V VIA34_1ST_N VIA34_1ST_S ), #vias=431473434
+[  21.546] Via4: idx=3, viaTypes=VIA45_1C (), #vias=431473434
+[  21.610] Via5: idx=4, viaTypes=VIA5_0_VH (), #vias=287628894
+[  21.646] Via6: idx=5, viaTypes=VIA6_0_HV (), #vias=191743038
+[  21.665] Via7: idx=6, viaTypes=VIA7_0_VH (), #vias=143810622
+[  21.684] Via8: idx=7, viaTypes=VIA8_0_HV (), #vias=107852590
+[  21.694] Cut layer design rules: 
+[  21.694] Via1: width=100, space=150
+[  21.694] Via2: width=100, space=150
+[  21.694] Via3: width=100, space=150
+[  21.694] Via4: width=100, space=150
+[  21.694] Via5: width=100, space=150
+[  21.694] Via6: width=140, space=200
+[  21.694] Via7: width=140, space=200
+[  21.694] Via8: width=200, space=300
+[  21.694] Via conflict LUT: 
+[  21.694] Via1: viaCut(2,2), viaMetal(3,2), viaBotVia(-,-,-), viaTopVia(20062,3,5), viaBotWire(21507,1,3), viaTopWire(20062,1,3)
+[  21.694] Via2: viaCut(2,2), viaMetal(3,3), viaBotVia(20062,3,5), viaTopVia(21507,3,5), viaBotWire(20062,1,3), viaTopWire(21507,1,3)
+[  21.695] Via3: viaCut(2,2), viaMetal(3,3), viaBotVia(21507,3,5), viaTopVia(20062,3,5), viaBotWire(21507,1,3), viaTopWire(20062,1,3)
+[  21.696] Via4: viaCut(2,2), viaMetal(3,3), viaBotVia(20062,3,5), viaTopVia(28676,3,7), viaBotWire(20062,1,3), viaTopWire(28676,1,5)
+[  21.697] Via5: viaCut(2,1), viaMetal(3,2), viaBotVia(28676,3,7), viaTopVia(26749,3,7), viaBotWire(28676,3,5), viaTopWire(26749,1,7)
+[  21.698] Via6: viaCut(2,2), viaMetal(2,2), viaBotVia(26749,3,7), viaTopVia(21506,3,9), viaBotWire(26749,1,7), viaTopWire(21506,1,5)
+[  21.698] Via7: viaCut(2,1), viaMetal(5,4), viaBotVia(21506,3,9), viaTopVia(20061,3,13), viaBotWire(21506,3,9), viaTopWire(20061,1,9)
+[  21.699] Via8: viaCut(2,2), viaMetal(4,4), viaBotVia(20061,3,13), viaTopVia(-,-,-), viaBotWire(20061,1,9), viaTopWire(10753,1,5)
+[  21.699] The total number of via candidates is -1838038416
+[  21.699] ROUTE GRID COST
+[  21.699] unitWireCostRaw (score / DBU) = 0.0025
+[  21.700] unitViaCostRaw (score for each via) = 2
+[  21.700] unitShortVioCostRaw (score for each area of m2Pitch * m2Pitch) = 500
+[  21.700] unitSpaceVioCostRaw (score for each violation) = 500
+[  21.700] unitMinAreaVioCostRaw (score for each violation) = 500
+[  21.700] After normalization by unitWireCostRaw: 
+[  21.700] unitWireCost (in DBU) = 1
+[  21.700] unitViaCost (in DBU) = 800
+[  21.700] unitShortVioCost (coeff for "normal" short) = [500, 500, 500, 500, 500, 700, 700, 1000, 1000]
+[  21.700] unitSpaceVioCost (in DBU) = 200000
+[  21.700] unitMinAreaVioCost (in DBU) = 200000
+[  21.700] 
+[  21.700] Init NetList ...
+[  25.740] The number of nets is 895252
+[  25.740] The number of pins is 3957481
+[  25.740] 
+[  25.740] Mark pin & obs occupancy on RouteGrid ...
+[  27.633] The number of unused pins is 1799381
+[  27.634] The number of OBS is 35312421
+[  27.634] The number of special net OBS is 12454
+[  27.634] The number of fixed objects on each layers:
+[  27.634] Metal1: 60167917
+[  27.634] Metal2: 1309362
+[  27.634] Metal3: 3600
+[  27.634] Metal4: 3600
+[  27.634] Metal5: 6096
+[  27.634] Metal6: 8498
+[  27.634] Metal7: 3939
+[  27.634] Metal8: 1778
+[  27.634] 
+[  27.634] mark fixed metal rtrees... 
+[  27.634] mark fixed metal batch ...
+[  28.731] MEM(MB): init/cur=8676/11344, incr=2668
+[  28.731] 
+[ 252.480] pinViaMT #threads=8 (dur: min=214.606, max=214.659, avg=214.636) 
+[ 252.480] mark fixed metal batch ...
+[ 252.489] MEM(MB): init/cur=11501/11501, incr=0
+[ 252.489] 
+[ 254.406] mark poor wire map... 
+[ 443.381] mark poor via map... 
+[ 443.382] usePoorViaMap [true, true, false, false, false, false, false, false] 
+[ 443.382] Init poorViaMapFast ...
+[ 473.864] cutlayer0: poor=321112442, one=26219257, multi=58111, good=84083624, nInterv=48411681, totVia=431473434, ratio=0.112
+[ 473.894] cutlayer1: poor=197624208, one=427900, multi=0, good=233421326, nInterv=5063654, totVia=431473434, ratio=0.012
+[ 473.894] MEM(MB): init/cur=15361/20038, incr=4677
+[ 473.894] 
+[ 473.898] Metal1 mtSafeMargin = max { 1200 420 120 } = 1200 
+[ 473.898] Metal2 mtSafeMargin = max { 1600 1500 200 } = 1600 
+[ 473.898] Metal3 mtSafeMargin = max { 1600 1500 200 } = 1600 
+[ 473.898] Metal4 mtSafeMargin = max { 1600 1500 200 } = 1600 
+[ 473.898] Metal5 mtSafeMargin = max { 1600 500 200 } = 1600 
+[ 473.898] Metal6 mtSafeMargin = max { 1800 500 240 } = 1800 
+[ 473.898] Metal7 mtSafeMargin = max { 1800 1280 240 } = 1800 
+[ 473.898] Metal8 mtSafeMargin = max { 3200 1280 240 } = 3200 
+[ 473.898] Metal9 mtSafeMargin = max { 3200 1280 240 } = 3200 
+[ 473.898] Slice RouteGuides ...
+[ 473.898] 
+[ 476.096] Construct r-trees for route guides of each net ...
+[ 476.096] 
+[ 477.725] Finish initializing database
+[ 477.725] MEM: cur=22239.2MB, peak=22229.7MB
+[ 477.725] 
+[ 488.835] Wrote pins of 895252 nets to /home/hadi/drcu/run/nn_v1/ispd19_test9_pinsonly/ispd19_test9.pins.csv
+[ 488.835] exitAfterDumpNetPins: wrote /home/hadi/drcu/run/nn_v1/ispd19_test9_pinsonly/ispd19_test9.pins.csv, skipping routing
+[ 489.149] --------------------------------------------------------------------------- 
+[ 489.149]                                Terminated...                                
+[ 489.149] --------------------------------------------------------------------------- 
+	Command being timed: "nice -n 10 /home/hadi/drcu/build/ispd19dr -lef /home/hadi/drcu/DART/benchmarks/ispd/ispd19_test9/ispd19_test9.input.lef -def /home/hadi/drcu/DART/benchmarks/ispd/ispd19_test9/ispd19_test9.input.def -guide /home/hadi/drcu/DART/benchmarks/ispd/ispd19_test9/ispd19_test9.input.guide -threads 8 -tat 2000000000 -output /home/hadi/drcu/run/nn_v1/ispd19_test9_pinsonly/ispd19_test9.solution.def -multiNetVerbose HIGH -dbVerbose MIDDLE -dumpNetPinsFile /home/hadi/drcu/run/nn_v1/ispd19_test9_pinsonly/ispd19_test9.pins.csv -exitAfterDumpNetPins true"
+	User time (seconds): 1957.45
+	System time (seconds): 9.38
+	Percent of CPU this job got: 387%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:27.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 22763228
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 5575886
+	Voluntary context switches: 116
+	Involuntary context switches: 691380
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 450280
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

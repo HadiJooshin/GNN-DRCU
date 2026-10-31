@@ -1,0 +1,3 @@
+benchmark,iter,phase,wall_s
+/home/hadi/drcu/run/nn_v1/ispd19_test9_pinsonly/ispd19_test9.solution.def,-1,io_read,18.6654
+/home/hadi/drcu/run/nn_v1/ispd19_test9_pinsonly/ispd19_test9.solution.def,-1,db_init,459.059
