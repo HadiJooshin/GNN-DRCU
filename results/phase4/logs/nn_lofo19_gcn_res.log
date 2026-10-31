@@ -1,0 +1,84 @@
+[lofo19/gcn_res] F1 inner cfg0 {'layers': 1, 'lr': 0.001} train ['F5'] val ['F3', 'F7', 'F8', 'F6']: famP@K 0.1199 {'val_ap': 0.3168, 'best_step': 2000, 'fit_s': 16.0}
+[lofo19/gcn_res] F1 inner cfg0 {'layers': 1, 'lr': 0.001} train ['F3', 'F7', 'F8', 'F6'] val ['F5']: famP@K 0.3609 {'val_ap': 0.5796, 'best_step': 2000, 'fit_s': 10.5}
+[lofo19/gcn_res] F1 inner cfg1 {'layers': 1, 'lr': 0.003} train ['F5'] val ['F3', 'F7', 'F8', 'F6']: famP@K 0.1954 {'val_ap': 0.325, 'best_step': 2250, 'fit_s': 14.7}
+[lofo19/gcn_res] F1 inner cfg1 {'layers': 1, 'lr': 0.003} train ['F3', 'F7', 'F8', 'F6'] val ['F5']: famP@K 0.3593 {'val_ap': 0.5897, 'best_step': 2250, 'fit_s': 10.2}
+[lofo19/gcn_res] F1 inner cfg2 {'layers': 2, 'lr': 0.001} train ['F5'] val ['F3', 'F7', 'F8', 'F6']: famP@K 0.1265 {'val_ap': 0.3152, 'best_step': 1750, 'fit_s': 25.4}
+[lofo19/gcn_res] F1 inner cfg2 {'layers': 2, 'lr': 0.001} train ['F3', 'F7', 'F8', 'F6'] val ['F5']: famP@K 0.3504 {'val_ap': 0.5714, 'best_step': 2750, 'fit_s': 22.0}
+[lofo19/gcn_res] F1 inner cfg3 {'layers': 2, 'lr': 0.003} train ['F5'] val ['F3', 'F7', 'F8', 'F6']: famP@K 0.1126 {'val_ap': 0.3229, 'best_step': 2000, 'fit_s': 24.3}
+[lofo19/gcn_res] F1 inner cfg3 {'layers': 2, 'lr': 0.003} train ['F3', 'F7', 'F8', 'F6'] val ['F5']: famP@K 0.3315 {'val_ap': 0.5991, 'best_step': 2500, 'fit_s': 19.6}
+[lofo19/gcn_res] F1 outer cfg0 seed0 {'val_ap': 0.3991, 'best_step': 3000, 'fit_s': 16.1}
+[lofo19/gcn_res] F1 outer cfg1 seed0 {'val_ap': 0.4098, 'best_step': 2750, 'fit_s': 15.5}
+[lofo19/gcn_res] F1 outer cfg2 seed0 {'val_ap': 0.3973, 'best_step': 1000, 'fit_s': 26.2}
+[lofo19/gcn_res] F1 outer cfg3 seed0 {'val_ap': 0.4023, 'best_step': 2250, 'fit_s': 26.1}
+[lofo19/gcn_res] F1 outer cfg1 seed1 {'val_ap': 0.4224, 'best_step': 2000, 'fit_s': 16.2}
+[lofo19/gcn_res] F1 outer cfg1 seed2 {'val_ap': 0.4077, 'best_step': 2750, 'fit_s': 15.5}
+[lofo19/gcn_res] F3 inner cfg0 {'layers': 1, 'lr': 0.001} train ['F5'] val ['F7', 'F8', 'F1', 'F6']: famP@K 0.0197 {'val_ap': 0.3168, 'best_step': 2000, 'fit_s': 14.7}
+[lofo19/gcn_res] F3 inner cfg0 {'layers': 1, 'lr': 0.001} train ['F7', 'F8', 'F1', 'F6'] val ['F5']: famP@K 0.3298 {'val_ap': 0.5628, 'best_step': 2250, 'fit_s': 11.1}
+[lofo19/gcn_res] F3 inner cfg1 {'layers': 1, 'lr': 0.003} train ['F5'] val ['F7', 'F8', 'F1', 'F6']: famP@K 0.0982 {'val_ap': 0.325, 'best_step': 2250, 'fit_s': 15.5}
+[lofo19/gcn_res] F3 inner cfg1 {'layers': 1, 'lr': 0.003} train ['F7', 'F8', 'F1', 'F6'] val ['F5']: famP@K 0.2950 {'val_ap': 0.577, 'best_step': 2250, 'fit_s': 11.0}
+[lofo19/gcn_res] F3 inner cfg2 {'layers': 2, 'lr': 0.001} train ['F5'] val ['F7', 'F8', 'F1', 'F6']: famP@K 0.0193 {'val_ap': 0.3152, 'best_step': 1750, 'fit_s': 24.1}
+[lofo19/gcn_res] F3 inner cfg2 {'layers': 2, 'lr': 0.001} train ['F7', 'F8', 'F1', 'F6'] val ['F5']: famP@K 0.3361 {'val_ap': 0.549, 'best_step': 2750, 'fit_s': 21.5}
+[lofo19/gcn_res] F3 inner cfg3 {'layers': 2, 'lr': 0.003} train ['F5'] val ['F7', 'F8', 'F1', 'F6']: famP@K 0.0180 {'val_ap': 0.3229, 'best_step': 2000, 'fit_s': 24.4}
+[lofo19/gcn_res] F3 inner cfg3 {'layers': 2, 'lr': 0.003} train ['F7', 'F8', 'F1', 'F6'] val ['F5']: famP@K 0.3403 {'val_ap': 0.5735, 'best_step': 3000, 'fit_s': 21.4}
+[lofo19/gcn_res] F3 outer cfg0 seed0 {'val_ap': 0.41, 'best_step': 3000, 'fit_s': 16.2}
+[lofo19/gcn_res] F3 outer cfg1 seed0 {'val_ap': 0.4244, 'best_step': 3000, 'fit_s': 16.6}
+[lofo19/gcn_res] F3 outer cfg2 seed0 {'val_ap': 0.4139, 'best_step': 3000, 'fit_s': 23.5}
+[lofo19/gcn_res] F3 outer cfg3 seed0 {'val_ap': 0.4196, 'best_step': 2750, 'fit_s': 23.6}
+[lofo19/gcn_res] F3 outer cfg1 seed1 {'val_ap': 0.457, 'best_step': 2750, 'fit_s': 15.2}
+[lofo19/gcn_res] F3 outer cfg1 seed2 {'val_ap': 0.4084, 'best_step': 2750, 'fit_s': 17.3}
+[lofo19/gcn_res] F5 inner cfg0 {'layers': 1, 'lr': 0.001} train ['F3'] val ['F7', 'F8', 'F1', 'F6']: famP@K 0.4384 {'val_ap': 0.5261, 'best_step': 1750, 'fit_s': 9.4}
+[lofo19/gcn_res] F5 inner cfg0 {'layers': 1, 'lr': 0.001} train ['F7', 'F8', 'F1', 'F6'] val ['F3']: famP@K 0.4748 {'val_ap': 0.5628, 'best_step': 2250, 'fit_s': 11.0}
+[lofo19/gcn_res] F5 inner cfg1 {'layers': 1, 'lr': 0.003} train ['F3'] val ['F7', 'F8', 'F1', 'F6']: famP@K 0.4293 {'val_ap': 0.5314, 'best_step': 2000, 'fit_s': 10.8}
+[lofo19/gcn_res] F5 inner cfg1 {'layers': 1, 'lr': 0.003} train ['F7', 'F8', 'F1', 'F6'] val ['F3']: famP@K 0.4732 {'val_ap': 0.577, 'best_step': 2250, 'fit_s': 11.5}
+[lofo19/gcn_res] F5 inner cfg2 {'layers': 2, 'lr': 0.001} train ['F3'] val ['F7', 'F8', 'F1', 'F6']: famP@K 0.4283 {'val_ap': 0.5307, 'best_step': 3000, 'fit_s': 19.5}
+[lofo19/gcn_res] F5 inner cfg2 {'layers': 2, 'lr': 0.001} train ['F7', 'F8', 'F1', 'F6'] val ['F3']: famP@K 0.4748 {'val_ap': 0.549, 'best_step': 2750, 'fit_s': 19.5}
+[lofo19/gcn_res] F5 inner cfg3 {'layers': 2, 'lr': 0.003} train ['F3'] val ['F7', 'F8', 'F1', 'F6']: famP@K 0.4179 {'val_ap': 0.5341, 'best_step': 2500, 'fit_s': 21.2}
+[lofo19/gcn_res] F5 inner cfg3 {'layers': 2, 'lr': 0.003} train ['F7', 'F8', 'F1', 'F6'] val ['F3']: famP@K 0.4693 {'val_ap': 0.5735, 'best_step': 3000, 'fit_s': 21.2}
+[lofo19/gcn_res] F5 outer cfg0 seed0 {'val_ap': 0.5489, 'best_step': 3000, 'fit_s': 10.5}
+[lofo19/gcn_res] F5 outer cfg1 seed0 {'val_ap': 0.5535, 'best_step': 2750, 'fit_s': 11.1}
+[lofo19/gcn_res] F5 outer cfg2 seed0 {'val_ap': 0.5405, 'best_step': 2500, 'fit_s': 20.4}
+[lofo19/gcn_res] F5 outer cfg3 seed0 {'val_ap': 0.5443, 'best_step': 2750, 'fit_s': 20.8}
+[lofo19/gcn_res] F5 outer cfg0 seed1 {'val_ap': 0.6011, 'best_step': 3000, 'fit_s': 11.1}
+[lofo19/gcn_res] F5 outer cfg0 seed2 {'val_ap': 0.5317, 'best_step': 2250, 'fit_s': 11.7}
+[lofo19/gcn_res] F6 inner cfg0 {'layers': 1, 'lr': 0.001} train ['F5'] val ['F3', 'F7', 'F8', 'F1']: famP@K 0.1286 {'val_ap': 0.3168, 'best_step': 2000, 'fit_s': 15.2}
+[lofo19/gcn_res] F6 inner cfg0 {'layers': 1, 'lr': 0.001} train ['F3', 'F7', 'F8', 'F1'] val ['F5']: famP@K 0.3635 {'val_ap': 0.5514, 'best_step': 2750, 'fit_s': 10.7}
+[lofo19/gcn_res] F6 inner cfg1 {'layers': 1, 'lr': 0.003} train ['F5'] val ['F3', 'F7', 'F8', 'F1']: famP@K 0.1498 {'val_ap': 0.325, 'best_step': 2250, 'fit_s': 14.8}
+[lofo19/gcn_res] F6 inner cfg1 {'layers': 1, 'lr': 0.003} train ['F3', 'F7', 'F8', 'F1'] val ['F5']: famP@K 0.3561 {'val_ap': 0.5645, 'best_step': 2250, 'fit_s': 10.4}
+[lofo19/gcn_res] F6 inner cfg2 {'layers': 2, 'lr': 0.001} train ['F5'] val ['F3', 'F7', 'F8', 'F1']: famP@K 0.1346 {'val_ap': 0.3152, 'best_step': 1750, 'fit_s': 23.6}
+[lofo19/gcn_res] F6 inner cfg2 {'layers': 2, 'lr': 0.001} train ['F3', 'F7', 'F8', 'F1'] val ['F5']: famP@K 0.3593 {'val_ap': 0.5521, 'best_step': 2250, 'fit_s': 19.4}
+[lofo19/gcn_res] F6 inner cfg3 {'layers': 2, 'lr': 0.003} train ['F5'] val ['F3', 'F7', 'F8', 'F1']: famP@K 0.1188 {'val_ap': 0.3229, 'best_step': 2000, 'fit_s': 25.3}
+[lofo19/gcn_res] F6 inner cfg3 {'layers': 2, 'lr': 0.003} train ['F3', 'F7', 'F8', 'F1'] val ['F5']: famP@K 0.3459 {'val_ap': 0.5681, 'best_step': 2500, 'fit_s': 21.7}
+[lofo19/gcn_res] F6 outer cfg0 seed0 {'val_ap': 0.4416, 'best_step': 2750, 'fit_s': 17.0}
+[lofo19/gcn_res] F6 outer cfg1 seed0 {'val_ap': 0.4499, 'best_step': 2750, 'fit_s': 15.7}
+[lofo19/gcn_res] F6 outer cfg2 seed0 {'val_ap': 0.4456, 'best_step': 2250, 'fit_s': 24.5}
+[lofo19/gcn_res] F6 outer cfg3 seed0 {'val_ap': 0.4507, 'best_step': 2250, 'fit_s': 24.1}
+[lofo19/gcn_res] F6 outer cfg1 seed1 {'val_ap': 0.454, 'best_step': 2750, 'fit_s': 16.5}
+[lofo19/gcn_res] F6 outer cfg1 seed2 {'val_ap': 0.4104, 'best_step': 2750, 'fit_s': 16.1}
+[lofo19/gcn_res] F7 inner cfg0 {'layers': 1, 'lr': 0.001} train ['F5'] val ['F3', 'F8', 'F1', 'F6']: famP@K 0.1280 {'val_ap': 0.3168, 'best_step': 2000, 'fit_s': 14.0}
+[lofo19/gcn_res] F7 inner cfg0 {'layers': 1, 'lr': 0.001} train ['F3', 'F8', 'F1', 'F6'] val ['F5']: famP@K 0.3661 {'val_ap': 0.5276, 'best_step': 2000, 'fit_s': 9.5}
+[lofo19/gcn_res] F7 inner cfg1 {'layers': 1, 'lr': 0.003} train ['F5'] val ['F3', 'F8', 'F1', 'F6']: famP@K 0.2101 {'val_ap': 0.325, 'best_step': 2250, 'fit_s': 13.7}
+[lofo19/gcn_res] F7 inner cfg1 {'layers': 1, 'lr': 0.003} train ['F3', 'F8', 'F1', 'F6'] val ['F5']: famP@K 0.3642 {'val_ap': 0.5319, 'best_step': 1500, 'fit_s': 10.8}
+[lofo19/gcn_res] F7 inner cfg2 {'layers': 2, 'lr': 0.001} train ['F5'] val ['F3', 'F8', 'F1', 'F6']: famP@K 0.1356 {'val_ap': 0.3152, 'best_step': 1750, 'fit_s': 22.7}
+[lofo19/gcn_res] F7 inner cfg2 {'layers': 2, 'lr': 0.001} train ['F3', 'F8', 'F1', 'F6'] val ['F5']: famP@K 0.3669 {'val_ap': 0.5449, 'best_step': 250, 'fit_s': 18.8}
+[lofo19/gcn_res] F7 inner cfg3 {'layers': 2, 'lr': 0.003} train ['F5'] val ['F3', 'F8', 'F1', 'F6']: famP@K 0.1189 {'val_ap': 0.3229, 'best_step': 2000, 'fit_s': 21.7}
+[lofo19/gcn_res] F7 inner cfg3 {'layers': 2, 'lr': 0.003} train ['F3', 'F8', 'F1', 'F6'] val ['F5']: famP@K 0.3559 {'val_ap': 0.5509, 'best_step': 1000, 'fit_s': 21.0}
+[lofo19/gcn_res] F7 outer cfg0 seed0 {'val_ap': 0.392, 'best_step': 2750, 'fit_s': 15.7}
+[lofo19/gcn_res] F7 outer cfg1 seed0 {'val_ap': 0.4029, 'best_step': 2750, 'fit_s': 14.7}
+[lofo19/gcn_res] F7 outer cfg2 seed0 {'val_ap': 0.3937, 'best_step': 2250, 'fit_s': 24.9}
+[lofo19/gcn_res] F7 outer cfg3 seed0 {'val_ap': 0.4019, 'best_step': 2250, 'fit_s': 21.7}
+[lofo19/gcn_res] F7 outer cfg1 seed1 {'val_ap': 0.4398, 'best_step': 3000, 'fit_s': 15.2}
+[lofo19/gcn_res] F7 outer cfg1 seed2 {'val_ap': 0.3863, 'best_step': 1250, 'fit_s': 15.6}
+[lofo19/gcn_res] F8 inner cfg0 {'layers': 1, 'lr': 0.001} train ['F5'] val ['F3', 'F7', 'F1', 'F6']: famP@K 0.1229 {'val_ap': 0.3168, 'best_step': 2000, 'fit_s': 13.9}
+[lofo19/gcn_res] F8 inner cfg0 {'layers': 1, 'lr': 0.001} train ['F3', 'F7', 'F1', 'F6'] val ['F5']: famP@K 0.3572 {'val_ap': 0.5602, 'best_step': 2000, 'fit_s': 10.3}
+[lofo19/gcn_res] F8 inner cfg1 {'layers': 1, 'lr': 0.003} train ['F5'] val ['F3', 'F7', 'F1', 'F6']: famP@K 0.2070 {'val_ap': 0.325, 'best_step': 2250, 'fit_s': 13.8}
+[lofo19/gcn_res] F8 inner cfg1 {'layers': 1, 'lr': 0.003} train ['F3', 'F7', 'F1', 'F6'] val ['F5']: famP@K 0.3491 {'val_ap': 0.5572, 'best_step': 1750, 'fit_s': 10.2}
+[lofo19/gcn_res] F8 inner cfg2 {'layers': 2, 'lr': 0.001} train ['F5'] val ['F3', 'F7', 'F1', 'F6']: famP@K 0.1320 {'val_ap': 0.3152, 'best_step': 1750, 'fit_s': 24.3}
+[lofo19/gcn_res] F8 inner cfg2 {'layers': 2, 'lr': 0.001} train ['F3', 'F7', 'F1', 'F6'] val ['F5']: famP@K 0.3588 {'val_ap': 0.5589, 'best_step': 1750, 'fit_s': 19.2}
+[lofo19/gcn_res] F8 inner cfg3 {'layers': 2, 'lr': 0.003} train ['F5'] val ['F3', 'F7', 'F1', 'F6']: famP@K 0.1165 {'val_ap': 0.3229, 'best_step': 2000, 'fit_s': 22.0}
+[lofo19/gcn_res] F8 inner cfg3 {'layers': 2, 'lr': 0.003} train ['F3', 'F7', 'F1', 'F6'] val ['F5']: famP@K 0.3483 {'val_ap': 0.5578, 'best_step': 1000, 'fit_s': 17.7}
+[lofo19/gcn_res] F8 outer cfg0 seed0 {'val_ap': 0.4293, 'best_step': 2000, 'fit_s': 16.1}
+[lofo19/gcn_res] F8 outer cfg1 seed0 {'val_ap': 0.4347, 'best_step': 2000, 'fit_s': 15.8}
+[lofo19/gcn_res] F8 outer cfg2 seed0 {'val_ap': 0.4256, 'best_step': 2250, 'fit_s': 24.9}
+[lofo19/gcn_res] F8 outer cfg3 seed0 {'val_ap': 0.4295, 'best_step': 2750, 'fit_s': 25.3}
+[lofo19/gcn_res] F8 outer cfg1 seed1 {'val_ap': 0.4255, 'best_step': 2750, 'fit_s': 14.4}
+[lofo19/gcn_res] F8 outer cfg1 seed2 {'val_ap': 0.405, 'best_step': 3000, 'fit_s': 14.8}

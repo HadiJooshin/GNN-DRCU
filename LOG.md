@@ -63,3 +63,15 @@
   - The re-ranker trained only on top-2K candidates (gbdt_rr) is no better than using the global model as a re-ranker (0.408 vs 0.419).
 - ISPD-18: ISPD-18-only training is best. gbdt_raw 0.396, gbdt_both+dens 0.403, mlp_both+dens 0.405 ± 0.005. Percentiles hurt under mixed training (0.373 -> 0.305) and are neutral under 18-only. The re-rank ceiling is 0.090, so a re-ranking approach is pointless on ISPD-18.
 - Within split (optimistic): the MLP matches GBDT (ISPD-19 0.472 vs 0.467; ISPD-18 0.578 vs 0.575). Cross-contest: the MLP is worse than LR (x18to19 0.27 vs 0.35).
+
+## 2026-10-31 Phase 4: GNNs (CHECKPOINT 4)
+- New: scripts/nbr_features.py (global CSR cache data/graph_d0_csr.npz, 495M directed edges; neighborhood statistics data/nbr_d0.parquet), phase4_gbdt.py (GBDT controls, 3 seeds), phase4_nn.py (MLP/SAGE/GCN/GAT, plain or residual over logit(est_vertices_pct)), phase4_eval.py (paired Poisson bootstrap, B=200), run_phase4.sh. Tables: results/phase4/REPORT.md; per_design.csv; boot_family.csv.
+- Neural setup: encoder -> L layers -> head, H=128; the MLP is the same network without the neighbor term. Training uses GPU neighbor sampling (fanout 10, with replacement) and design-balanced seeds; inference is exact full-neighborhood (sparse matmul). Sweep: layers {1,2} x lr {1e-3,3e-3}. Selection: 2 inner folds over the training families (greedy split by positives), scored by family-macro P@K; the selected config is then trained on all training families with 3 seeds. Best-of-sweep (picked on the test fold, seed 0) is reported as optimistic.
+- Deviation: training uses sampling as asked, but inference does not, because the full graph fits on the GPU (12–20 GB per process).
+- GBDT hyperparameters are fixed from Phase 2 (not swept).
+- ISPD-19 (19-only training), family-macro P@K [95%]: size 0.416 [0.405,0.429]; gbdt 0.433; gbdt_nbr 0.441; gbdt_res 0.448; **gbdt_nbr_res 0.461 [0.448,0.472]** (design-macro 0.424); sage_res_sel 0.451 [0.439,0.462] (0.409); gat_res_sel 0.445 (0.408); mlp_res_sel 0.439 (0.393); sage_sel 0.434; gcn_sel 0.404. Best-of-sweep sage_res 0.476 (0.430), optimistic.
+  - Every model loses to size sort on F5 (0.32–0.36 vs 0.364), except the GBDTs (0.367–0.371).
+  - F7 is the most sensitive family: plain neural models 0.32 vs 0.44; residual and neighbor-statistic models up to 0.48.
+- **The success bar is not met.** sage_res_sel beats size sort with non-overlapping intervals and is significantly better on 3 families (F3, F6, F8), but it is below the no-message-passing control gbdt_nbr_res (0.451 vs 0.461 family-macro; 0.409 vs 0.424 design-macro). The residual formulation and simple neighbor statistics explain the GNN's gain.
+- Re-rank design-macro ≈ 0.40–0.42 for every model (ceiling 0.504).
+- ISPD-18 (18-only training): mlp_sel 0.413 design / 0.351 family; sage_sel 0.409 / 0.347; gbdt 0.398 / 0.340. SAGE does not beat the MLP. Residual and neighbor statistics hurt on ISPD-18 (size carries no signal there). GCN with the residual collapses (0.247).

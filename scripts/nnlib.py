@@ -51,6 +51,21 @@ LOG_FEATS = set(G_EST + ["g_nstrips", "g_area", "g_bbox_w", "g_bbox_h", "g_bbox_
                 + G_DENS)
 
 
+def size_logit(est_pct, eps=1e-4):
+    """Fixed size-sort score for the residual formulation: logit of the est_vertices percentile."""
+    p = np.clip(np.asarray(est_pct, dtype=np.float64), eps, 1 - eps)
+    return np.log(p / (1 - p))
+
+
+def add_nbr(df, d=0):
+    """Attach precomputed neighborhood statistics (scripts/nbr_features.py) in df row order."""
+    z = pd.read_parquet(f"{DATA}/nbr_d{d}.parquet")
+    assert (z.netIdx.values == df.netIdx.values).all() and (z.design.values == df.design.values).all()
+    for c in z.columns[2:]:
+        df[c] = z[c].values
+    return df
+
+
 def load_nodes(designs=DESIGNS, pct=False):
     """pct=True adds <feature>_pct = percentile rank of the feature within its own design (ties averaged)."""
     out = []
@@ -186,3 +201,35 @@ def summarize(per_design, pooled_by_group):
         if grp in pooled_by_group:
             rows.append({"group": grp, "kind": "pooled", **{k: pooled_by_group[grp].get(k, np.nan) for k in METRIC_COLS}})
     return pd.DataFrame(rows)
+
+
+# ---------------- graph ----------------
+def load_graph(df, d=0):
+    """Global block-diagonal CSR (rows in df order) of the undirected same-layer overlap graph, both directions.
+    Cached in data/graph_d<d>_csr.npz. Returns (rowptr int64 [N+1], col int32 [nnz])."""
+    cache = f"{DATA}/graph_d{d}_csr.npz"
+    key = np.array([len(df), int(df.netIdx.sum())])
+    if os.path.exists(cache):
+        z = np.load(cache)
+        if (z["key"] == key).all():
+            return z["rowptr"], z["col"]
+    rows, cols = [], []
+    for des, g in df.groupby("design", sort=False):
+        off = g.index.values  # global row ids (df has a RangeIndex)
+        lut = np.full(int(g.netIdx.max()) + 1, -1, np.int64); lut[g.netIdx.values] = off
+        e = np.load(f"{DATA}/{des}/edges_d{d}.npz")
+        u, v = e["u"].astype(np.int64), e["v"].astype(np.int64)
+        ok = (u < len(lut)) & (v < len(lut))
+        u, v = lut[u[ok]], lut[v[ok]]
+        ok = (u >= 0) & (v >= 0)
+        rows += [u[ok], v[ok]]; cols += [v[ok], u[ok]]
+    r = np.concatenate(rows); c = np.concatenate(cols)
+    o = np.argsort(r, kind="stable"); c = c[o].astype(np.int32)
+    rowptr = np.zeros(len(df) + 1, np.int64)
+    np.add.at(rowptr, r + 1, 1); rowptr = np.cumsum(rowptr)
+    np.savez(cache, rowptr=rowptr, col=c, key=key)
+    return rowptr, c
+
+
+G_NBR = [f"nb{h}_{s}_{x}" for x in ("est_pct", "area_pct") for h in (1, 2) for s in ("mean", "max")] + \
+        ["nb1_area_sum_ratio", "nb1_area_mean_ratio", "deg_pct"]
