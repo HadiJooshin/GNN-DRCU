@@ -62,3 +62,14 @@ A feature may use only information that exists before the first maze search of i
 - Edge between nets u and v if some iteration-0 strip of u and some strip of v are on the **same layer** and their closed boxes intersect (d = 0), or lie within d M2 pitches (`--d`). Built by `tools/guide_edges.cpp` (boost R-tree per layer, OpenMP), checked against brute force on 150 random test5 nets (10,574 pairs, 0 mismatches).
 - `area`: summed lattice overlap area over all strip pairs (pitch²; 0 for "near but not touching" pairs when d > 0). `nshared`: number of layers on which the pair overlaps.
 - No degree cap is applied in storage (mean degree 73–120, max 16,102 on test9). GNN training uses neighbor sampling. A top-k-by-area cap can be applied at load time if needed.
+
+## Decisions after Checkpoint 1 (2026-10-31)
+
+- **Primary label: `y_persist12`.** `y_persist` and `y_any` are secondary.
+- **Netlist families** (`scripts/nnlib.py: FAMILIES`, evidence in `results/dataset/netlist_families.md`). Every split holds out whole families:
+  F1 {18_1, 19_1}; F2 {18_2, 18_3}; F3 {18_4, 18_5, 19_2}; F4 {18_6};
+  F5 {18_7, 18_8, 18_9, 18_10, 19_6, 19_7, 19_8, 19_9, 19_10}; F6 {19_3}; F7 {19_4}; F8 {19_5}.
+- **Design-level group (optional, off by default)**, added at load time by `nnlib.load_nodes`: `d_nlayers`, `d_m2pitch_um`, `d_contest19`.
+- **Macro averages** use only designs with at least 100 `y_persist12` positives (every design except ispd18_test1). Pooled (micro) metrics rank all held-out nets together.
+- **Feature transform for linear and neural models:** `log1p` on heavy-tailed non-negative features (`nnlib.LOG_FEATS`), then a StandardScaler fit on the training designs only. Trees get raw features.
+- **Training weights:** each training design gets equal total weight, split 50/50 between its positives and negatives (`nnlib.design_balanced_weights`).

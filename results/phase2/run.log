@@ -1,0 +1,10 @@
+loaded (4179432, 48)
+[lofo] F1 random       y_persist12     0.0s {}
+[lofo] F1 random       y_persist       0.0s {}
+[lofo] F1 random       y_any           0.0s {}
+[lofo] F1 size_sort    y_persist12     0.0s {}
+[lofo] F1 size_sort    y_persist       0.0s {}
+[lofo] F1 size_sort    y_any           0.0s {}
+[lofo] F1 best_single  y_persist12    27.6s {'feature': 'g_bbox_area', 'sign': 1, 'train_macro_ap': np.float64(0.1887)}
+[lofo] F1 best_single  y_persist      27.8s {'feature': 'p_frac_L0', 'sign': -1, 'train_macro_ap': np.float64(0.2085)}
+[lofo] F1 best_single  y_any          27.8s {'feature': 'g_area', 'sign': 1, 'train_macro_ap': np.float64(0.3087)}
