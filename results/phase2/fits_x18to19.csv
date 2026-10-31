@@ -1,0 +1,49 @@
+protocol,fold,model,label,fit_s,feature,sign,train_macro_ap,top_gain
+x18to19,F1,random,y_persist12,0.0,,,,
+x18to19,F1,size_sort,y_persist12,0.0,,,,
+x18to19,F1,best_single,y_persist12,6.7,p_frac_L0,-1.0,0.273,
+x18to19,F1,logreg,y_persist12,9.5,,,,
+x18to19,F1,gbdt,y_persist12,6.7,,,,"['p_hpwl', 'p_acc_mean', 'p_spread', 'g_area', 'p_bbox_h']"
+x18to19,F1,logreg+dens,y_persist12,15.4,,,,
+x18to19,F1,gbdt+dens,y_persist12,6.9,,,,"['p_hpwl', 'p_spread', 'p_acc_mean', 'dens_ovl_ratio', 'dens_deg']"
+x18to19,F1,gbdt+design,y_persist12,6.6,,,,"['p_hpwl', 'p_spread', 'g_bbox_area', 'p_acc_mean', 'p_bbox_h']"
+x18to19,F3,random,y_persist12,0.0,,,,
+x18to19,F3,size_sort,y_persist12,0.0,,,,
+x18to19,F3,best_single,y_persist12,4.6,p_frac_L0,-1.0,0.2375,
+x18to19,F3,logreg,y_persist12,6.8,,,,
+x18to19,F3,gbdt,y_persist12,6.0,,,,"['g_area', 'p_hpwl', 'g_bbox_area', 'p_acc_mean', 'p_spread']"
+x18to19,F3,logreg+dens,y_persist12,12.4,,,,
+x18to19,F3,gbdt+dens,y_persist12,6.5,,,,"['g_area', 'p_hpwl', 'p_acc_mean', 'dens_deg', 'dens_ovl_ratio']"
+x18to19,F3,gbdt+design,y_persist12,6.3,,,,"['g_area', 'p_hpwl', 'p_acc_mean', 'g_bbox_area', 'p_bbox_h']"
+x18to19,F5,random,y_persist12,0.0,,,,
+x18to19,F5,size_sort,y_persist12,0.0,,,,
+x18to19,F5,best_single,y_persist12,1.8,p_frac_L0,-1.0,0.1997,
+x18to19,F5,logreg,y_persist12,4.8,,,,
+x18to19,F5,gbdt,y_persist12,9.4,,,,"['p_hpwl', 'p_acc_mean', 'g_area', 'p_bbox_h', 'p_spread']"
+x18to19,F5,logreg+dens,y_persist12,6.1,,,,
+x18to19,F5,gbdt+dens,y_persist12,9.2,,,,"['g_area', 'p_hpwl', 'p_acc_mean', 'dens_deg', 'p_bbox_h']"
+x18to19,F5,gbdt+design,y_persist12,9.0,,,,"['g_area', 'p_hpwl', 'p_acc_mean', 'p_spread', 'p_bbox_h']"
+x18to19,F6,random,y_persist12,0.0,,,,
+x18to19,F6,size_sort,y_persist12,0.0,,,,
+x18to19,F6,best_single,y_persist12,5.7,p_frac_L0,-1.0,0.273,
+x18to19,F6,logreg,y_persist12,8.6,,,,
+x18to19,F6,gbdt,y_persist12,6.4,,,,"['p_hpwl', 'g_area', 'p_acc_mean', 'g_bbox_area', 'p_spread']"
+x18to19,F6,logreg+dens,y_persist12,12.4,,,,
+x18to19,F6,gbdt+dens,y_persist12,7.0,,,,"['g_area', 'p_hpwl', 'dens_deg', 'p_acc_mean', 'dens_ovl_ratio']"
+x18to19,F6,gbdt+design,y_persist12,6.8,,,,"['g_area', 'p_hpwl', 'p_acc_mean', 'p_spread', 'p_bbox_h']"
+x18to19,F7,random,y_persist12,0.0,,,,
+x18to19,F7,size_sort,y_persist12,0.0,,,,
+x18to19,F7,best_single,y_persist12,5.6,p_frac_L0,-1.0,0.273,
+x18to19,F7,logreg,y_persist12,8.6,,,,
+x18to19,F7,gbdt,y_persist12,6.5,,,,"['p_hpwl', 'g_area', 'p_acc_mean', 'g_bbox_area', 'p_spread']"
+x18to19,F7,logreg+dens,y_persist12,14.2,,,,
+x18to19,F7,gbdt+dens,y_persist12,6.9,,,,"['g_area', 'p_hpwl', 'dens_deg', 'p_acc_mean', 'dens_ovl_ratio']"
+x18to19,F7,gbdt+design,y_persist12,6.9,,,,"['g_area', 'p_hpwl', 'p_acc_mean', 'p_spread', 'p_bbox_h']"
+x18to19,F8,random,y_persist12,0.0,,,,
+x18to19,F8,size_sort,y_persist12,0.0,,,,
+x18to19,F8,best_single,y_persist12,5.3,p_frac_L0,-1.0,0.273,
+x18to19,F8,logreg,y_persist12,7.0,,,,
+x18to19,F8,gbdt,y_persist12,6.5,,,,"['p_hpwl', 'g_area', 'p_acc_mean', 'g_bbox_area', 'p_spread']"
+x18to19,F8,logreg+dens,y_persist12,14.5,,,,
+x18to19,F8,gbdt+dens,y_persist12,6.3,,,,"['g_area', 'p_hpwl', 'dens_deg', 'p_acc_mean', 'dens_ovl_ratio']"
+x18to19,F8,gbdt+design,y_persist12,6.2,,,,"['g_area', 'p_hpwl', 'p_acc_mean', 'p_spread', 'p_bbox_h']"

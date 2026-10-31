@@ -1,0 +1,9 @@
+protocol,fold,model,label,fit_s,feature,sign,train_macro_ap,top_gain
+within,split70/30,random,y_persist12,0.0,,,,
+within,split70/30,size_sort,y_persist12,0.0,,,,
+within,split70/30,best_single,y_persist12,11.4,g_bbox_area,1.0,0.2106,
+within,split70/30,logreg,y_persist12,47.5,,,,
+within,split70/30,gbdt,y_persist12,15.6,,,,"['g_area', 'p_acc_mean', 'g_bbox_area', 'p_bbox_h', 'p_acc_min']"
+within,split70/30,logreg+dens,y_persist12,56.9,,,,
+within,split70/30,gbdt+dens,y_persist12,16.3,,,,"['g_area', 'p_acc_mean', 'g_bbox_area', 'dens_ovl_ratio', 'p_bbox_h']"
+within,split70/30,gbdt+design,y_persist12,15.2,,,,"['g_area', 'p_acc_mean', 'g_bbox_area', 'p_bbox_h', 'g_area_L1']"

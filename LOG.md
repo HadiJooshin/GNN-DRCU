@@ -38,3 +38,12 @@
 
 ## 2026-10-31 Ceiling table (user request)
 - scripts/ceiling.py -> results/ceiling.md, from each design's own census and timing (no cross-run comparison). Addressable pool (RRR maze time of nets that resolve before the last round): 2.7% (19_5) to 30.5% (18_4) of maze time, 1.6% to 12.3% of run thread-time (wall x 8). The deterministic vertex-work version agrees: 2.5% to 27.8%.
+
+## 2026-10-31 Phase 2 complete (CHECKPOINT 2)
+- scripts/phase2.py (16 threads, about 1.5 h; 0 errors) and scripts/phase2_report.py -> results/phase2/REPORT.md. Held-out predictions are in data/preds/phase2/ (not in git).
+- LOFO, y_persist12, macro P@K (ISPD-18 / ISPD-19): size_sort 0.048 / 0.396; best_single 0.152 / 0.328; logreg 0.223 / 0.385; gbdt 0.373 / 0.326; gbdt+dens 0.386 / 0.325; gbdt+design 0.391 / 0.381; logreg+dens 0.243 / 0.398.
+- **ISPD-19: size sort matches the best per-net model** (P@K 0.396 vs best 0.398; it has the best PR-AUC, 0.337). On the F5 ISPD-19 designs (19_7–19_10), GBDT trained on the remaining 0.8M nets is clearly worse than size sort (0.19–0.22 vs 0.33–0.37).
+- ISPD-18: GBDT is far above size sort (0.37 vs 0.05). The gain is concentrated in 18_3, 18_5, 18_7 and 18_8 (0.43–0.74), the macro-pin-heavy designs. 18_2, 18_6 and 18_9 stay below 0.09 for every model.
+- Cross-contest: 19->18 fails (gbdt 0.058, logreg+dens 0.121 vs within-contest LOFO 0.37). 18->19: no model beats size sort (logreg 0.348 vs 0.396).
+- Within-design 70/30 (optimistic): gbdt ISPD-19 0.443, ISPD-18 0.466. Much of the remaining gap to LOFO is netlist-specific.
+- best_single picks: y_persist12 g_bbox_area/g_area/g_area_L1/p_bbox_area (+); y_persist p_frac_L0 (-) in every fold (a macro/upper-layer pin proxy that fails on ISPD-19, P@K 0.093); y_any g_area (+).
