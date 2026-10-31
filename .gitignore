@@ -1,0 +1,6 @@
+data/
+runs/
+*.parquet
+*.npz
+__pycache__/
+.venv/
