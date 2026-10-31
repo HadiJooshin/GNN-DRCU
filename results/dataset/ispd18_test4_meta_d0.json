@@ -1,0 +1,60 @@
+{
+ "design": "ispd18_test4",
+ "rrr_rounds": 3,
+ "n_nodes": 72286,
+ "n_db_nets_with_pins": 72410,
+ "n_strips_iter0": 2639445,
+ "d_pitch": 0.0,
+ "n_edges": 3968518,
+ "deg_pct": {
+  "0": 7.0,
+  "25": 45.0,
+  "50": 64.0,
+  "75": 102.0,
+  "90": 185.0,
+  "99": 901.0,
+  "99.9": 1774.2900000000664,
+  "100": 4412.0
+ },
+ "deg_mean": 109.80045928672219,
+ "isolated": 0,
+ "base_rate": {
+  "y_persist": 0.006557286334836621,
+  "y_any": 0.0713416152505326,
+  "y_persist12": 0.01933984450654345
+ },
+ "pos": {
+  "y_persist": 474,
+  "y_any": 5157,
+  "y_persist12": 1398
+ },
+ "tech": {
+  "dbu_per_um": 2000,
+  "layers": [
+   "Metal1",
+   "Metal2",
+   "Metal3",
+   "Metal4",
+   "Metal5",
+   "Metal6",
+   "Metal7",
+   "Metal8",
+   "Metal9"
+  ],
+  "pitch_dbu": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   400,
+   400,
+   2000
+  ],
+  "m2_pitch_dbu": 200
+ },
+ "t_edges_s": 1.7,
+ "t_total_s": 6.4,
+ "run_dir": "/home/hadi/drcu/run/nn_v1/ispd18_test4"
+}

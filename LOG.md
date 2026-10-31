@@ -20,3 +20,9 @@
 - Reproduced the known per-net rankings (P@K, K = #positives, y_persist): test5 g_bbox_area 0.322 (known 0.32); test9 est_vertices 0.343 (known 0.34, "vertices per guide box" = estimatedNumOfVertices). Vertices divided by strip count is near zero on both (0.001 / 0.035), so the known 0.34 was not a ratio.
 - test9 pins-only run (-exitAfterDumpNetPins): 8.5 min, 21 GB peak. It ran alongside the small designs of the batch (only one large design at a time). The batch's own PINS9 step will later refuse because the output dir exists; that is expected.
 - Observation: designs with fewer than 10k nets get 4 RRR rounds, so they have very few y_persist positives (ispd18_test1: 7). Their per-design P@K will be noisy.
+
+## 2026-10-31 Phase 1 complete (CHECKPOINT 1)
+- The batch finished at 09:22: 19 router runs, all exit 0 (manifest in results/runs/manifest.tsv). Peak RSS: ispd19_test10 49 GB, test8 30 GB, test7 20 GB. Wall time: test10 2h17m, test8 1h32m, test7 1h09m. The batch's PINS9 step refused because its output dir already existed, as planned.
+- Built the datasets for all 20 designs: 4.18M nets, 247.7M edges (d=0). No NaNs; no non-zero iteration-0 status; pin/guide alignment >= 99.5% on every design. Summary: results/dataset/checkpoint1_summary.md.
+- Surprise: on ISPD-18, size sort (est_vertices) is near useless for y_persist (P@K 0.004–0.04), while on ISPD-19 it gets 0.18–0.55. ISPD-18 persistent nets have huge guide bboxes (median 3.2M vs 2.7k pitch² on 18_test5) and fewer metal1 pins. On 18_test5, ranking by low p_frac_L0 gives P@K 0.67 (best of 34 features with either sign, so optimistic). These look like I/O-port nets with upper-layer pins.
+- Small or easy designs have very few positives: 18_test1 7, 18_test6 132, 18_test9 194, 19_test3 169.
