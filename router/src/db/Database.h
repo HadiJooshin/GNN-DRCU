@@ -41,6 +41,11 @@ public:
     // gpu_bench/netdump_format.h for the exact (plain CSV) layout.
     void writeNetGraphManifest(const std::string& filename) const;
 
+    // NN project: one row per pin, written right after init() (pre-route): pin access-box
+    // count, layer range over all access boxes, and the largest access box. Net names are
+    // the last column (ISPD names contain no commas).
+    void writeNetPinsCSV(const std::string& filename) const;
+
     // get girdPinAccessBoxes
     // TODO: better way to differetiate same-layer and diff-layer girdPinAccessBoxes
     void getGridPinAccessBoxes(const Net& net, vector<vector<db::GridBoxOnLayer>>& gridPinAccessBoxes) const;

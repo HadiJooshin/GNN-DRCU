@@ -80,6 +80,31 @@ void Database::writeNetGraphManifest(const std::string& filename) const {
     }
 }
 
+void Database::writeNetPinsCSV(const std::string& filename) const {
+    std::ofstream f(filename);
+    f << "netIdx,pinIdx,numAccessBoxes,minLayerIdx,maxLayerIdx,layerIdx,xlo,ylo,xhi,yhi,netName" << std::endl;
+    for (const auto& net : nets) {
+        for (unsigned pinIdx = 0; pinIdx < net.numOfPins(); ++pinIdx) {
+            const auto& boxes = net.pinAccessBoxes[pinIdx];
+            f << net.idx << "," << pinIdx << "," << boxes.size() << ",";
+            if (boxes.empty()) {
+                f << "-1,-1,-1,0,0,0,0";
+            } else {
+                int minLayer = boxes[0].layerIdx, maxLayer = boxes[0].layerIdx;
+                for (const auto& box : boxes) {
+                    minLayer = std::min(minLayer, box.layerIdx);
+                    maxLayer = std::max(maxLayer, box.layerIdx);
+                }
+                BoxOnLayer box = net.getMaxAccessBox(pinIdx);
+                f << minLayer << "," << maxLayer << "," << box.layerIdx << "," << box.x.low << "," << box.y.low << ","
+                  << box.x.high << "," << box.y.high;
+            }
+            f << "," << net.getName() << std::endl;
+        }
+    }
+    log() << "Wrote pins of " << nets.size() << " nets to " << filename << std::endl;
+}
+
 void Database::writeDEF(const std::string& filename) {
     DEFControlParser defParser;
     DefDscp def;

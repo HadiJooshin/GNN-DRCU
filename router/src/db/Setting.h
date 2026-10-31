@@ -80,6 +80,12 @@ public:
     // histogram, before injecting anything or routing -- lets you pick grOverflowThreshold
     // for a new benchmark without paying for a full run just to see the distribution.
     bool grOverflowCalibrateOnly = false;
+    // NN project (pre-route features): dump each net's name and pins (access-box summary)
+    // right after db init, before any routing -- read-only, no effect on routing. Empty
+    // dumpNetPinsFile disables it. exitAfterDumpNetPins skips routing entirely, so pins
+    // can be added to an earlier run's dataset without re-routing the design.
+    std::string dumpNetPinsFile;
+    bool exitAfterDumpNetPins = false;
     double rrrInitVioCostDiscount = 0.1;
     double rrrFadeCoeff = 0.01;  // should be <= 0.5 to make sure fade/(1-fade) <= 1
 

@@ -98,6 +98,13 @@ void runISPD18Flow(const boost::program_options::variables_map& vm) {
     if (vm.count("reportFinalUnresolvedNets")) {
         db::setting.reportFinalUnresolvedNets = vm.at("reportFinalUnresolvedNets").as<bool>();
     }
+    // NN project pre-route pin dump.
+    if (vm.count("dumpNetPinsFile")) {
+        db::setting.dumpNetPinsFile = vm.at("dumpNetPinsFile").as<std::string>();
+    }
+    if (vm.count("exitAfterDumpNetPins")) {
+        db::setting.exitAfterDumpNetPins = vm.at("exitAfterDumpNetPins").as<bool>();
+    }
     if (vm.count("grOverflowSeedPriorityOnly")) {
         db::setting.grOverflowSeedPriorityOnly = vm.at("grOverflowSeedPriorityOnly").as<bool>();
     }
@@ -187,6 +194,13 @@ void runISPD18Flow(const boost::program_options::variables_map& vm) {
     if (!db::setting.dumpNetGraphDir.empty()) {
         database.writeNetGraphManifest(db::setting.dumpNetGraphDir + "/manifest.csv");
     }
+    if (!db::setting.dumpNetPinsFile.empty()) {
+        database.writeNetPinsCSV(db::setting.dumpNetPinsFile);
+        if (db::setting.exitAfterDumpNetPins) {
+            log() << "exitAfterDumpNetPins: wrote " << db::setting.dumpNetPinsFile << ", skipping routing" << std::endl;
+            return;
+        }
+    }
     // D6: seed iter 0's hist cost from a prior run's dump, before any routing happens.
     if (!db::setting.histWarmStartFile.empty()) {
         database.loadHistCostCSV(db::setting.histWarmStartFile);
@@ -261,6 +275,8 @@ int main(int argc, char* argv[]) {
                 ("grOverflowThreshold", value<int>())
                 ("grOverflowWeight", value<double>())
                 ("reportFinalUnresolvedNets", value<bool>())
+                ("dumpNetPinsFile", value<std::string>())
+                ("exitAfterDumpNetPins", value<bool>())
                 ("grOverflowSeedPriorityOnly", value<bool>())
                 ("grOverflowCalibrateOnly", value<bool>())
                 ("rrrInitVioCostDiscount", value<double>())
