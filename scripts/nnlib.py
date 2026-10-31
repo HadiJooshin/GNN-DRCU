@@ -32,6 +32,18 @@ G_DENS = ["dens_deg", "dens_ovl_area", "dens_ovl_ratio"]
 G_DESIGN = ["d_nlayers", "d_m2pitch_um", "d_contest19"]  # optional, off by default
 G_SCHED = ["sched_batch_frac"]  # off by default; ablation only
 PERNET = G_EST + G_GEOM + G_PINS  # default per-net feature set
+
+
+def PCT(cols):
+    """Names of the per-design percentile versions of cols (added by load_nodes(pct=True))."""
+    return [c + "_pct" for c in cols]
+
+
+# Phase 3 feature sets (raw values, per-design percentiles, or both; "+dens" adds the density group)
+FEATSETS = {
+    "raw": PERNET, "pct": PCT(PERNET), "both": PERNET + PCT(PERNET), "raw+estpct": PERNET + ["est_vertices_pct"],
+    "raw+dens": PERNET + G_DENS, "pct+dens": PCT(PERNET + G_DENS), "both+dens": PERNET + G_DENS + PCT(PERNET + G_DENS),
+}
 # heavy-tailed nonnegative features get log1p before standardization (linear models / NNs)
 LOG_FEATS = set(G_EST + ["g_nstrips", "g_area", "g_bbox_w", "g_bbox_h", "g_bbox_area", "g_aspect"]
                 + [f"g_area_L{l}" for l in range(9)]
@@ -39,7 +51,8 @@ LOG_FEATS = set(G_EST + ["g_nstrips", "g_area", "g_bbox_w", "g_bbox_h", "g_bbox_
                 + G_DENS)
 
 
-def load_nodes(designs=DESIGNS):
+def load_nodes(designs=DESIGNS, pct=False):
+    """pct=True adds <feature>_pct = percentile rank of the feature within its own design (ties averaged)."""
     out = []
     for d in designs:
         df = pd.read_parquet(f"{DATA}/{d}/nodes.parquet")
@@ -48,6 +61,9 @@ def load_nodes(designs=DESIGNS):
         df["d_m2pitch_um"] = m["tech"]["m2_pitch_dbu"] / m["tech"]["dbu_per_um"]
         df["d_contest19"] = int(d.startswith("ispd19"))
         df["family"] = FAMILY_OF[d]
+        if pct:
+            cols = PERNET + G_DENS
+            df[PCT(cols)] = df[cols].rank(pct=True).astype(np.float32).values
         out.append(df)
     return pd.concat(out, ignore_index=True)
 
@@ -90,10 +106,41 @@ def cross_contest_folds(train_contest, test_contest):
             yield f, [d for d in DESIGNS if d.startswith(train_contest) and FAMILY_OF[d] != f], test
 
 
+def protocol_folds(name):
+    """lofo: mixed-contest training; lofo19 / lofo18: train only on that contest's other families;
+    x19to18 / x18to19: cross-contest. ("within" is a row mask, built by the caller.)"""
+    return {"lofo": lambda: list(lofo_folds()),
+            "lofo19": lambda: list(cross_contest_folds("ispd19", "ispd19")),
+            "lofo18": lambda: list(cross_contest_folds("ispd18", "ispd18")),
+            "x19to18": lambda: list(cross_contest_folds("ispd19", "ispd18")),
+            "x18to19": lambda: list(cross_contest_folds("ispd18", "ispd19"))}[name]()
+
+
+def within_mask(n):
+    """Phase 2 within-design split (seeded 70/30 over all nets in DESIGNS order)."""
+    return np.random.default_rng(0).random(n) < 0.7
+
+
 # ---------------- metrics ----------------
 def _order(score, seed=0):
     tb = np.random.default_rng(seed).random(len(score))  # random tie-break, fixed seed
     return np.lexsort((tb, -np.asarray(score, dtype=np.float64)))
+
+
+def top_by(score, m):
+    """Indices of the m highest scores (same random tie-break as the metrics)."""
+    return _order(score)[:max(0, min(len(score), int(m)))]
+
+
+def rerank_pak(y, size_score, model_score, mult=2):
+    """P@K when the model only re-orders size sort's top mult*K nets (K = #positives).
+    Returns (P@K, ceiling = positives among the candidates / K, capped at 1)."""
+    y = np.asarray(y).astype(int); k = int(y.sum())
+    if k == 0:
+        return np.nan, np.nan
+    c = top_by(size_score, mult * k)
+    ys = y[c][_order(np.asarray(model_score)[c])]
+    return ys[:k].mean(), min(1.0, ys.sum() / k)
 
 
 def rank_metrics(y, score):

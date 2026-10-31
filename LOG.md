@@ -47,3 +47,19 @@
 - Cross-contest: 19->18 fails (gbdt 0.058, logreg+dens 0.121 vs within-contest LOFO 0.37). 18->19: no model beats size sort (logreg 0.348 vs 0.396).
 - Within-design 70/30 (optimistic): gbdt ISPD-19 0.443, ISPD-18 0.466. Much of the remaining gap to LOFO is netlist-specific.
 - best_single picks: y_persist12 g_bbox_area/g_area/g_area_L1/p_bbox_area (+); y_persist p_frac_L0 (-) in every fold (a macro/upper-layer pin proxy that fails on ISPD-19, P@K 0.093); y_any g_area (+).
+
+## 2026-10-31 Improved baselines + Phase 3 MLP (CHECKPOINT 3)
+- User requests before Phase 3: per-design percentile features (`<f>_pct`, rank within design), raw/pct/both feature sets; ISPD-19-only (lofo19) and ISPD-18-only (lofo18) leave-one-family-out training; est_vertices percentile; a top-2K re-rank metric; F5 columns; contests kept separate.
+- Code: nnlib (PCT, FEATSETS, protocol_folds, top_by, rerank_pak), scripts/phase3_base.py, phase3_mlp.py, phase3_eval.py, run_phase3.sh. Held-out scores are in data/preds/phase3 (not in git). All tables are in results/phase3/REPORT.md.
+- LR now runs as exact full-batch L-BFGS on the GPU (same objective as sklearn). It reproduces Phase 2 logreg on F7: Spearman 0.9998, P@K 0.377 vs 0.373. GBDT raw reproduces Phase 2 exactly. The machine was shared (another user's router jobs held about 50 cores); my jobs used 28 threads.
+- MLP: 256-256-128, GELU, dropout 0.1, AdamW 2e-3 with cosine decay, 4000 steps x 4096, design-balanced sampling, checkpoint chosen by macro AP on a 5% hold-out of the training nets, 3 seeds. About 11 s per fit, seed std of macro P@K 0.002–0.02.
+- ISPD-19 (bar: size sort 0.396):
+  - Mixed training (lofo): nothing beats size sort. Best: p2 logreg+dens 0.398 and lr_raw 0.386.
+  - Percentiles help GBDT under mixed training (0.326 -> 0.375; F5 0.258 -> 0.316), but do not close the gap.
+  - ISPD-19-only training is the bigger fix. gbdt_raw 0.326 -> 0.390. On F5, GBDT trained on ISPD-19 only ties size sort (0.364 vs 0.364), so it has essentially learned size sort.
+  - Best: lofo19 gbdt_both+dens P@K 0.408, PR-AUC 0.346 vs 0.337, re-rank 0.419 (ceiling 0.504). By family: +0.107 F8, +0.029 F6, +0.017 F1, +0.008 F3, +0.007 F5, -0.070 F7.
+  - The gain comes from 19_5 and is small elsewhere. The configuration was picked as the best of about 12, so the 0.012 margin is optimistic.
+  - MLP: best 0.388 ± 0.011 (lofo19 both+dens), below size sort. Raw MLP breaks on F5 when trained only on the small ISPD-19 designs (0.15 vs 0.34; it extrapolates in scale where trees saturate). Percentiles reduce this to 0.25–0.30.
+  - The re-ranker trained only on top-2K candidates (gbdt_rr) is no better than using the global model as a re-ranker (0.408 vs 0.419).
+- ISPD-18: ISPD-18-only training is best. gbdt_raw 0.396, gbdt_both+dens 0.403, mlp_both+dens 0.405 ± 0.005. Percentiles hurt under mixed training (0.373 -> 0.305) and are neutral under 18-only. The re-rank ceiling is 0.090, so a re-ranking approach is pointless on ISPD-18.
+- Within split (optimistic): the MLP matches GBDT (ISPD-19 0.472 vs 0.467; ISPD-18 0.578 vs 0.575). Cross-contest: the MLP is worse than LR (x18to19 0.27 vs 0.35).

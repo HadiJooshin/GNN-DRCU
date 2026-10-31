@@ -1,0 +1,73 @@
+loaded (4179432, 82)
+[lofo19] F1 gbdt_raw           54.3s {'top_gain': ['g_area', 'p_acc_mean', 'g_area_L1', 'p_bbox_h', 'p_frac_L0'], 'n_train': 3127781}
+[lofo19] F1 gbdt_pct           73.3s {'top_gain': ['g_area_pct', 'p_acc_mean_pct', 'p_maxlayer_pct', 'g_bbox_area_pct', 'p_count_pct'], 'n_train': 3127781}
+[lofo19] F1 gbdt_both          39.7s {'top_gain': ['g_area_pct', 'p_acc_mean_pct', 'p_maxlayer_pct', 'p_frac_L0_pct', 'g_bbox_area_pct'], 'n_train': 3127781}
+[lofo19] F1 gbdt_raw+estpct    29.8s {'top_gain': ['est_vertices_pct', 'p_acc_mean', 'g_area', 'p_frac_L0', 'p_bbox_h'], 'n_train': 3127781}
+[lofo19] F1 gbdt_pct+dens      39.4s {'top_gain': ['dens_ovl_area_pct', 'g_area_pct', 'p_maxlayer_pct', 'p_acc_mean_pct', 'p_frac_L0_pct'], 'n_train': 3127781}
+[lofo19] F1 gbdt_both+dens     59.8s {'top_gain': ['dens_ovl_area_pct', 'p_maxlayer_pct', 'g_area_pct', 'p_acc_min_pct', 'p_acc_mean_pct'], 'n_train': 3127781}
+[lofo19] F1 lr_raw             11.7s {'n_train': 3127781}
+[lofo19] F1 lr_pct              7.4s {'n_train': 3127781}
+[lofo19] F1 lr_both            15.0s {'n_train': 3127781}
+[lofo19] F1 lr_raw+estpct      10.4s {'n_train': 3127781}
+[lofo19] F1 lr_both+dens       14.0s {'n_train': 3127781}
+[lofo19] F1 gbdt_rr_both        9.0s {'top_gain': ['g_area_pct', 'p_maxlayer_pct', 'p_count_pct', 'g_area_L2_pct', 'est_vertices_pct'], 'n_train': 345422}
+[lofo19] F3 gbdt_raw           28.9s {'top_gain': ['g_area', 'p_acc_mean', 'g_area_L1', 'p_bbox_h', 'p_frac_L0'], 'n_train': 3058647}
+[lofo19] F3 gbdt_pct           25.2s {'top_gain': ['g_area_pct', 'p_acc_mean_pct', 'g_bbox_area_pct', 'p_count_pct', 'g_area_L1_pct'], 'n_train': 3058647}
+[lofo19] F3 gbdt_both          45.5s {'top_gain': ['g_area_pct', 'p_acc_mean_pct', 'g_bbox_area_pct', 'p_count_pct', 'p_frac_L0_pct'], 'n_train': 3058647}
+[lofo19] F3 gbdt_raw+estpct    39.9s {'top_gain': ['est_vertices_pct', 'g_area', 'p_acc_mean', 'p_bbox_h', 'p_frac_L0'], 'n_train': 3058647}
+[lofo19] F3 gbdt_pct+dens      32.5s {'top_gain': ['dens_ovl_area_pct', 'g_area_pct', 'p_acc_mean_pct', 'p_maxlayer_pct', 'p_count_pct'], 'n_train': 3058647}
+[lofo19] F3 gbdt_both+dens    248.3s {'top_gain': ['dens_ovl_area_pct', 'g_area_pct', 'p_acc_mean_pct', 'p_maxlayer_pct', 'p_count_pct'], 'n_train': 3058647}
+[lofo19] F3 lr_raw             10.5s {'n_train': 3058647}
+[lofo19] F3 lr_pct              8.9s {'n_train': 3058647}
+[lofo19] F3 lr_both            14.4s {'n_train': 3058647}
+[lofo19] F3 lr_raw+estpct      12.0s {'n_train': 3058647}
+[lofo19] F3 lr_both+dens       16.4s {'n_train': 3058647}
+[lofo19] F3 gbdt_rr_both       79.0s {'top_gain': ['g_area_pct', 'p_maxlayer_pct', 'g_area', 'g_area_L0', 'est_vertices_pct'], 'n_train': 333570}
+[lofo19] F5 gbdt_raw           44.7s {'top_gain': ['p_hpwl', 'g_area', 'g_bbox_area', 'p_acc_mean', 'p_bbox_h'], 'n_train': 265104}
+[lofo19] F5 gbdt_pct           43.6s {'top_gain': ['g_area_pct', 'g_bbox_area_pct', 'p_maxlayer_pct', 'g_area_L1_pct', 'p_frac_L0_pct'], 'n_train': 265104}
+[lofo19] F5 gbdt_both          60.7s {'top_gain': ['g_area_pct', 'p_hpwl', 'g_bbox_area', 'g_bbox_area_pct', 'g_area'], 'n_train': 265104}
+[lofo19] F5 gbdt_raw+estpct    34.9s {'top_gain': ['p_hpwl', 'g_area', 'g_bbox_area', 'p_acc_mean', 'p_bbox_h'], 'n_train': 265104}
+[lofo19] F5 gbdt_pct+dens      41.6s {'top_gain': ['dens_ovl_area_pct', 'g_area_pct', 'p_maxlayer_pct', 'dens_ovl_ratio_pct', 'p_frac_L0_pct'], 'n_train': 265104}
+[lofo19] F5 gbdt_both+dens     60.5s {'top_gain': ['dens_ovl_area_pct', 'dens_ovl_area', 'p_hpwl', 'p_maxlayer_pct', 'dens_ovl_ratio'], 'n_train': 265104}
+[lofo19] F5 lr_raw              4.5s {'n_train': 265104}
+[lofo19] F5 lr_pct              4.0s {'n_train': 265104}
+[lofo19] F5 lr_both             5.9s {'n_train': 265104}
+[lofo19] F5 lr_raw+estpct       6.2s {'n_train': 265104}
+[lofo19] F5 lr_both+dens        6.8s {'n_train': 265104}
+[lofo19] F5 gbdt_rr_both       28.2s {'top_gain': ['g_area', 'p_maxlayer_pct', 'g_area_L1', 'est_vertices', 'p_frac_L0_pct'], 'n_train': 26484}
+[lofo19] F6 gbdt_raw          184.8s {'top_gain': ['g_area', 'p_acc_mean', 'g_bbox_area', 'g_area_L1', 'p_bbox_h'], 'n_train': 3122295}
+[lofo19] F6 gbdt_pct          146.8s {'top_gain': ['g_area_pct', 'p_acc_mean_pct', 'g_area_L1_pct', 'g_bbox_area_pct', 'p_maxlayer_pct'], 'n_train': 3122295}
+[lofo19] F6 gbdt_both         199.0s {'top_gain': ['g_area_pct', 'p_acc_mean_pct', 'g_area_L1_pct', 'g_bbox_area_pct', 'g_area_L1'], 'n_train': 3122295}
+[lofo19] F6 gbdt_raw+estpct   169.1s {'top_gain': ['g_area', 'est_vertices_pct', 'p_acc_mean', 'p_frac_L0', 'p_bbox_h'], 'n_train': 3122295}
+[lofo19] F6 gbdt_pct+dens     155.7s {'top_gain': ['dens_ovl_area_pct', 'p_acc_mean_pct', 'g_area_pct', 'g_area_L1_pct', 'p_maxlayer_pct'], 'n_train': 3122295}
+[lofo19] F6 gbdt_both+dens    211.5s {'top_gain': ['dens_ovl_area_pct', 'p_acc_mean_pct', 'g_area_pct', 'p_maxlayer_pct', 'g_area_L1'], 'n_train': 3122295}
+[lofo19] F6 lr_raw             11.7s {'n_train': 3122295}
+[lofo19] F6 lr_pct              9.5s {'n_train': 3122295}
+[lofo19] F6 lr_both            15.8s {'n_train': 3122295}
+[lofo19] F6 lr_raw+estpct      10.6s {'n_train': 3122295}
+[lofo19] F6 lr_both+dens       16.3s {'n_train': 3122295}
+[lofo19] F6 gbdt_rr_both       34.4s {'top_gain': ['g_area', 'g_area_L1', 'p_maxlayer_pct', 'g_area_L0', 'p_frac_L0_pct'], 'n_train': 345398}
+[lofo19] F7 gbdt_raw          155.1s {'top_gain': ['g_area_L1', 'p_acc_mean', 'p_count', 'g_area_L2', 'p_bbox_h'], 'n_train': 2979321}
+[lofo19] F7 gbdt_pct          156.2s {'top_gain': ['g_area_L1_pct', 'g_area_pct', 'p_count_pct', 'p_acc_mean_pct', 'p_frac_L0_pct'], 'n_train': 2979321}
+[lofo19] F7 gbdt_both         168.1s {'top_gain': ['g_area_pct', 'g_area_L1_pct', 'p_acc_mean_pct', 'p_count_pct', 'p_frac_L0_pct'], 'n_train': 2979321}
+[lofo19] F7 gbdt_raw+estpct   135.3s {'top_gain': ['g_area_L1', 'est_vertices_pct', 'p_acc_mean', 'p_count', 'p_frac_L0'], 'n_train': 2979321}
+[lofo19] F7 gbdt_pct+dens     140.9s {'top_gain': ['dens_ovl_area_pct', 'g_area_L1_pct', 'p_acc_mean_pct', 'p_count_pct', 'p_frac_L0_pct'], 'n_train': 2979321}
+[lofo19] F7 gbdt_both+dens    180.9s {'top_gain': ['dens_ovl_area_pct', 'p_acc_mean_pct', 'g_area_L1_pct', 'p_frac_L0_pct', 'p_maxlayer_pct'], 'n_train': 2979321}
+[lofo19] F7 lr_raw              9.7s {'n_train': 2979321}
+[lofo19] F7 lr_pct              8.7s {'n_train': 2979321}
+[lofo19] F7 lr_both            13.0s {'n_train': 2979321}
+[lofo19] F7 lr_raw+estpct       9.9s {'n_train': 2979321}
+[lofo19] F7 lr_both+dens       14.0s {'n_train': 2979321}
+[lofo19] F7 gbdt_rr_both       19.0s {'top_gain': ['p_count', 'g_area_L1', 'p_maxlayer_pct', 'p_count_pct', 'g_area_L2'], 'n_train': 335656}
+[lofo19] F8 gbdt_raw           82.5s {'top_gain': ['g_area_L1', 'p_acc_mean', 'g_area', 'p_bbox_h', 'est_vertices'], 'n_train': 3101517}
+[lofo19] F8 gbdt_pct           40.8s {'top_gain': ['g_area_pct', 'g_nstrips_pct', 'p_acc_mean_pct', 'g_area_L1_pct', 'p_count_pct'], 'n_train': 3101517}
+[lofo19] F8 gbdt_both          89.6s {'top_gain': ['g_area_pct', 'g_nstrips_pct', 'p_acc_mean_pct', 'p_count_pct', 'g_area_L1'], 'n_train': 3101517}
+[lofo19] F8 gbdt_raw+estpct    96.5s {'top_gain': ['est_vertices_pct', 'p_acc_mean', 'p_bbox_h', 'g_area_L1', 'g_area'], 'n_train': 3101517}
+[lofo19] F8 gbdt_pct+dens      60.8s {'top_gain': ['dens_ovl_area_pct', 'p_acc_mean_pct', 'g_area_pct', 'p_count_pct', 'g_area_L1_pct'], 'n_train': 3101517}
+[lofo19] F8 gbdt_both+dens     42.9s {'top_gain': ['dens_ovl_area_pct', 'p_acc_mean_pct', 'g_area_pct', 'g_area_L1', 'p_count_pct'], 'n_train': 3101517}
+[lofo19] F8 lr_raw             10.1s {'n_train': 3101517}
+[lofo19] F8 lr_pct             13.4s {'n_train': 3101517}
+[lofo19] F8 lr_both            13.0s {'n_train': 3101517}
+[lofo19] F8 lr_raw+estpct      10.1s {'n_train': 3101517}
+[lofo19] F8 lr_both+dens       13.1s {'n_train': 3101517}
+[lofo19] F8 gbdt_rr_both        7.8s {'top_gain': ['g_area_L1', 'g_area_pct', 'g_nstrips_pct', 'g_area_L0', 'est_vertices_pct'], 'n_train': 344630}

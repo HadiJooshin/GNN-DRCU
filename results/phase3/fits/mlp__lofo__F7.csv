@@ -1,0 +1,3 @@
+protocol,fold,model,fit_s,val_macro_ap,best_step,n_train
+lofo,F7,mlp_raw_s0,11.3,0.4762,2750,4027820
+lofo,F7,mlp_pct_s0,10.4,0.4965,3500,4027820

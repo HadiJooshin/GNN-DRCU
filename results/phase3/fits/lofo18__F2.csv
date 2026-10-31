@@ -1,0 +1,13 @@
+protocol,fold,model,fit_s,top_gain,n_train
+lofo18,F2,gbdt_raw,14.1,"['p_hpwl', 'g_area', 'p_spread', 'p_acc_mean', 'g_bbox_area']",975549
+lofo18,F2,gbdt_pct,11.7,"['p_spread_pct', 'p_hpwl_pct', 'p_count_pct', 'g_area_pct', 'p_acc_mean_pct']",975549
+lofo18,F2,gbdt_both,21.0,"['p_spread_pct', 'p_hpwl_pct', 'p_hpwl', 'g_area_pct', 'p_count']",975549
+lofo18,F2,gbdt_raw+estpct,15.5,"['p_hpwl', 'g_area', 'p_spread', 'p_acc_mean', 'p_count']",975549
+lofo18,F2,gbdt_pct+dens,13.6,"['p_spread_pct', 'p_hpwl_pct', 'dens_ovl_ratio_pct', 'dens_deg_pct', 'g_bbox_area_pct']",975549
+lofo18,F2,gbdt_both+dens,23.0,"['p_spread_pct', 'p_hpwl_pct', 'dens_ovl_ratio', 'p_hpwl', 'g_bbox_area_pct']",975549
+lofo18,F2,lr_raw,7.4,,975549
+lofo18,F2,lr_pct,8.4,,975549
+lofo18,F2,lr_both,10.3,,975549
+lofo18,F2,lr_raw+estpct,5.9,,975549
+lofo18,F2,lr_both+dens,7.5,,975549
+lofo18,F2,gbdt_rr_both,2.5,"['g_area_L4_pct', 'p_count_pct', 'p_hpwl', 'g_area_L4', 'g_area_L8_pct']",19018
