@@ -1,0 +1,17 @@
+benchmark,iter,phase,wall_s
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,-1,io_read,4.3396
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,-1,db_init,40.5128
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,0,schedule,40.4222
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,0,route_total,360.727
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,1,updateCost_ripup,21.8778
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,1,schedule,4.7603
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,1,route_total,140.526
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,2,updateCost_ripup,20.4329
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,2,schedule,1.81678
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,2,route_total,225.424
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,3,updateCost_ripup,20.4422
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,3,schedule,1.57835
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,3,route_total,367.568
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,4,postScheduler,66.2251
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,-1,run_total,1412.49
+/home/hadi/drcu/run/nn_v1/ispd18_test10/ispd18_test10.solution.def,-1,io_write,25.2406
