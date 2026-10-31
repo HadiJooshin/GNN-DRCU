@@ -1,0 +1,612 @@
+[   0.000] ------------------------------------------------------------------------------ 
+[   0.000]                     ISPD 2019 - Detailed Routing Contest                       
+[   0.000]                              Team number : 15                                  
+[   0.000]                              Team name: Dr. CU                                 
+[   0.000]         Members: Gengjie Chen, Haocheng Li, Bentian Jiang, Jingsong Chen,      
+[   0.000]                  Evangeline F.Y. Young                                         
+[   0.000]         Affiliation: The Chinese University of Hong Kong                       
+[   0.000] ------------------------------------------------------------------------------ 
+[   0.000] Input .lef file   : /home/hadi/drcu/DART/benchmarks/ispd/ispd18_test6/ispd18_test6.input.lef
+[   0.000] Input .def file.  : /home/hadi/drcu/DART/benchmarks/ispd/ispd18_test6/ispd18_test6.input.def
+[   0.000] Input .guide file : /home/hadi/drcu/DART/benchmarks/ispd/ispd18_test6/ispd18_test6.input.guide
+[   0.000] # of threads      : 8
+[   0.000] Runtime limit (sec): 2000000000
+[   0.000] Output file name  : /home/hadi/drcu/run/nn_v1/ispd18_test6/ispd18_test6.solution.def
+[   0.000] multiNetVerbose   : HIGH
+[   0.000] dumpNetPinsFile   : /home/hadi/drcu/run/nn_v1/ispd18_test6/ispd18_test6.pins.csv
+[   0.000] dbVerbose         : MIDDLE
+[   0.001] 
+[   2.075] 
+[   2.075] ################################################################
+[   2.075] Start initializing database
+[   2.075] 
+[   2.075] Die region (in DBU): [x: (0, 1715200), y: (0, 1062400)]
+[   2.075] 
+[   2.075] Init RouteGrid ...
+[   2.076] Warning in MetalLayer: For Metal9, no spacing rules...
+[   2.076] Warning: In layer Metal9, width = 1000 > maxEolWidth = 0
+[   2.706] Set unit vio cost with discount of 1 
+[   2.706] METAL LAYERS
+[   2.706] Metal1: dir=X, idx=0, tracks=(locs=200-1715000,pitch=200,#=8575), crossPts=(locs=100-1062300,#=5312), #grids=45550400)
+[   2.706] Metal2: dir=Y, idx=1, tracks=(locs=100-1062300,pitch=200,#=5312), crossPts=(locs=200-1715000,#=8575), #grids=45550400)
+[   2.706] Metal3: dir=X, idx=2, tracks=(locs=200-1715000,pitch=200,#=8575), crossPts=(locs=100-1062300,#=5312), #grids=45550400)
+[   2.706] Metal4: dir=Y, idx=3, tracks=(locs=100-1062300,pitch=200,#=5312), crossPts=(locs=200-1732400,#=11491), #grids=61040192)
+[   2.706] Metal5: dir=X, idx=4, tracks=(locs=200-1732400,pitch=300,#=5775), crossPts=(locs=100-1593400,#=8853), #grids=51126075)
+[   2.706] Metal6: dir=Y, idx=5, tracks=(locs=100-1593400,pitch=300,#=5312), crossPts=(locs=200-1732400,#=8633), #grids=45858496)
+[   2.706] Metal7: dir=X, idx=6, tracks=(locs=200-1715000,pitch=400,#=4288), crossPts=(locs=100-1593400,#=7082), #grids=30367616)
+[   2.706] Metal8: dir=Y, idx=7, tracks=(locs=500-1062100,pitch=400,#=2655), crossPts=(locs=200-1715000,#=4288), #grids=11384640)
+[   2.706] Metal9: dir=X, idx=8, tracks=(locs=2200-1714200,pitch=2000,#=857), crossPts=(locs=500-1062100,#=2655), #grids=2275335)
+[   2.706] The total number of grid points is 338703554
+[   2.706] The total length of tracks is 67224603500 DBU 
+[   2.706] (Note: dir=Y means that each track is horizontal and has differnt Y)
+[   2.706] Metal layer design rules: 
+[   2.706] Metal1: width=100, paraSpace=(default=100, 0:[100], 200:[120], 700:[200], 940:[260], 1260:[300]), eolSpace=(140:140, ), minArea=46000
+[   2.706] Metal2: width=100, paraSpace=(default=100, 0:[100], 180:[120], 320:[200], 940:[260], 1260:[300]), eolSpace=(160:160, ), minArea=56000
+[   2.706] Metal3: width=100, paraSpace=(default=100, 0:[100], 180:[120], 320:[200], 940:[260], 1260:[300]), eolSpace=(160:160, ), minArea=68000
+[   2.706] Metal4: width=100, paraSpace=(default=100, 0:[100], 180:[120], 320:[200], 940:[260], 1260:[300]), eolSpace=(160:160, ), minArea=68000
+[   2.706] Metal5: width=140, paraSpace=(default=160, 0:[160], 200:[240], 320:[300], 940:[360], 1260:[400]), eolSpace=(180:180, ), minArea=68000
+[   2.706] Metal6: width=140, paraSpace=(default=160, 0:[160], 200:[240], 320:[300], 940:[360], 1260:[400]), eolSpace=(180:180, ), minArea=68000
+[   2.706] Metal7: width=200, paraSpace=(default=200, 0:[200], 400:[240], 800:[320], 3000:[1000]), eolSpace=(240:240, ), minArea=208000
+[   2.706] Metal8: width=200, paraSpace=(default=200, 0:[200], 400:[240], 800:[320], 3000:[1000]), eolSpace=(240:240, ), minArea=208000
+[   2.706] Metal9: width=1000, paraSpace=(default=1000, 0:[1000], 3000:[1300], 9000:[3000], 3000:[900]), eolSpace=(), minArea=4000000
+[   2.706] Wire conflict LUT: 
+[   2.706] Metal1: wire(5312,(-1, 1)), wireTopVia(3,1,3)
+[   2.706] Metal2: wire(8575,(-1, 1)), wireBotVia(3,1,3), wireTopVia(5,1,3)
+[   2.706] Metal3: wire(5312,(-1, 1)), wireBotVia(5,1,3), wireTopVia(5,1,3)
+[   2.707] Metal4: wire(11491,(-2, 2)), wireBotVia(5,1,5), wireTopVia(1,1,5)
+[   2.707] Metal5: wire(8853,(-2, 2)), wireBotVia(1,1,5), wireTopVia(1,1,5)
+[   2.707] Metal6: wire(8633,(-2, 2)), wireBotVia(1,1,5), wireTopVia(1,3,9)
+[   2.707] Metal7: wire(7082,(-2, 2)), wireBotVia(1,3,9), wireTopVia(1,3,9)
+[   2.707] Metal8: wire(4288,(-1, 1)), wireBotVia(1,3,5), wireTopVia(1,5,5)
+[   2.707] Metal9: wire(2655,(-4, 4)), wireBotVia(1,1,11)
+[   2.707] CUT LAYERS
+[   2.707] Via1: idx=0, viaTypes=VIA12_1C (VIA12_1C_H VIA12_1C_V ), #vias=45550400
+[   2.737] Via2: idx=1, viaTypes=VIA23_1C (VIA23_1C_H VIA23_1C_V VIA23_1ST_E VIA23_1ST_W ), #vias=45550400
+[   2.792] Via3: idx=2, viaTypes=VIA34_1C (VIA34_1C_H VIA34_1C_V VIA34_1ST_N VIA34_1ST_S ), #vias=45550400
+[   2.839] Via4: idx=3, viaTypes=VIA45_1C (), #vias=30676800
+[   2.855] Via5: idx=4, viaTypes=VIA5_0_VH (), #vias=30676800
+[   2.861] Via6: idx=5, viaTypes=VIA6_0_HV (), #vias=22777856
+[   2.869] Via7: idx=6, viaTypes=VIA7_0_VH (), #vias=11384640
+[   2.875] Via8: idx=7, viaTypes=VIA8_0_VH (), #vias=2275335
+[   2.878] Cut layer design rules: 
+[   2.878] Via1: width=100, space=150
+[   2.878] Via2: width=100, space=150
+[   2.878] Via3: width=100, space=150
+[   2.878] Via4: width=100, space=150
+[   2.878] Via5: width=140, space=150
+[   2.878] Via6: width=200, space=200
+[   2.878] Via7: width=200, space=200
+[   2.878] Via8: width=920, space=880
+[   2.878] Via conflict LUT: 
+[   2.878] Via1: viaCut(2,2), viaMetal(2,2), viaBotVia(-,-,-), viaTopVia(8575,3,3), viaBotWire(5312,1,3), viaTopWire(8575,1,3)
+[   2.879] Via2: viaCut(2,2), viaMetal(2,2), viaBotVia(8575,3,3), viaTopVia(5312,3,3), viaBotWire(8575,1,3), viaTopWire(5312,1,3)
+[   2.879] Via3: viaCut(2,2), viaMetal(2,2), viaBotVia(5312,3,3), viaTopVia(11491,3,5), viaBotWire(5312,1,3), viaTopWire(11491,1,5)
+[   2.879] Via4: viaCut(2,1), viaMetal(3,2), viaBotVia(11491,3,5), viaTopVia(8853,3,7), viaBotWire(11491,1,5), viaTopWire(8853,1,5)
+[   2.879] Via5: viaCut(1,1), viaMetal(2,2), viaBotVia(8853,3,7), viaTopVia(8633,3,11), viaBotWire(8853,1,5), viaTopWire(8633,1,5)
+[   2.880] Via6: viaCut(2,1), viaMetal(5,4), viaBotVia(8633,3,11), viaTopVia(7082,3,13), viaBotWire(8633,3,9), viaTopWire(7082,3,9)
+[   2.880] Via7: viaCut(1,1), viaMetal(4,4), viaBotVia(7082,3,13), viaTopVia(4288,5,7), viaBotWire(7082,3,9), viaTopWire(4288,3,5)
+[   2.880] Via8: viaCut(5,1), viaMetal(6,1), viaBotVia(4288,5,7), viaTopVia(-,-,-), viaBotWire(4288,5,5), viaTopWire(2655,1,11)
+[   2.880] The total number of via candidates is 234442631
+[   2.880] ROUTE GRID COST
+[   2.880] unitWireCostRaw (score / DBU) = 0.0025
+[   2.880] unitViaCostRaw (score for each via) = 2
+[   2.880] unitShortVioCostRaw (score for each area of m2Pitch * m2Pitch) = 500
+[   2.880] unitSpaceVioCostRaw (score for each violation) = 500
+[   2.880] unitMinAreaVioCostRaw (score for each violation) = 500
+[   2.880] After normalization by unitWireCostRaw: 
+[   2.880] unitWireCost (in DBU) = 1
+[   2.880] unitViaCost (in DBU) = 800
+[   2.880] unitShortVioCost (coeff for "normal" short) = [500, 500, 500, 500, 700, 700, 1000, 1000, 5000]
+[   2.880] unitSpaceVioCost (in DBU) = 200000
+[   2.880] unitMinAreaVioCost (in DBU) = 200000
+[   2.880] 
+[   2.880] Init NetList ...
+[   3.259] The number of nets is 107701
+[   3.259] The number of pins is 475541
+[   3.259] 
+[   3.259] Mark pin & obs occupancy on RouteGrid ...
+[   3.327] The number of unused pins is 215889
+[   3.327] The number of OBS is 252009
+[   3.327] The number of special net OBS is 0
+[   3.327] The number of fixed objects on each layers:
+[   3.327] Metal1: 1611066
+[   3.327] Metal2: 316572
+[   3.327] Metal7: 1016
+[   3.327] Metal8: 195
+[   3.327] 
+[   3.327] mark fixed metal rtrees... 
+[   3.327] mark fixed metal batch ...
+[   3.369] MEM(MB): init/cur=1014/1161, incr=147
+[   3.369] 
+[   4.435] pinViaMT #threads=8 (dur: min=0.751179, max=0.78128, avg=0.755548) 
+[   4.435] mark fixed metal batch ...
+[   4.443] MEM(MB): init/cur=1248/1248, incr=0
+[   4.443] 
+[   4.445] mark poor wire map... 
+[  18.068] mark poor via map... 
+[  18.068] usePoorViaMap [true, true, false, false, false, false, false, false] 
+[  18.068] Init poorViaMapFast ...
+[  20.550] cutlayer0: poor=23759370, one=6881198, multi=9303, good=14900529, nInterv=9213353, totVia=45550400, ratio=0.202
+[  20.552] cutlayer1: poor=21754116, one=107, multi=0, good=23796177, nInterv=254765, totVia=45550400, ratio=0.006
+[  20.552] MEM(MB): init/cur=1927/2546, incr=619
+[  20.552] 
+[  20.552] Metal1 mtSafeMargin = max { 1200 380 140 } = 1200 
+[  20.552] Metal2 mtSafeMargin = max { 1600 1460 200 } = 1600 
+[  20.552] Metal3 mtSafeMargin = max { 1600 1460 160 } = 1600 
+[  20.552] Metal4 mtSafeMargin = max { 1600 1460 160 } = 1600 
+[  20.552] Metal5 mtSafeMargin = max { 1800 440 180 } = 1800 
+[  20.552] Metal6 mtSafeMargin = max { 1800 1340 180 } = 1800 
+[  20.552] Metal7 mtSafeMargin = max { 3200 1340 240 } = 3200 
+[  20.552] Metal8 mtSafeMargin = max { 3200 2200 240 } = 3200 
+[  20.552] Metal9 mtSafeMargin = max { 12000 2200 0 } = 12000 
+[  20.552] Slice RouteGuides ...
+[  20.552] 
+[  20.843] Construct r-trees for route guides of each net ...
+[  20.843] 
+[  21.072] Finish initializing database
+[  21.072] MEM: cur=3052.73MB, peak=3050.46MB
+[  21.072] 
+[  21.910] Wrote pins of 107701 nets to /home/hadi/drcu/run/nn_v1/ispd18_test6/ispd18_test6.pins.csv
+[  21.910] 
+[  21.910] ################################################################
+[  21.910] Start RRR iteration 0
+[  21.910] 
+[  22.234] Hist wire usage is [(0.1, 3532408)] 
+[  22.234] Hist via usage is [] 
+[  22.234] Set unit vio cost with discount of 0.1 
+[  22.234] defaultGuideExpand = 2 
+[  22.234] wrongWayPointDensity = 0.1 
+[  22.234] addDiffLayerGuides = false 
+[  31.211] preMT #threads=8 (dur: min=8.8683, max=8.90178, avg=8.87593) 
+[  31.211] 
+[  31.211] ----------------------------------------------------------------
+[  31.214] Stage PRE: #nets = 107701
+[  31.214] 	#succ = 107701 (#SUCC_NORMAL = 107589 #SUCC_ONE_PIN = 112 )
+[  31.214] ----------------------------------------------------------------
+[  31.214] 
+[  31.214] Start multi-thread scheduling. There are 107701 nets to route.
+[  57.435] Finish multi-thread scheduling. There will be 103 batches.
+[  57.435] 
+[  57.505] Batch 0 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.0696488, avg=0.0087061), commitMT #threads=8 (dur: min=0, max=6.6681e-05, avg=8.33512e-06), peakM=4974.47, maxV=15015
+[  57.569] Batch 1 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.0630783, avg=0.00788479), commitMT #threads=8 (dur: min=0, max=6.658e-05, avg=8.3225e-06), peakM=4974.47, maxV=17841
+[  57.709] Batch 2 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.139452, avg=0.0174315), commitMT #threads=8 (dur: min=0, max=7.3461e-05, avg=9.18262e-06), peakM=4985.07, maxV=18007
+[  57.878] Batch 3 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.129942, avg=0.0264846), commitMT #threads=8 (dur: min=0, max=0.0123476, avg=0.00308573), peakM=5037.92, maxV=18193
+[  58.001] Batch 4 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.113071, avg=0.0281004), commitMT #threads=8 (dur: min=0, max=0.00693549, avg=0.00173341), peakM=5051.66, maxV=19405
+[  58.077] Batch 5 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.0748829, avg=0.0183233), commitMT #threads=8 (dur: min=0, max=0.000208484, avg=5.14651e-05), peakM=5053.66, maxV=19449
+[  58.155] Batch 6 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.0773266, avg=0.0235794), commitMT #threads=8 (dur: min=0, max=0.00017969, avg=6.54309e-05), peakM=5069.91, maxV=19573
+[  58.240] Batch 7 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.0776754, avg=0.0254856), commitMT #threads=8 (dur: min=0, max=0.00500186, avg=0.000705974), peakM=5082.84, maxV=19801
+[  58.354] Batch 8 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.112107, avg=0.0339884), commitMT #threads=8 (dur: min=0, max=0.000397729, avg=0.000143057), peakM=5085.34, maxV=19862
+[  58.476] Batch 9 done: size=4, mazeMT #threads=8 (dur: min=0, max=0.120331, avg=0.0564574), commitMT #threads=8 (dur: min=0, max=0.000247132, avg=9.86535e-05), peakM=5122.83, maxV=19944
+[  58.558] Batch 10 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.0808146, avg=0.0239702), commitMT #threads=8 (dur: min=0, max=0.000216015, avg=7.83441e-05), peakM=5123.33, maxV=20094
+[  58.676] Batch 11 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.0781171, avg=0.0242379), commitMT #threads=8 (dur: min=0, max=0.00868033, avg=0.001173), peakM=5123.33, maxV=20154
+[  58.812] Batch 12 done: size=4, mazeMT #threads=8 (dur: min=0, max=0.134552, avg=0.057019), commitMT #threads=8 (dur: min=0, max=0.000309926, avg=0.000123263), peakM=5123.83, maxV=20266
+[  58.900] Batch 13 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.0875229, avg=0.0301254), commitMT #threads=8 (dur: min=0, max=0.000234544, avg=8.0837e-05), peakM=5123.83, maxV=20354
+[  58.982] Batch 14 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.0807292, avg=0.0278715), commitMT #threads=8 (dur: min=0, max=0.000224708, avg=8.10809e-05), peakM=5124.33, maxV=20740
+[  59.087] Batch 15 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.0751168, avg=0.0238081), commitMT #threads=8 (dur: min=0, max=0.000350628, avg=0.000113313), peakM=5124.33, maxV=20955
+[  59.182] Batch 16 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.0943334, avg=0.0334248), commitMT #threads=8 (dur: min=0, max=0.000224668, avg=7.20671e-05), peakM=5124.33, maxV=21085
+[  59.292] Batch 17 done: size=5, mazeMT #threads=8 (dur: min=0, max=0.108706, avg=0.0513502), commitMT #threads=8 (dur: min=0, max=0.000241664, avg=0.000133838), peakM=5140.03, maxV=21289
+[  59.384] Batch 18 done: size=4, mazeMT #threads=8 (dur: min=0, max=0.0908372, avg=0.0351559), commitMT #threads=8 (dur: min=0, max=0.00022537, avg=8.62349e-05), peakM=5164.66, maxV=21314
+[  59.472] Batch 19 done: size=4, mazeMT #threads=8 (dur: min=0, max=0.0865792, avg=0.0353588), commitMT #threads=8 (dur: min=0, max=0.000211609, avg=9.08255e-05), peakM=5167.34, maxV=21478
+[  59.555] Batch 20 done: size=5, mazeMT #threads=8 (dur: min=0, max=0.082019, avg=0.0417743), commitMT #threads=8 (dur: min=0, max=0.000237467, avg=0.000124241), peakM=5167.34, maxV=21756
+[  59.656] Batch 21 done: size=4, mazeMT #threads=8 (dur: min=0, max=0.099718, avg=0.0341294), commitMT #threads=8 (dur: min=0, max=0.0002255, avg=0.000101737), peakM=5167.84, maxV=21796
+[  59.742] Batch 22 done: size=5, mazeMT #threads=8 (dur: min=0, max=0.0845943, avg=0.0375727), commitMT #threads=8 (dur: min=0, max=0.000246481, avg=0.000128808), peakM=5168.84, maxV=21976
+[  59.835] Batch 23 done: size=5, mazeMT #threads=8 (dur: min=0, max=0.0922179, avg=0.0396861), commitMT #threads=8 (dur: min=0, max=0.00021909, avg=0.000116763), peakM=5168.84, maxV=22086
+[  59.969] Batch 24 done: size=5, mazeMT #threads=8 (dur: min=0, max=0.0956178, avg=0.0423554), commitMT #threads=8 (dur: min=0, max=0.0143499, avg=0.00504638), peakM=5169.34, maxV=22133
+[  60.212] Batch 25 done: size=6, mazeMT #threads=8 (dur: min=0, max=0.198132, avg=0.0915923), commitMT #threads=8 (dur: min=0, max=0.00996531, avg=0.00718674), peakM=5185.81, maxV=22166
+[  60.396] Batch 26 done: size=9, mazeMT #threads=8 (dur: min=0.0794876, max=0.176404, avg=0.121388), commitMT #threads=8 (dur: min=0.000309466, max=0.000405721, avg=0.000352701), peakM=5217.22, maxV=22401
+[  60.513] Batch 27 done: size=9, mazeMT #threads=8 (dur: min=0.0685634, max=0.115402, avg=0.0846929), commitMT #threads=8 (dur: min=0.000244398, max=0.000347183, avg=0.000286632), peakM=5224.23, maxV=22408
+[  60.610] Batch 28 done: size=14, mazeMT #threads=8 (dur: min=0.0709195, max=0.0956776, avg=0.0798078), commitMT #threads=8 (dur: min=0.000330197, max=0.000430989, avg=0.000362673), peakM=5231.83, maxV=22450
+[  60.695] Batch 29 done: size=14, mazeMT #threads=8 (dur: min=0.0707185, max=0.0829896, avg=0.0767744), commitMT #threads=8 (dur: min=0.000287513, max=0.000328185, avg=0.000307696), peakM=5232.33, maxV=23095
+[  60.867] Batch 30 done: size=21, mazeMT #threads=8 (dur: min=0.103721, max=0.126118, avg=0.112698), commitMT #threads=8 (dur: min=0.000815898, max=0.00706166, avg=0.00164168), peakM=5237.04, maxV=23171
+[  61.095] Batch 31 done: size=28, mazeMT #threads=8 (dur: min=0.171945, max=0.201619, avg=0.179841), commitMT #threads=8 (dur: min=0.00143412, max=0.00895979, avg=0.00520848), peakM=5238.54, maxV=23381
+[  61.334] Batch 32 done: size=33, mazeMT #threads=8 (dur: min=0.168615, max=0.22248, avg=0.189776), commitMT #threads=8 (dur: min=0.0086129, max=0.00942992, avg=0.00901882), peakM=5239.04, maxV=23558
+[  61.578] Batch 33 done: size=38, mazeMT #threads=8 (dur: min=0.217251, max=0.239262, avg=0.22695), commitMT #threads=8 (dur: min=0.000660655, max=0.000773635, avg=0.000695156), peakM=5247.29, maxV=23970
+[  61.788] Batch 34 done: size=41, mazeMT #threads=8 (dur: min=0.190488, max=0.207186, avg=0.198244), commitMT #threads=8 (dur: min=0.00056478, max=0.000639603, avg=0.000578089), peakM=5248.79, maxV=24107
+[  62.012] Batch 35 done: size=52, mazeMT #threads=8 (dur: min=0.210334, max=0.218809, avg=0.213849), commitMT #threads=8 (dur: min=0.00062458, max=0.000683799, avg=0.000641215), peakM=5259.19, maxV=24311
+[  62.364] Batch 36 done: size=57, mazeMT #threads=8 (dur: min=0.331612, max=0.347426, avg=0.334942), commitMT #threads=8 (dur: min=0.000686054, max=0.00073665, avg=0.000699383), peakM=5268.16, maxV=24790
+[  62.656] Batch 37 done: size=61, mazeMT #threads=8 (dur: min=0.249972, max=0.258591, avg=0.253028), commitMT #threads=8 (dur: min=0.00234968, max=0.00994921, avg=0.00498716), peakM=5271.16, maxV=24792
+[  62.934] Batch 38 done: size=65, mazeMT #threads=8 (dur: min=0.263253, max=0.27312, avg=0.266737), commitMT #threads=8 (dur: min=0.000713725, max=0.000812824, avg=0.000733329), peakM=5276.16, maxV=30565
+[  63.241] Batch 39 done: size=77, mazeMT #threads=8 (dur: min=0.284832, max=0.292306, avg=0.288989), commitMT #threads=8 (dur: min=0.0019867, max=0.0020568, avg=0.00202009), peakM=5276.16, maxV=35746
+[  63.679] Batch 40 done: size=77, mazeMT #threads=8 (dur: min=0.415865, max=0.424289, avg=0.420248), commitMT #threads=8 (dur: min=0.00132036, max=0.00846894, avg=0.00223105), peakM=5279.66, maxV=39489
+[  64.023] Batch 41 done: size=96, mazeMT #threads=8 (dur: min=0.328806, max=0.337065, avg=0.331493), commitMT #threads=8 (dur: min=0.000943591, max=0.000978574, avg=0.000952631), peakM=5281.6, maxV=42531
+[  64.457] Batch 42 done: size=97, mazeMT #threads=8 (dur: min=0.403262, max=0.412126, avg=0.407439), commitMT #threads=8 (dur: min=0.00313336, max=0.00322538, avg=0.00317387), peakM=5286.1, maxV=42626
+[  65.035] Batch 43 done: size=115, mazeMT #threads=8 (dur: min=0.560137, max=0.567568, avg=0.563188), commitMT #threads=8 (dur: min=0.00179821, max=0.0018541, avg=0.0018186), peakM=5297.2, maxV=43205
+[  65.465] Batch 44 done: size=114, mazeMT #threads=8 (dur: min=0.413001, max=0.42086, avg=0.415375), commitMT #threads=8 (dur: min=0.00126817, max=0.00130211, avg=0.00127836), peakM=5298.7, maxV=45486
+[  66.086] Batch 45 done: size=131, mazeMT #threads=8 (dur: min=0.602779, max=0.606342, avg=0.604904), commitMT #threads=8 (dur: min=0.00236431, max=0.0024294, avg=0.00239017), peakM=5301.2, maxV=45511
+[  66.779] Batch 46 done: size=131, mazeMT #threads=8 (dur: min=0.639736, max=0.645669, avg=0.641958), commitMT #threads=8 (dur: min=0.0088814, max=0.00993889, avg=0.00906606), peakM=5307.34, maxV=46669
+[  67.598] Batch 47 done: size=128, mazeMT #threads=8 (dur: min=0.79936, max=0.802094, avg=0.800778), commitMT #threads=8 (dur: min=0.00200008, max=0.0020499, avg=0.00201722), peakM=5314.83, maxV=46672
+[  68.467] Batch 48 done: size=153, mazeMT #threads=8 (dur: min=0.825485, max=0.829703, avg=0.826838), commitMT #threads=8 (dur: min=0.00477892, max=0.00491529, avg=0.00483551), peakM=5320.34, maxV=58044
+[  69.263] Batch 49 done: size=156, mazeMT #threads=8 (dur: min=0.777333, max=0.779673, avg=0.778393), commitMT #threads=8 (dur: min=0.00208415, max=0.00213267, avg=0.00209416), peakM=5322.86, maxV=67224
+[  70.215] Batch 50 done: size=183, mazeMT #threads=8 (dur: min=0.902749, max=0.910515, avg=0.905199), commitMT #threads=8 (dur: min=0.0100927, max=0.0106191, avg=0.010297), peakM=5324.49, maxV=68104
+[  71.080] Batch 51 done: size=184, mazeMT #threads=8 (dur: min=0.796525, max=0.799172, avg=0.797567), commitMT #threads=8 (dur: min=0.00744811, max=0.00993611, avg=0.00833014), peakM=5324.64, maxV=72092
+[  72.046] Batch 52 done: size=197, mazeMT #threads=8 (dur: min=0.933853, max=0.937135, avg=0.935378), commitMT #threads=8 (dur: min=0.00528327, max=0.00536807, avg=0.00531644), peakM=5327.57, maxV=73042
+[  73.011] Batch 53 done: size=204, mazeMT #threads=8 (dur: min=0.942825, max=0.945309, avg=0.943875), commitMT #threads=8 (dur: min=0.00293616, max=0.00314977, avg=0.00296708), peakM=5336.52, maxV=76586
+[  74.156] Batch 54 done: size=218, mazeMT #threads=8 (dur: min=1.09802, max=1.10092, avg=1.09893), commitMT #threads=8 (dur: min=0.00801174, max=0.00814484, avg=0.00807263), peakM=5342.96, maxV=77667
+[  75.301] Batch 55 done: size=248, mazeMT #threads=8 (dur: min=1.09775, max=1.1026, avg=1.09917), commitMT #threads=8 (dur: min=0.00637124, max=0.010013, avg=0.00720188), peakM=5346.34, maxV=80526
+[  76.666] Batch 56 done: size=248, mazeMT #threads=8 (dur: min=1.33252, max=1.33495, avg=1.33371), commitMT #threads=8 (dur: min=0.0073454, max=0.0074487, avg=0.0073888), peakM=5347.04, maxV=80855
+[  77.977] Batch 57 done: size=292, mazeMT #threads=8 (dur: min=1.25771, max=1.25997, avg=1.25862), commitMT #threads=8 (dur: min=0.00701273, max=0.00756181, avg=0.00710862), peakM=5347.08, maxV=80873
+[  79.398] Batch 58 done: size=301, mazeMT #threads=8 (dur: min=1.35481, max=1.35694, avg=1.356), commitMT #threads=8 (dur: min=0.0104496, max=0.0106068, avg=0.0104935), peakM=5347.17, maxV=80954
+[  80.934] Batch 59 done: size=292, mazeMT #threads=8 (dur: min=1.4905, max=1.49422, avg=1.49169), commitMT #threads=8 (dur: min=0.00877522, max=0.0088583, avg=0.00880888), peakM=5356.57, maxV=81091
+[  82.381] Batch 60 done: size=332, mazeMT #threads=8 (dur: min=1.4132, max=1.41599, avg=1.41445), commitMT #threads=8 (dur: min=0.00397175, max=0.00401659, avg=0.00398202), peakM=5377.23, maxV=81411
+[  83.644] Batch 61 done: size=328, mazeMT #threads=8 (dur: min=1.23039, max=1.23193, avg=1.23136), commitMT #threads=8 (dur: min=0.00432818, max=0.00437587, avg=0.00434039), peakM=5397.7, maxV=82546
+[  85.140] Batch 62 done: size=362, mazeMT #threads=8 (dur: min=1.46281, max=1.46553, avg=1.46362), commitMT #threads=8 (dur: min=0.00384746, max=0.00385856, avg=0.00385131), peakM=5405.05, maxV=82744
+[  86.768] Batch 63 done: size=381, mazeMT #threads=8 (dur: min=1.57102, max=1.57349, avg=1.57198), commitMT #threads=8 (dur: min=0.00973218, max=0.0100056, avg=0.00979863), peakM=5405.18, maxV=83170
+[  88.409] Batch 64 done: size=414, mazeMT #threads=8 (dur: min=1.58155, max=1.5835, avg=1.58285), commitMT #threads=8 (dur: min=0.00655881, max=0.00665533, avg=0.00658617), peakM=5409.08, maxV=84460
+[  90.101] Batch 65 done: size=421, mazeMT #threads=8 (dur: min=1.60808, max=1.60886, avg=1.60849), commitMT #threads=8 (dur: min=0.0150013, max=0.0152638, avg=0.0150951), peakM=5421.55, maxV=85730
+[  91.900] Batch 66 done: size=452, mazeMT #threads=8 (dur: min=1.74384, max=1.74617, avg=1.74462), commitMT #threads=8 (dur: min=0.00835098, max=0.00840431, avg=0.00837424), peakM=5424.25, maxV=85780
+[  93.721] Batch 67 done: size=488, mazeMT #threads=8 (dur: min=1.75091, max=1.7531, avg=1.75199), commitMT #threads=8 (dur: min=0.011492, max=0.0116586, avg=0.0115306), peakM=5447.28, maxV=86989
+[  95.814] Batch 68 done: size=522, mazeMT #threads=8 (dur: min=2.01983, max=2.03321, avg=2.0221), commitMT #threads=8 (dur: min=0.0136586, max=0.0137868, avg=0.0137113), peakM=5462.57, maxV=87327
+[  97.962] Batch 69 done: size=531, mazeMT #threads=8 (dur: min=2.05204, max=2.05382, avg=2.05259), commitMT #threads=8 (dur: min=0.0148335, max=0.0179554, avg=0.0153133), peakM=5478.92, maxV=87585
+[  99.904] Batch 70 done: size=616, mazeMT #threads=8 (dur: min=1.8557, max=1.8568, avg=1.85634), commitMT #threads=8 (dur: min=0.0157188, max=0.0158558, avg=0.0157383), peakM=5478.92, maxV=88113
+[ 102.034] Batch 71 done: size=652, mazeMT #threads=8 (dur: min=2.0173, max=2.02169, avg=2.01868), commitMT #threads=8 (dur: min=0.0185982, max=0.0225712, avg=0.0196318), peakM=5478.92, maxV=88600
+[ 104.201] Batch 72 done: size=705, mazeMT #threads=8 (dur: min=2.08643, max=2.08867, avg=2.08734), commitMT #threads=8 (dur: min=0.0145063, max=0.0145901, avg=0.0145397), peakM=5478.92, maxV=88917
+[ 106.462] Batch 73 done: size=788, mazeMT #threads=8 (dur: min=2.13682, max=2.13785, avg=2.13748), commitMT #threads=8 (dur: min=0.0165344, max=0.0178619, avg=0.0167663), peakM=5493.49, maxV=89798
+[ 108.842] Batch 74 done: size=851, mazeMT #threads=8 (dur: min=2.28314, max=2.28398, avg=2.28354), commitMT #threads=8 (dur: min=0.01517, max=0.0153257, avg=0.0152237), peakM=5507.91, maxV=90473
+[ 111.389] Batch 75 done: size=877, mazeMT #threads=8 (dur: min=2.43598, max=2.43813, avg=2.43681), commitMT #threads=8 (dur: min=0.0265585, max=0.0267123, avg=0.0266186), peakM=5514.07, maxV=91685
+[ 113.944] Batch 76 done: size=985, mazeMT #threads=8 (dur: min=2.4521, max=2.45281, avg=2.45251), commitMT #threads=8 (dur: min=0.0177662, max=0.0179127, avg=0.0178194), peakM=5515.59, maxV=91884
+[ 116.335] Batch 77 done: size=1087, mazeMT #threads=8 (dur: min=2.26208, max=2.26284, avg=2.26247), commitMT #threads=8 (dur: min=0.0261323, max=0.0262624, avg=0.0262062), peakM=5541.87, maxV=91995
+[ 118.954] Batch 78 done: size=1191, mazeMT #threads=8 (dur: min=2.48751, max=2.48824, avg=2.48788), commitMT #threads=8 (dur: min=0.0222291, max=0.0259454, avg=0.0247763), peakM=5555.9, maxV=92233
+[ 121.817] Batch 79 done: size=1324, mazeMT #threads=8 (dur: min=2.77476, max=2.77555, avg=2.77523), commitMT #threads=8 (dur: min=0.0159037, max=0.016002, avg=0.0159332), peakM=5586.76, maxV=92464
+[ 124.372] Batch 80 done: size=1465, mazeMT #threads=8 (dur: min=2.45844, max=2.45899, avg=2.45877), commitMT #threads=8 (dur: min=0.0139782, max=0.0140303, avg=0.0139974), peakM=5599.16, maxV=92614
+[ 127.516] Batch 81 done: size=1687, mazeMT #threads=8 (dur: min=2.99192, max=2.99777, avg=2.99318), commitMT #threads=8 (dur: min=0.0305353, max=0.0312114, avg=0.0306324), peakM=5614.46, maxV=92919
+[ 130.693] Batch 82 done: size=1892, mazeMT #threads=8 (dur: min=3.05373, max=3.05425, avg=3.05401), commitMT #threads=8 (dur: min=0.0217034, max=0.0217929, avg=0.02173), peakM=5623.9, maxV=93613
+[ 133.835] Batch 83 done: size=2005, mazeMT #threads=8 (dur: min=3.02937, max=3.02975, avg=3.02954), commitMT #threads=8 (dur: min=0.01484, max=0.0149067, avg=0.0148554), peakM=5643.33, maxV=93964
+[ 137.178] Batch 84 done: size=2261, mazeMT #threads=8 (dur: min=3.17159, max=3.17374, avg=3.17222), commitMT #threads=8 (dur: min=0.030867, max=0.0309719, avg=0.0309017), peakM=5653.57, maxV=94270
+[ 140.807] Batch 85 done: size=2464, mazeMT #threads=8 (dur: min=3.43156, max=3.43201, avg=3.43182), commitMT #threads=8 (dur: min=0.0309521, max=0.0310196, avg=0.0309795), peakM=5687.96, maxV=94900
+[ 144.880] Batch 86 done: size=2757, mazeMT #threads=8 (dur: min=3.84104, max=3.84175, avg=3.84138), commitMT #threads=8 (dur: min=0.0336079, max=0.0371343, avg=0.0340822), peakM=5687.96, maxV=95189
+[ 148.828] Batch 87 done: size=3004, mazeMT #threads=8 (dur: min=3.79975, max=3.8002, avg=3.79997), commitMT #threads=8 (dur: min=0.0192057, max=0.0192754, avg=0.0192166), peakM=5698.29, maxV=95289
+[ 153.266] Batch 88 done: size=3225, mazeMT #threads=8 (dur: min=4.24019, max=4.24063, avg=4.24042), commitMT #threads=8 (dur: min=0.0241069, max=0.0262997, avg=0.0243902), peakM=5728.41, maxV=95501
+[ 157.878] Batch 89 done: size=3519, mazeMT #threads=8 (dur: min=4.37152, max=4.37207, avg=4.37188), commitMT #threads=8 (dur: min=0.0300965, max=0.0301918, avg=0.0301305), peakM=5745.16, maxV=95614
+[ 163.113] Batch 90 done: size=3745, mazeMT #threads=8 (dur: min=4.90432, max=4.90757, avg=4.90497), commitMT #threads=8 (dur: min=0.0650656, max=0.0659655, avg=0.065228), peakM=5795.73, maxV=96190
+[ 168.301] Batch 91 done: size=3975, mazeMT #threads=8 (dur: min=4.9552, max=4.95572, avg=4.9555), commitMT #threads=8 (dur: min=0.0265858, max=0.0266519, avg=0.0266024), peakM=5815.64, maxV=97015
+[ 173.799] Batch 92 done: size=4243, mazeMT #threads=8 (dur: min=5.22743, max=5.23103, avg=5.22814), commitMT #threads=8 (dur: min=0.0443959, max=0.0444783, avg=0.0444222), peakM=5850.29, maxV=100669
+[ 179.449] Batch 93 done: size=4510, mazeMT #threads=8 (dur: min=5.35066, max=5.35128, avg=5.35095), commitMT #threads=8 (dur: min=0.0484835, max=0.0516148, avg=0.0491684), peakM=5868.43, maxV=102651
+[ 185.480] Batch 94 done: size=4682, mazeMT #threads=8 (dur: min=5.77337, max=5.77401, avg=5.77366), commitMT #threads=8 (dur: min=0.0315139, max=0.0315805, avg=0.0315242), peakM=5893.72, maxV=104225
+[ 191.904] Batch 95 done: size=4867, mazeMT #threads=8 (dur: min=6.0595, max=6.06002, avg=6.05974), commitMT #threads=8 (dur: min=0.0537916, max=0.0538907, avg=0.0538172), peakM=5932.58, maxV=104228
+[ 198.711] Batch 96 done: size=5049, mazeMT #threads=8 (dur: min=6.38993, max=6.3904, avg=6.39026), commitMT #threads=8 (dur: min=0.0582764, max=0.0589536, avg=0.0583901), peakM=5976.19, maxV=106034
+[ 205.428] Batch 97 done: size=5373, mazeMT #threads=8 (dur: min=6.41581, max=6.4175, avg=6.41624), commitMT #threads=8 (dur: min=0.0298098, max=0.0298766, avg=0.0298209), peakM=5984.88, maxV=108689
+[ 211.692] Batch 98 done: size=5468, mazeMT #threads=8 (dur: min=5.98659, max=5.98705, avg=5.98679), commitMT #threads=8 (dur: min=0.0304402, max=0.0305191, avg=0.0304521), peakM=6029.9, maxV=109218
+[ 218.953] Batch 99 done: size=5756, mazeMT #threads=8 (dur: min=6.82077, max=6.82187, avg=6.8211), commitMT #threads=8 (dur: min=0.0620083, max=0.0654776, avg=0.0631254), peakM=6070.32, maxV=111048
+[ 226.086] Batch 100 done: size=5998, mazeMT #threads=8 (dur: min=6.74833, max=6.7488, avg=6.74852), commitMT #threads=8 (dur: min=0.0284076, max=0.0284115, avg=0.0284098), peakM=6109.29, maxV=163695
+[ 233.017] Batch 101 done: size=6119, mazeMT #threads=8 (dur: min=6.51958, max=6.5201, avg=6.51982), commitMT #threads=8 (dur: min=0.0297965, max=0.0298011, avg=0.0297985), peakM=6210.02, maxV=195794
+[ 241.300] Batch 102 done: size=6047, mazeMT #threads=8 (dur: min=7.75981, max=7.76037, avg=7.76012), commitMT #threads=8 (dur: min=0.0468585, max=0.0469506, avg=0.0468901), peakM=6347.34, maxV=601884
+[ 242.204] allMazeMT #threads=8 (dur: min=171.981, max=175.071, avg=173.066) 
+[ 242.204] allCommitMT #threads=8 (dur: min=1.20814, max=1.33933, avg=1.24842) 
+[ 242.204] allGetViaTypesMT #threads=8 (dur: min=4.10161, max=4.22061, avg=4.14304) 
+[ 242.204] allCommitViaTypesMT #threads=8 (dur: min=2.47284, max=2.64606, avg=2.53758) 
+[ 242.204] 
+[ 242.204] Finish RRR iteration 0
+[ 242.204] MEM: cur=6236.08MB, peak=6347.34MB
+[ 242.205] ---- Memory census ----
+[ 242.205] grid: numLayers=9, totalTracks=46661, totalCrossPoints=62201
+[ 242.205] routedWireMap: intervals=1234430
+[ 242.205] viaMap: routedViaMap=1487458, routedViaMapUpper=1487458, routedNonDefViaMap=188810, poorViaMap=9482005
+[ 242.205] MEM: cur=6236.08MB, peak=6347.34MB
+[ 242.205] -----------------------
+[ 242.205] 
+[ 242.205] ----------------------------------------------------------------
+[ 242.205] Stage PRE: #nets = 107701
+[ 242.205] 	#succ = 107701 (#SUCC_NORMAL = 107589 #SUCC_ONE_PIN = 112 )
+[ 242.205] Stage MAZE: #nets = 107589
+[ 242.205] 	#succ = 107589 (#SUCC_NORMAL = 107589 )
+[ 242.205] Stage POST_MAZE: #nets = 0
+[ 242.205] 	#succ = 0 ()
+[ 242.205] 	misc (#MIN_AREA_SHADOWED_VIO = 1 #REMOVE_TRACK_SWITCH_PIN = 465 #REMOVE_TRACK_SWITCH_NORMAL = 1759 #REMOVE_TRACK_SWITCH_HORSESHOE = 1624 )
+[ 242.205] Stage POST: #nets = 0
+[ 242.205] 	#succ = 0 ()
+[ 242.205] 	misc (#LINK_PIN_VIO = 86 )
+[ 242.205] ----------------------------------------------------------------
+[ 242.205] 
+[ 242.205] 
+[ 242.205] ################################################################
+[ 242.205] Start RRR iteration 1
+[ 242.205] 
+[ 263.021] Add hist cost 
+[ 274.439] Fade hist cost by 0.01 ... 
+[ 276.021] Hist wire usage is [(0.001, 3322847), (0.01, 1407), (0.011, 1276), (0.02, 306), (0.021, 669), (0.03, 17), (0.031, 43), (0.1, 209448)] 
+[ 276.021] Hist via usage is [(0.01, 164)] 
+[ 276.021] Set unit vio cost with discount of 0.4 
+[ 276.021] defaultGuideExpand = 4 
+[ 276.021] wrongWayPointDensity = 0.2 
+[ 276.021] addDiffLayerGuides = true 
+[ 277.168] preMT #threads=8 (dur: min=1.12084, max=1.1396, avg=1.12912) 
+[ 277.169] 
+[ 277.169] ----------------------------------------------------------------
+[ 277.169] Stage PRE: #nets = 2846
+[ 277.169] 	#succ = 2846 (#SUCC_NORMAL = 2846 )
+[ 277.169] 	misc (#ADD_DIFF_LAYER_GUIDE_1 = 46 )
+[ 277.169] ----------------------------------------------------------------
+[ 277.169] 
+[ 277.170] Start multi-thread scheduling. There are 2846 nets to route.
+[ 278.989] Finish multi-thread scheduling. There will be 59 batches.
+[ 278.989] 
+[ 279.161] Batch 0 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.171574, avg=0.0214467), commitMT #threads=8 (dur: min=0, max=0.000228164, avg=2.85205e-05), peakM=6347.34, maxV=26335
+[ 279.342] Batch 1 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.177944, avg=0.0268862), commitMT #threads=8 (dur: min=0, max=0.000353392, avg=7.28922e-05), peakM=6347.34, maxV=27173
+[ 279.528] Batch 2 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.184672, avg=0.023084), commitMT #threads=8 (dur: min=0, max=0.000289726, avg=3.62158e-05), peakM=6347.34, maxV=27926
+[ 279.719] Batch 3 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.190262, avg=0.0237827), commitMT #threads=8 (dur: min=0, max=0.000264458, avg=3.30573e-05), peakM=6347.34, maxV=28501
+[ 279.897] Batch 4 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.175554, avg=0.0398762), commitMT #threads=8 (dur: min=0, max=0.000347043, avg=8.4456e-05), peakM=6347.34, maxV=28545
+[ 280.050] Batch 5 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.150706, avg=0.032348), commitMT #threads=8 (dur: min=0, max=0.000270107, avg=6.19358e-05), peakM=6347.34, maxV=28935
+[ 280.199] Batch 6 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.148388, avg=0.0185485), commitMT #threads=8 (dur: min=0, max=0.000267403, avg=3.34254e-05), peakM=6347.34, maxV=28958
+[ 280.372] Batch 7 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.1705, avg=0.0410483), commitMT #threads=8 (dur: min=0, max=0.000306932, avg=7.00204e-05), peakM=6347.34, maxV=29298
+[ 280.560] Batch 8 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.186436, avg=0.041438), commitMT #threads=8 (dur: min=0, max=0.000335285, avg=7.67569e-05), peakM=6347.34, maxV=29889
+[ 280.738] Batch 9 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.175661, avg=0.0557798), commitMT #threads=8 (dur: min=0, max=0.000336387, avg=0.000115595), peakM=6347.34, maxV=29965
+[ 280.941] Batch 10 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.201235, avg=0.0445577), commitMT #threads=8 (dur: min=0, max=0.000374163, avg=9.09881e-05), peakM=6347.34, maxV=30679
+[ 281.102] Batch 11 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.157922, avg=0.0383048), commitMT #threads=8 (dur: min=0, max=0.000320183, avg=7.94135e-05), peakM=6347.34, maxV=30899
+[ 281.298] Batch 12 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.193877, avg=0.0598105), commitMT #threads=8 (dur: min=0, max=0.000387514, avg=0.000133872), peakM=6347.34, maxV=31242
+[ 281.489] Batch 13 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.188747, avg=0.0400042), commitMT #threads=8 (dur: min=0, max=0.000417729, avg=9.68334e-05), peakM=6347.34, maxV=31545
+[ 281.641] Batch 14 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.150155, avg=0.0187693), commitMT #threads=8 (dur: min=0, max=0.000290738, avg=3.63423e-05), peakM=6347.34, maxV=31598
+[ 281.826] Batch 15 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.183339, avg=0.0343543), commitMT #threads=8 (dur: min=0, max=0.000262966, avg=6.00241e-05), peakM=6347.34, maxV=31599
+[ 282.006] Batch 16 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.177571, avg=0.0380896), commitMT #threads=8 (dur: min=0, max=0.000286682, avg=7.08642e-05), peakM=6347.34, maxV=31672
+[ 282.200] Batch 17 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.191412, avg=0.0477972), commitMT #threads=8 (dur: min=0, max=0.000380413, avg=8.27359e-05), peakM=6347.34, maxV=32206
+[ 282.374] Batch 18 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.172255, avg=0.0569889), commitMT #threads=8 (dur: min=0, max=0.000340303, avg=0.000122769), peakM=6347.34, maxV=32250
+[ 282.553] Batch 19 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.17691, avg=0.0310873), commitMT #threads=8 (dur: min=0, max=0.000294213, avg=7.20873e-05), peakM=6347.34, maxV=33232
+[ 282.742] Batch 20 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.181585, avg=0.0418005), commitMT #threads=8 (dur: min=0, max=0.000395836, avg=9.3164e-05), peakM=6347.34, maxV=33428
+[ 282.928] Batch 21 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.183391, avg=0.0441098), commitMT #threads=8 (dur: min=0, max=0.000367984, avg=8.13775e-05), peakM=6347.34, maxV=33581
+[ 283.114] Batch 22 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.183172, avg=0.0466554), commitMT #threads=8 (dur: min=0, max=0.000393362, avg=0.000127809), peakM=6347.34, maxV=33987
+[ 283.291] Batch 23 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.174482, avg=0.042579), commitMT #threads=8 (dur: min=0, max=0.000355435, avg=8.83079e-05), peakM=6347.34, maxV=34873
+[ 283.479] Batch 24 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.185608, avg=0.0524501), commitMT #threads=8 (dur: min=0, max=0.000386181, avg=0.000143336), peakM=6347.34, maxV=36595
+[ 283.686] Batch 25 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.204627, avg=0.0584198), commitMT #threads=8 (dur: min=0, max=0.000406692, avg=0.00014359), peakM=6347.34, maxV=37218
+[ 283.914] Batch 26 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.223342, avg=0.0513445), commitMT #threads=8 (dur: min=0, max=0.000735368, avg=0.000267404), peakM=6347.34, maxV=38395
+[ 284.142] Batch 27 done: size=4, mazeMT #threads=8 (dur: min=0, max=0.22477, avg=0.0776167), commitMT #threads=8 (dur: min=0, max=0.000421505, avg=0.000175576), peakM=6347.34, maxV=38397
+[ 284.318] Batch 28 done: size=4, mazeMT #threads=8 (dur: min=0, max=0.17391, avg=0.0620346), commitMT #threads=8 (dur: min=0, max=0.000434885, avg=0.000181975), peakM=6347.34, maxV=38959
+[ 284.567] Batch 29 done: size=4, mazeMT #threads=8 (dur: min=0, max=0.203572, avg=0.0695786), commitMT #threads=8 (dur: min=0, max=0.0135672, avg=0.00654839), peakM=6347.34, maxV=41162
+[ 284.817] Batch 30 done: size=8, mazeMT #threads=8 (dur: min=0.0753432, max=0.246854, avg=0.154329), commitMT #threads=8 (dur: min=0.000287343, max=0.000472712, avg=0.000339007), peakM=6347.34, maxV=41858
+[ 285.139] Batch 31 done: size=8, mazeMT #threads=8 (dur: min=0.0468593, max=0.271707, avg=0.14477), commitMT #threads=8 (dur: min=0.00149647, max=0.0127142, avg=0.00433744), peakM=6347.34, maxV=71870
+[ 285.538] Batch 32 done: size=7, mazeMT #threads=8 (dur: min=0, max=0.393986, avg=0.153273), commitMT #threads=8 (dur: min=0, max=0.0006705, avg=0.000365167), peakM=6347.34, maxV=78456
+[ 285.945] Batch 33 done: size=13, mazeMT #threads=8 (dur: min=0.133464, max=0.369018, avg=0.193166), commitMT #threads=8 (dur: min=0.00219747, max=0.0099224, avg=0.0074946), peakM=6347.34, maxV=101898
+[ 286.372] Batch 34 done: size=19, mazeMT #threads=8 (dur: min=0.257745, max=0.393918, avg=0.301656), commitMT #threads=8 (dur: min=0.000661015, max=0.000850761, avg=0.000726814), peakM=6347.34, maxV=103244
+[ 286.732] Batch 35 done: size=17, mazeMT #threads=8 (dur: min=0.245211, max=0.35307, avg=0.279162), commitMT #threads=8 (dur: min=0.000772864, max=0.000907226, avg=0.000821916), peakM=6347.34, maxV=105494
+[ 287.162] Batch 36 done: size=23, mazeMT #threads=8 (dur: min=0.273435, max=0.396487, avg=0.298808), commitMT #threads=8 (dur: min=0.00374508, max=0.00844531, avg=0.00439276), peakM=6347.34, maxV=110322
+[ 287.806] Batch 37 done: size=27, mazeMT #threads=8 (dur: min=0.365067, max=0.614765, avg=0.418889), commitMT #threads=8 (dur: min=0.00422856, max=0.0128301, avg=0.00769355), peakM=6347.34, maxV=111755
+[ 288.374] Batch 38 done: size=32, mazeMT #threads=8 (dur: min=0.496948, max=0.530417, avg=0.516501), commitMT #threads=8 (dur: min=0.00812608, max=0.00992329, avg=0.00857875), peakM=6347.34, maxV=114973
+[ 288.997] Batch 39 done: size=29, mazeMT #threads=8 (dur: min=0.509237, max=0.588249, avg=0.536119), commitMT #threads=8 (dur: min=0.00529481, max=0.014384, avg=0.00651889), peakM=6347.34, maxV=116090
+[ 289.589] Batch 40 done: size=36, mazeMT #threads=8 (dur: min=0.527181, max=0.563327, avg=0.540223), commitMT #threads=8 (dur: min=0.00413525, max=0.0047228, avg=0.00426438), peakM=6347.34, maxV=118130
+[ 290.326] Batch 41 done: size=38, mazeMT #threads=8 (dur: min=0.625158, max=0.722568, avg=0.640609), commitMT #threads=8 (dur: min=0.00154149, max=0.00168388, avg=0.00157722), peakM=6347.34, maxV=120259
+[ 291.148] Batch 42 done: size=46, mazeMT #threads=8 (dur: min=0.760266, max=0.80125, avg=0.772801), commitMT #threads=8 (dur: min=0.00212589, max=0.00218715, avg=0.00214756), peakM=6347.34, maxV=121193
+[ 291.907] Batch 43 done: size=40, mazeMT #threads=8 (dur: min=0.691264, max=0.723958, avg=0.705099), commitMT #threads=8 (dur: min=0.0059294, max=0.00608407, avg=0.00600652), peakM=6347.34, maxV=122193
+[ 293.038] Batch 44 done: size=50, mazeMT #threads=8 (dur: min=1.07394, max=1.08968, avg=1.0815), commitMT #threads=8 (dur: min=0.00665684, max=0.00702104, avg=0.00683687), peakM=6347.34, maxV=125799
+[ 294.333] Batch 45 done: size=60, mazeMT #threads=8 (dur: min=1.22948, max=1.24929, avg=1.23723), commitMT #threads=8 (dur: min=0.00645552, max=0.0125065, avg=0.00725557), peakM=6347.34, maxV=126952
+[ 295.333] Batch 46 done: size=67, mazeMT #threads=8 (dur: min=0.922846, max=0.942287, avg=0.928496), commitMT #threads=8 (dur: min=0.0107616, max=0.0112394, avg=0.0109354), peakM=6347.34, maxV=127775
+[ 296.527] Batch 47 done: size=86, mazeMT #threads=8 (dur: min=1.15412, max=1.16025, avg=1.15639), commitMT #threads=8 (dur: min=0.00331259, max=0.00336859, avg=0.00332964), peakM=6347.34, maxV=129315
+[ 297.852] Batch 48 done: size=82, mazeMT #threads=8 (dur: min=1.2416, max=1.26061, avg=1.24693), commitMT #threads=8 (dur: min=0.00737574, max=0.0113152, avg=0.00791838), peakM=6347.34, maxV=130121
+[ 299.256] Batch 49 done: size=94, mazeMT #threads=8 (dur: min=1.36343, max=1.36704, avg=1.36505), commitMT #threads=8 (dur: min=0.00293576, max=0.00295403, avg=0.00294175), peakM=6347.34, maxV=130940
+[ 300.665] Batch 50 done: size=99, mazeMT #threads=8 (dur: min=1.36619, max=1.37125, avg=1.36881), commitMT #threads=8 (dur: min=0.0032515, max=0.00327241, avg=0.00326003), peakM=6347.34, maxV=132252
+[ 302.138] Batch 51 done: size=117, mazeMT #threads=8 (dur: min=1.43093, max=1.43371, avg=1.4321), commitMT #threads=8 (dur: min=0.00312978, max=0.00316114, avg=0.00313695), peakM=6347.34, maxV=132789
+[ 303.724] Batch 52 done: size=149, mazeMT #threads=8 (dur: min=1.54458, max=1.54614, avg=1.54521), commitMT #threads=8 (dur: min=0.00370156, max=0.00372979, avg=0.00371303), peakM=6347.34, maxV=134267
+[ 305.501] Batch 53 done: size=170, mazeMT #threads=8 (dur: min=1.7192, max=1.72253, avg=1.72057), commitMT #threads=8 (dur: min=0.00428575, max=0.00431859, avg=0.00429218), peakM=6347.34, maxV=135297
+[ 307.456] Batch 54 done: size=181, mazeMT #threads=8 (dur: min=1.90022, max=1.90213, avg=1.90132), commitMT #threads=8 (dur: min=0.00447683, max=0.00451242, avg=0.00448931), peakM=6347.34, maxV=141243
+[ 309.526] Batch 55 done: size=229, mazeMT #threads=8 (dur: min=2.01112, max=2.01257, avg=2.01196), commitMT #threads=8 (dur: min=0.00515562, max=0.00520334, avg=0.00516597), peakM=6347.34, maxV=149032
+[ 311.839] Batch 56 done: size=282, mazeMT #threads=8 (dur: min=2.21595, max=2.21708, avg=2.21671), commitMT #threads=8 (dur: min=0.00724107, max=0.00752836, avg=0.00728722), peakM=6347.34, maxV=157267
+[ 314.400] Batch 57 done: size=358, mazeMT #threads=8 (dur: min=2.44128, max=2.44327, avg=2.44204), commitMT #threads=8 (dur: min=0.0133654, max=0.0173446, avg=0.0138829), peakM=6347.34, maxV=275197
+[ 317.695] Batch 58 done: size=411, mazeMT #threads=8 (dur: min=3.17724, max=3.17866, avg=3.17777), commitMT #threads=8 (dur: min=0.0108494, max=0.0109551, avg=0.0108873), peakM=6357.91, maxV=744678
+[ 317.801] allMazeMT #threads=8 (dur: min=29.7993, max=37.3297, avg=31.7681) 
+[ 317.801] allCommitMT #threads=8 (dur: min=0.133497, max=0.218047, avg=0.159907) 
+[ 317.801] allGetViaTypesMT #threads=8 (dur: min=0.472882, max=0.545969, avg=0.496713) 
+[ 317.801] allCommitViaTypesMT #threads=8 (dur: min=0.405946, max=0.53129, avg=0.457522) 
+[ 317.801] 
+[ 317.801] Finish RRR iteration 1
+[ 317.801] MEM: cur=6293.64MB, peak=6357.91MB
+[ 317.801] 
+[ 317.801] ----------------------------------------------------------------
+[ 317.802] Stage PRE: #nets = 2846
+[ 317.802] 	#succ = 2846 (#SUCC_NORMAL = 2846 )
+[ 317.802] 	misc (#ADD_DIFF_LAYER_GUIDE_1 = 46 )
+[ 317.802] Stage MAZE: #nets = 2846
+[ 317.802] 	#succ = 2846 (#SUCC_NORMAL = 2846 )
+[ 317.802] Stage POST_MAZE: #nets = 0
+[ 317.802] 	#succ = 0 ()
+[ 317.802] 	misc (#MIN_AREA_SHADOWED_VIO = 2 #REMOVE_TRACK_SWITCH_PIN = 16 #REMOVE_TRACK_SWITCH_NORMAL = 141 #REMOVE_TRACK_SWITCH_HORSESHOE = 233 )
+[ 317.802] Stage POST: #nets = 0
+[ 317.802] 	#succ = 0 ()
+[ 317.802] 	misc (#LINK_PIN_VIO = 34 )
+[ 317.802] ----------------------------------------------------------------
+[ 317.802] 
+[ 317.802] 
+[ 317.802] ################################################################
+[ 317.802] Start RRR iteration 2
+[ 317.802] 
+[ 339.538] Add hist cost 
+[ 347.205] Fade hist cost by 0.01 ... 
+[ 348.044] Hist wire usage is [(1e-05, 3319962), (0.0001, 1375), (0.00011, 1227), (0.0002, 305), (0.00021, 635), (0.0003, 17), (0.00031, 36), (0.001, 179147), (0.01, 83), (0.01001, 11), (0.0101, 31), (0.01011, 46), (0.01021, 4), (0.01031, 2), (0.011, 18), (0.02, 6), (0.0201, 1), (0.02011, 4), (0.0202, 1), (0.02021, 32), (0.02031, 2), (0.021, 7), (0.03001, 3), (0.03011, 1), (0.03021, 3), (0.03031, 3), (0.031, 2), (0.04001, 1), (0.1, 33177)] 
+[ 348.044] Hist via usage is [(0.0001, 159), (0.01, 20), (0.0101, 5)] 
+[ 348.044] Set unit vio cost with discount of 0.7 
+[ 348.044] defaultGuideExpand = 8 
+[ 348.044] wrongWayPointDensity = 0.3 
+[ 348.044] addDiffLayerGuides = true 
+[ 348.221] preMT #threads=8 (dur: min=0.160418, max=0.174704, avg=0.165073) 
+[ 348.221] 
+[ 348.221] ----------------------------------------------------------------
+[ 348.221] Stage PRE: #nets = 348
+[ 348.221] 	#succ = 348 (#SUCC_NORMAL = 348 )
+[ 348.221] 	misc (#ADD_DIFF_LAYER_GUIDE_1 = 89 #ADD_DIFF_LAYER_GUIDE_2 = 2 )
+[ 348.221] ----------------------------------------------------------------
+[ 348.221] 
+[ 348.221] Start multi-thread scheduling. There are 348 nets to route.
+[ 348.447] Finish multi-thread scheduling. There will be 23 batches.
+[ 348.447] 
+[ 348.717] Batch 0 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.268803, avg=0.0336004), commitMT #threads=8 (dur: min=0, max=0.000162044, avg=2.02555e-05), peakM=6357.91, maxV=50314
+[ 349.024] Batch 1 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.305268, avg=0.0381585), commitMT #threads=8 (dur: min=0, max=0.000241894, avg=3.02368e-05), peakM=6357.91, maxV=55205
+[ 349.369] Batch 2 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.343302, avg=0.0429127), commitMT #threads=8 (dur: min=0, max=0.000255625, avg=3.19531e-05), peakM=6357.91, maxV=55523
+[ 349.758] Batch 3 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.387546, avg=0.0484432), commitMT #threads=8 (dur: min=0, max=0.000216326, avg=2.70408e-05), peakM=6357.91, maxV=55672
+[ 350.151] Batch 4 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.39168, avg=0.04896), commitMT #threads=8 (dur: min=0, max=0.000205189, avg=2.56486e-05), peakM=6357.91, maxV=56103
+[ 350.432] Batch 5 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.279575, avg=0.0349469), commitMT #threads=8 (dur: min=0, max=0.000238219, avg=2.97774e-05), peakM=6357.91, maxV=57518
+[ 350.797] Batch 6 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.363097, avg=0.0453871), commitMT #threads=8 (dur: min=0, max=0.000216416, avg=2.7052e-05), peakM=6357.91, maxV=59253
+[ 351.197] Batch 7 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.397934, avg=0.0775758), commitMT #threads=8 (dur: min=0, max=0.000520765, avg=0.000106378), peakM=6357.91, maxV=60540
+[ 351.537] Batch 8 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.33717, avg=0.0662858), commitMT #threads=8 (dur: min=0, max=0.000396517, avg=9.22651e-05), peakM=6357.91, maxV=62112
+[ 351.941] Batch 9 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.402173, avg=0.12249), commitMT #threads=8 (dur: min=0, max=0.000361645, avg=0.000124277), peakM=6357.91, maxV=65195
+[ 352.355] Batch 10 done: size=3, mazeMT #threads=8 (dur: min=0, max=0.410795, avg=0.139374), commitMT #threads=8 (dur: min=0, max=0.000415165, avg=0.000136922), peakM=6357.91, maxV=67752
+[ 352.760] Batch 11 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.403333, avg=0.0976868), commitMT #threads=8 (dur: min=0, max=0.00035208, avg=7.99916e-05), peakM=6357.91, maxV=68044
+[ 353.122] Batch 12 done: size=2, mazeMT #threads=8 (dur: min=0, max=0.359117, avg=0.0576235), commitMT #threads=8 (dur: min=0, max=0.000489017, avg=0.000112695), peakM=6357.91, maxV=74442
+[ 353.854] Batch 13 done: size=6, mazeMT #threads=8 (dur: min=0, max=0.726082, avg=0.172284), commitMT #threads=8 (dur: min=0, max=0.000895629, avg=0.000359476), peakM=6357.91, maxV=190999
+[ 354.704] Batch 14 done: size=8, mazeMT #threads=8 (dur: min=0.0327692, max=0.841627, avg=0.296134), commitMT #threads=8 (dur: min=0.00024568, max=0.000923161, avg=0.000569311), peakM=6357.91, maxV=221096
+[ 355.540] Batch 15 done: size=12, mazeMT #threads=8 (dur: min=0.122533, max=0.828689, avg=0.259752), commitMT #threads=8 (dur: min=0.000457238, max=0.000822228, avg=0.000557046), peakM=6357.91, maxV=234008
+[ 356.355] Batch 16 done: size=13, mazeMT #threads=8 (dur: min=0.263944, max=0.806186, avg=0.384715), commitMT #threads=8 (dur: min=0.000623088, max=0.0011276, avg=0.000752043), peakM=6357.91, maxV=234908
+[ 357.265] Batch 17 done: size=24, mazeMT #threads=8 (dur: min=0.56557, max=0.897879, avg=0.627075), commitMT #threads=8 (dur: min=0.00107511, max=0.00110488, avg=0.00109438), peakM=6357.91, maxV=242292
+[ 358.290] Batch 18 done: size=22, mazeMT #threads=8 (dur: min=0.693273, max=1.01373, avg=0.754102), commitMT #threads=8 (dur: min=0.00114708, max=0.00118799, avg=0.00117089), peakM=6357.91, maxV=250221
+[ 359.272] Batch 19 done: size=34, mazeMT #threads=8 (dur: min=0.906249, max=0.965719, avg=0.924977), commitMT #threads=8 (dur: min=0.00187742, max=0.00194472, avg=0.00190043), peakM=6357.91, maxV=253458
+[ 360.655] Batch 20 done: size=52, mazeMT #threads=8 (dur: min=1.33818, max=1.34963, avg=1.3425), commitMT #threads=8 (dur: min=0.00348608, max=0.0035881, avg=0.00352395), peakM=6357.91, maxV=272690
+[ 362.796] Batch 21 done: size=76, mazeMT #threads=8 (dur: min=2.09205, max=2.09611, avg=2.09362), commitMT #threads=8 (dur: min=0.00471348, max=0.0047732, avg=0.00473627), peakM=6357.91, maxV=289471
+[ 365.302] Batch 22 done: size=80, mazeMT #threads=8 (dur: min=2.44302, max=2.44872, avg=2.44517), commitMT #threads=8 (dur: min=0.00497215, max=0.00504155, avg=0.00500175), peakM=6357.91, maxV=308312
+[ 365.325] allMazeMT #threads=8 (dur: min=8.45759, max=16.6242, avg=10.1538) 
+[ 365.325] allCommitMT #threads=8 (dur: min=0.0185973, max=0.02548, avg=0.02051) 
+[ 365.325] allGetViaTypesMT #threads=8 (dur: min=0.0747955, max=0.105913, avg=0.0817969) 
+[ 365.325] allCommitViaTypesMT #threads=8 (dur: min=0.0482671, max=0.0921861, avg=0.0671177) 
+[ 365.325] 
+[ 365.325] Finish RRR iteration 2
+[ 365.325] MEM: cur=6317.96MB, peak=6357.91MB
+[ 365.326] 
+[ 365.326] ----------------------------------------------------------------
+[ 365.326] Stage PRE: #nets = 348
+[ 365.326] 	#succ = 348 (#SUCC_NORMAL = 348 )
+[ 365.326] 	misc (#ADD_DIFF_LAYER_GUIDE_1 = 89 #ADD_DIFF_LAYER_GUIDE_2 = 2 )
+[ 365.326] Stage MAZE: #nets = 348
+[ 365.326] 	#succ = 348 (#SUCC_NORMAL = 348 )
+[ 365.326] Stage POST_MAZE: #nets = 0
+[ 365.326] 	#succ = 0 ()
+[ 365.326] 	misc (#MIN_AREA_SHADOWED_VIO = 1 #REMOVE_TRACK_SWITCH_PIN = 2 #REMOVE_TRACK_SWITCH_NORMAL = 36 #REMOVE_TRACK_SWITCH_HORSESHOE = 39 )
+[ 365.326] Stage POST: #nets = 0
+[ 365.326] 	#succ = 0 ()
+[ 365.326] 	misc (#LINK_PIN_VIO = 22 )
+[ 365.326] ----------------------------------------------------------------
+[ 365.326] 
+[ 365.326] 
+[ 365.326] ################################################################
+[ 365.326] Start RRR iteration 3
+[ 365.326] 
+[ 385.418] Add hist cost 
+[ 398.658] Fade hist cost by 0.01 ... 
+[ 399.426] Hist wire usage is [(1e-07, 3319849), (1e-06, 1375), (1.1e-06, 1222), (2e-06, 304), (2.1e-06, 634), (3e-06, 17), (3.1e-06, 36), (1e-05, 179013), (0.0001, 79), (0.0001001, 11), (0.000101, 15), (0.0001011, 23), (0.0001021, 3), (0.0001031, 1), (0.00011, 17), (0.0002, 6), (0.000201, 1), (0.0002011, 3), (0.000202, 1), (0.0002021, 16), (0.0002031, 1), (0.00021, 7), (0.0003001, 3), (0.0003021, 1), (0.00031, 2), (0.0004001, 1), (0.001, 19002), (0.01, 6), (0.0100001, 1), (0.0100011, 5), (0.0101, 4), (0.010101, 16), (0.0101011, 23), (0.0101021, 1), (0.0101031, 1), (0.0102011, 1), (0.0103011, 1), (0.020002, 1), (0.0200021, 1), (0.0202021, 16), (0.0203021, 2), (0.021, 1), (0.03011, 1), (0.0302031, 1), (0.0303031, 3), (0.1, 14422)] 
+[ 399.426] Hist via usage is [(1e-06, 156), (0.0001, 19), (0.000101, 1), (0.01, 2), (0.010001, 3), (0.0101, 1), (0.010101, 4)] 
+[ 399.426] Set unit vio cost with discount of 1 
+[ 399.426] defaultGuideExpand = 14 
+[ 399.426] wrongWayPointDensity = 0.4 
+[ 399.426] addDiffLayerGuides = true 
+[ 399.542] preMT #threads=8 (dur: min=0.0797999, max=0.114403, avg=0.0866135) 
+[ 399.542] 
+[ 399.542] ----------------------------------------------------------------
+[ 399.542] Stage PRE: #nets = 138
+[ 399.542] 	#succ = 138 (#SUCC_NORMAL = 138 )
+[ 399.542] 	misc (#ADD_DIFF_LAYER_GUIDE_1 = 62 #ADD_DIFF_LAYER_GUIDE_2 = 4 )
+[ 399.542] ----------------------------------------------------------------
+[ 399.542] 
+[ 399.542] Start multi-thread scheduling. There are 138 nets to route.
+[ 399.645] Finish multi-thread scheduling. There will be 8 batches.
+[ 399.645] 
+[ 399.995] Batch 0 done: size=1, mazeMT #threads=8 (dur: min=0, max=0.348719, avg=0.0435899), commitMT #threads=8 (dur: min=0, max=0.000182385, avg=2.27981e-05), peakM=6357.91, maxV=94704
+[ 400.622] Batch 1 done: size=5, mazeMT #threads=8 (dur: min=0, max=0.623395, avg=0.175618), commitMT #threads=8 (dur: min=0, max=0.0011058, avg=0.000463108), peakM=6357.91, maxV=96594
+[ 401.028] Batch 2 done: size=7, mazeMT #threads=8 (dur: min=0, max=0.401077, avg=0.139245), commitMT #threads=8 (dur: min=0, max=0.00177057, avg=0.000748529), peakM=6357.91, maxV=125221
+[ 402.135] Batch 3 done: size=10, mazeMT #threads=8 (dur: min=0.201535, max=1.10026, avg=0.418629), commitMT #threads=8 (dur: min=0.000379531, max=0.0012963, avg=0.000745331), peakM=6357.91, maxV=285970
+[ 403.248] Batch 4 done: size=15, mazeMT #threads=8 (dur: min=0.415817, max=1.10441, avg=0.615476), commitMT #threads=8 (dur: min=0.000806595, max=0.0017919, avg=0.0010567), peakM=6357.91, maxV=293561
+[ 404.671] Batch 5 done: size=22, mazeMT #threads=8 (dur: min=0.679764, max=1.41113, avg=0.87674), commitMT #threads=8 (dur: min=0.000977432, max=0.00233858, avg=0.00118443), peakM=6357.91, maxV=394149
+[ 406.075] Batch 6 done: size=36, mazeMT #threads=8 (dur: min=1.35072, max=1.38549, avg=1.36226), commitMT #threads=8 (dur: min=0.00176167, max=0.00181651, avg=0.00178302), peakM=6357.91, maxV=405165
+[ 408.387] Batch 7 done: size=42, mazeMT #threads=8 (dur: min=2.26615, max=2.28567, avg=2.2739), commitMT #threads=8 (dur: min=0.0024596, max=0.0028515, avg=0.00252989), peakM=6357.91, maxV=441883
+[ 408.403] allMazeMT #threads=8 (dur: min=4.91398, max=8.66014, avg=5.90546) 
+[ 408.403] allCommitMT #threads=8 (dur: min=0.00638483, max=0.0131535, avg=0.0085338) 
+[ 408.403] allGetViaTypesMT #threads=8 (dur: min=0.0210345, max=0.0308898, avg=0.0238614) 
+[ 408.403] allCommitViaTypesMT #threads=8 (dur: min=0.0198814, max=0.0343972, avg=0.0269982) 
+[ 408.403] 
+[ 408.403] Finish RRR iteration 3
+[ 408.403] MEM: cur=6325.82MB, peak=6357.91MB
+[ 408.403] 
+[ 408.403] ----------------------------------------------------------------
+[ 408.403] Stage PRE: #nets = 138
+[ 408.403] 	#succ = 138 (#SUCC_NORMAL = 138 )
+[ 408.403] 	misc (#ADD_DIFF_LAYER_GUIDE_1 = 62 #ADD_DIFF_LAYER_GUIDE_2 = 4 )
+[ 408.403] Stage MAZE: #nets = 138
+[ 408.403] 	#succ = 138 (#SUCC_NORMAL = 138 )
+[ 408.403] Stage POST_MAZE: #nets = 0
+[ 408.403] 	#succ = 0 ()
+[ 408.403] 	misc (#MIN_AREA_VIO = 1 #REMOVE_TRACK_SWITCH_PIN = 1 #REMOVE_TRACK_SWITCH_NORMAL = 23 #REMOVE_TRACK_SWITCH_HORSESHOE = 10 )
+[ 408.403] Stage POST: #nets = 0
+[ 408.403] 	#succ = 0 ()
+[ 408.403] 	misc (#LINK_PIN_VIO = 15 )
+[ 408.403] ----------------------------------------------------------------
+[ 408.403] 
+[ 450.622] There will be 67 batches for getting via types. 
+[ 451.349] allPostMaze2MT #threads=8 (dur: min=0.378712, max=0.401209, avg=0.384889) 
+[ 458.424] allGetViaTypesMT #threads=8 (dur: min=1.8835, max=1.96256, avg=1.91111) 
+[ 458.424] allCommitViaTypesMT #threads=8 (dur: min=4.97461, max=5.09839, avg=5.03523) 
+[ 467.114] allGetViaTypesMT #threads=8 (dur: min=3.49606, max=3.63264, avg=3.54375) 
+[ 467.114] allCommitViaTypesMT #threads=8 (dur: min=4.96991, max=5.04918, avg=5.01039) 
+[ 474.858] allGetViaTypesMT #threads=8 (dur: min=3.37302, max=3.52025, avg=3.42386) 
+[ 474.858] allCommitViaTypesMT #threads=8 (dur: min=4.12153, max=4.21587, avg=4.16897) 
+[ 475.461] postMT #threads=8 (dur: min=0.602563, max=0.603031, avg=0.602718) 
+[ 475.462] 
+[ 475.462] ################################################################
+[ 475.462] Finish all RRR iterations and PostRoute
+[ 475.462] MEM: cur=6325.97MB, peak=6357.91MB
+[ 475.462] 
+[ 475.462] ----------------------------------------------------------------
+[ 475.462] Stage PRE: #nets = 138
+[ 475.462] 	#succ = 138 (#SUCC_NORMAL = 138 )
+[ 475.462] 	misc (#ADD_DIFF_LAYER_GUIDE_1 = 62 #ADD_DIFF_LAYER_GUIDE_2 = 4 )
+[ 475.462] Stage MAZE: #nets = 138
+[ 475.462] 	#succ = 138 (#SUCC_NORMAL = 138 )
+[ 475.462] Stage POST_MAZE: #nets = 0
+[ 475.462] 	#succ = 0 ()
+[ 475.462] 	misc (#MIN_AREA_VIO = 2 #REMOVE_TRACK_SWITCH_PIN = 1 #REMOVE_TRACK_SWITCH_NORMAL = 23 #REMOVE_TRACK_SWITCH_HORSESHOE = 10 )
+[ 475.462] Stage POST: #nets = 107589
+[ 475.462] 	#succ = 107589 (#SUCC_NORMAL = 34008 #SUCC_CONN_EXT_PIN = 73581 )
+[ 475.462] 	misc (#LINK_PIN_VIO = 343 #FILL_SAME_NET_SPACE = 35342 )
+[ 475.665] --- Wire Usage ---
+[ 475.665] Among 338703554 grid points and 3.36123e+08-long tracks (length is normalized by M2 pitch): 
+[ 475.665] usage      |    grid    |   length  
+[ 475.665] 1          | 43093314   | 3.70043e+07
+[ 475.665] 2          | 27         | 20        
+[ 475.980] --- Via Usage ---
+[ 475.980] Among 234442631 via candidates --- 
+[ 475.980] usage      | routed    
+[ 475.980] 1          | 1480712   
+[ 476.854] --- Wire-Wire Short/Spacing Vios Vios ---
+[ 476.854] usage      | # space    |        # short          |       short area       
+[ 476.854] layer      | wire-wire  | wire-wire  | wire-fixed | wire-wire  | wire-fixed
+[ 476.854] Metal1     | 0          | 1          | 13         | 0.5        | 11        
+[ 476.854] Metal2     | 8          | 8          | 0          | 5          | 0         
+[ 476.854] Metal4     | 30         | 16         | 0          | 4.5        | 0         
+[ 476.854] SumW       | 38         | 25         | 13         | 10         | 11        
+[ 476.854] BigSumW    | 38         | 38                      | 21                     
+[ 487.730] --- Via-Via/Wire Short/Spacing Vios ---
+[ 487.730] layer      |      via-via            |      via-wire           | via-fixed 
+[ 487.730]            | same       | top        | bot        | top        | 
+[ 487.730] Via1       | 0          | 2          | 1          | 7          | 0         
+[ 487.730] Via2       | 0          | 0          | 3          | 0          | 0         
+[ 487.730] SumV       | 0          | 2          | 4          | 7          | 0         
+[ 487.730] BigSumV    | 2                       | 11                      | 0         
+[ 487.730] --- Estimated Scores ---
+[ 487.730] item       | metric     | weight     | score      | %         
+[ 487.730] wirelength | 3.70044e+07 | 0.5        | 1.85022e+07 | 0.860582  
+[ 487.730] # vias     | 1.48071e+06 | 2          | 2.96142e+06 | 0.137743  
+[ 487.730] short      | 21         | 500        | 10500      | 0.000488381
+[ 487.730] space      | 51         | 500        | 25500      | 0.00118607
+[ 487.730] total score = 2.14996e+07
+[ 487.730] ----------------------------------------------------------------
+[ 487.730] 
+[ 503.316] Finish writing def
+[ 503.316] MEM: cur=6716.38MB, peak=6712.53MB
+[ 503.316] 
+[ 503.376] --------------------------------------------------------------------------- 
+[ 503.376]                                Terminated...                                
+[ 503.376] --------------------------------------------------------------------------- 
+	Command being timed: "nice -n 10 /home/hadi/drcu/build/ispd19dr -lef /home/hadi/drcu/DART/benchmarks/ispd/ispd18_test6/ispd18_test6.input.lef -def /home/hadi/drcu/DART/benchmarks/ispd/ispd18_test6/ispd18_test6.input.def -guide /home/hadi/drcu/DART/benchmarks/ispd/ispd18_test6/ispd18_test6.input.guide -threads 8 -tat 2000000000 -output /home/hadi/drcu/run/nn_v1/ispd18_test6/ispd18_test6.solution.def -multiNetVerbose HIGH -dbVerbose MIDDLE -dumpNetPinsFile /home/hadi/drcu/run/nn_v1/ispd18_test6/ispd18_test6.pins.csv"
+	User time (seconds): 2019.39
+	System time (seconds): 15.33
+	Percent of CPU this job got: 401%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:26.92
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6873632
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1601999
+	Voluntary context switches: 1567873
+	Involuntary context switches: 184108
+	Swaps: 0
+	File system inputs: 84576
+	File system outputs: 1208752
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
