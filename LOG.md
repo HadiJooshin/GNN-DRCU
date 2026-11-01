@@ -75,3 +75,13 @@
 - **The success bar is not met.** sage_res_sel beats size sort with non-overlapping intervals and is significantly better on 3 families (F3, F6, F8), but it is below the no-message-passing control gbdt_nbr_res (0.451 vs 0.461 family-macro; 0.409 vs 0.424 design-macro). The residual formulation and simple neighbor statistics explain the GNN's gain.
 - Re-rank design-macro ≈ 0.40–0.42 for every model (ceiling 0.504).
 - ISPD-18 (18-only training): mlp_sel 0.413 design / 0.351 family; sage_sel 0.409 / 0.347; gbdt 0.398 / 0.340. SAGE does not beat the MLP. Residual and neighbor statistics hurt on ISPD-18 (size carries no signal there). GCN with the residual collapses (0.247).
+
+## 2026-10-31 Phase 5: focused ablations + final summary
+- New: scripts/labels_extra.py (y_resolved = last rerouted in an RRR round before the final round), phase5_gbdt.py (GBDT neighborhood ablations + gain importances), phase5_eval.py, final_figures.py, run_phase5.sh. phase4_nn.py gained `--agg {mean,wmean,max}`, `--topk`, `--layers`, `--label`, `--use-selection`; nnlib gained load_graph_area / load_graph_topk / add_labels_extra. Tables: results/phase5/REPORT.md; summary: results/FINAL_SUMMARY.md; figures: results/figures/.
+- Determinism check: the Phase 5 rerun of gbdt_nbr_res reproduces Phase 4 exactly (0.461 / 0.424).
+- Aggregation (SAGE residual, lofo19, fam-macro P@K): mean 0.450/0.451 (L1/L2); area-weighted mean 0.455/0.458; max 0.428/0.439; top-32 0.438/0.435; top-64 0.432/0.433. None beats GBDT + nbr stats residual (0.461). Top-k truncation hurts F5 badly (0.27–0.31 vs size sort 0.364). Depth changes results by at most 0.011.
+- GBDT ablation (residual): no nbr 0.448; 1-hop only 0.458; size-stats only 0.462; area-stats only 0.461; all 0.461; all minus every degree/density feature 0.443. 2-hop adds nothing. Size- and area-based stats are redundant. Overlap density matters most (F8 0.444 -> 0.373 without it).
+- Importances (gain): ISPD-19 gbdt_nbr_res: est_vertices_pct 17 %, g_area_L2_pct 9 %; group shares size 22 %, the 11 nbr stats 12 %, density 9 %. ISPD-18 gbdt: p_spread_pct 17 %, p_hpwl_pct 12 %; size is not in the top 12.
+- Labels (fam-macro P@K, size / gbdt / gbdt_nbr_res / mlp_res / sage_res): y_any 0.448 / 0.484 / 0.507 / 0.474 / 0.471; y_resolved 0.271 / 0.283 / 0.289 / 0.299 / 0.287 (hard for every model; F8 about 0.05). Neural models reuse the y_persist12 selection.
+- Family spread (Δ vs size, mean ± SD over 6 families): gbdt_nbr_res +0.045 ± 0.060 (6/6 > 0), sage_res +0.034 ± 0.076 (4/6), mlp_res +0.023 ± 0.073 (4/6).
+- Conclusion: on ISPD-19, message passing does not beat a GBDT that is given neighborhood statistics and the residual-over-size formulation. On ISPD-18, the MLP is best and GraphSAGE adds nothing.

@@ -66,6 +66,14 @@ def add_nbr(df, d=0):
     return df
 
 
+def add_labels_extra(df):
+    """Attach y_resolved (scripts/labels_extra.py) in df row order."""
+    z = pd.read_parquet(f"{DATA}/labels_extra.parquet")
+    assert (z.netIdx.values == df.netIdx.values).all() and (z.design.values == df.design.values).all()
+    df["y_resolved"] = z.y_resolved.values
+    return df
+
+
 def load_nodes(designs=DESIGNS, pct=False):
     """pct=True adds <feature>_pct = percentile rank of the feature within its own design (ties averaged)."""
     out = []
@@ -233,3 +241,53 @@ def load_graph(df, d=0):
 
 G_NBR = [f"nb{h}_{s}_{x}" for x in ("est_pct", "area_pct") for h in (1, 2) for s in ("mean", "max")] + \
         ["nb1_area_sum_ratio", "nb1_area_mean_ratio", "deg_pct"]
+
+
+def load_graph_area(df, d=0):
+    """Per-edge overlap area aligned with load_graph's col array (pitch^2). Cached in data/graph_d<d>_area.npy."""
+    cache = f"{DATA}/graph_d{d}_area.npy"
+    if os.path.exists(cache):
+        return np.load(cache, mmap_mode="r")
+    rowptr, col = load_graph(df, d)
+    rows, cols, areas = [], [], []
+    for des, g in df.groupby("design", sort=False):
+        lut = np.full(int(g.netIdx.max()) + 1, -1, np.int64); lut[g.netIdx.values] = g.index.values
+        e = np.load(f"{DATA}/{des}/edges_d{d}.npz")
+        u, v, a = e["u"].astype(np.int64), e["v"].astype(np.int64), e["area"]
+        ok = (u < len(lut)) & (v < len(lut)); u, v, a = lut[u[ok]], lut[v[ok]], a[ok]
+        ok = (u >= 0) & (v >= 0)
+        rows += [u[ok], v[ok]]; cols += [v[ok], u[ok]]; areas += [a[ok], a[ok]]
+    r = np.concatenate(rows); o = np.argsort(r, kind="stable")
+    assert (np.concatenate(cols)[o] == col).all(), "edge order mismatch"
+    a = np.concatenate(areas)[o].astype(np.float32)
+    np.save(cache, a)
+    return a
+
+
+def load_graph_topk(df, k, d=0):
+    """Directed top-k graph: each row keeps its k neighbors with the largest overlap area. Returns (rowptr, col)."""
+    cache = f"{DATA}/graph_d{d}_top{k}_csr.npz"
+    if os.path.exists(cache):
+        z = np.load(cache); return z["rowptr"], z["col"]
+    import torch
+    rowptr, col = load_graph(df, d); area = np.asarray(load_graph_area(df, d))
+    deg = np.diff(rowptr)
+    row = np.repeat(np.arange(len(deg)), deg)
+    keep = np.zeros(len(col), bool)
+    dev = "cuda:0"
+    step = 100_000_000
+    # per-row rank by descending area: sort chunks of whole rows on GPU by (row, -area)
+    s = 0
+    while s < len(col):
+        e = min(len(col), s + step); e = int(rowptr[np.searchsorted(rowptr, e, side="right") - 1]) if e < len(col) else e
+        if e <= s: e = int(rowptr[np.searchsorted(rowptr, s, side="right")])
+        rr = torch.tensor(row[s:e], device=dev); aa = torch.tensor(area[s:e], device=dev)
+        o = torch.argsort(-aa, stable=True); o = o[torch.argsort(rr[o], stable=True)]
+        rank = torch.arange(e - s, device=dev) - (torch.tensor(rowptr[row[s:e]], device=dev)[o] - s)
+        kk = torch.zeros(e - s, dtype=torch.bool, device=dev); kk[o[rank < k]] = True
+        keep[s:e] = kk.cpu().numpy(); s = e
+    nr = np.zeros(len(deg) + 1, np.int64); nr[1:] = np.cumsum(np.minimum(deg, k))
+    nc = col[keep]
+    assert len(nc) == nr[-1]
+    np.savez(cache, rowptr=nr, col=nc)
+    return nr, nc

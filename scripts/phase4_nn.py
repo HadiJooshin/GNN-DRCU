@@ -30,11 +30,15 @@ LABEL = LABELS[0]
 FEATS = FEATSETS["both+dens"]
 FIXED = dict(hidden=128, dropout=0.1, wd=1e-4, steps=3000, batch=1024, fanout=10, eval_every=250, val_frac=0.05, heads=4)
 SWEEP = [dict(layers=l, lr=lr) for l, lr in itertools.product((1, 2), (1e-3, 3e-3))]
+# Phase 5 options for kind=sage (set from the command line): neighbor aggregation and how training samples neighbors.
+#   agg: mean (Phase 4) | wmean (overlap-area-weighted mean) | max (elementwise max over neighbors)
+#   sample: uniform (Phase 4) | weighted (prob. proportional to overlap area; unbiased for wmean) | all (top-k graphs)
+OPT = dict(agg="mean", sample="uniform")
 
 
 # ---------------- graph on GPU ----------------
 class Graph:
-    def __init__(self, rowptr, col, dev):
+    def __init__(self, rowptr, col, dev, area=None):
         self.rp = torch.tensor(rowptr, device=dev)
         self.col = torch.tensor(col, device=dev)  # int32
         self.deg = (self.rp[1:] - self.rp[:-1])
@@ -43,11 +47,30 @@ class Graph:
         n = len(rowptr) - 1
         self.A = torch.sparse_csr_tensor(self.rp.int(), self.col, torch.ones(len(col), device=dev), size=(n, n))
         self.n = n
+        if area is not None:
+            a = torch.tensor(np.asarray(area), device=dev)
+            self.A_w = torch.sparse_csr_tensor(self.rp.int(), self.col, a, size=(n, n))
+            self.wsum = (self.A_w @ torch.ones(n, 1, device=dev)).squeeze(1)
+            self.cum = torch.cumsum(a.double(), 0); del a
 
     def sample(self, nodes, f, gen):
         d = self.deg[nodes]
+        if OPT["sample"] == "all":  # every neighbor (graphs with deg <= f)
+            j = torch.arange(f, device=nodes.device).unsqueeze(0)
+            valid = j < d.unsqueeze(1)
+            pos = torch.where(valid, self.rp[nodes].unsqueeze(1) + j, torch.zeros_like(j))
+            nb = self.col[pos].long()
+            return torch.where(valid, nb, nodes.unsqueeze(1).expand(-1, f)), valid
         r = torch.rand(len(nodes), f, device=nodes.device, generator=gen)
-        pos = self.rp[nodes].unsqueeze(1) + (r * d.unsqueeze(1)).long()
+        if OPT["sample"] == "weighted":
+            lo_i = self.rp[nodes]; hi_i = self.rp[nodes + 1]
+            lo = torch.where(lo_i > 0, self.cum[(lo_i - 1).clamp(min=0)], torch.zeros_like(lo_i, dtype=torch.float64))
+            hi = torch.where(hi_i > 0, self.cum[(hi_i - 1).clamp(min=0)], torch.zeros_like(hi_i, dtype=torch.float64))
+            u = lo.unsqueeze(1) + r.double() * (hi - lo).unsqueeze(1)
+            pos = torch.searchsorted(self.cum, u.reshape(-1), right=True).view(len(nodes), f)
+            pos = torch.minimum(torch.maximum(pos, lo_i.unsqueeze(1)), (hi_i - 1).clamp(min=0).unsqueeze(1))
+        else:
+            pos = self.rp[nodes].unsqueeze(1) + (r * d.unsqueeze(1)).long()
         valid = (d > 0).unsqueeze(1).expand(-1, f)
         pos = torch.where(valid, pos, torch.zeros_like(pos))
         nb = self.col[pos].long()
@@ -55,6 +78,22 @@ class Graph:
 
     def spmm(self, h):
         return self.A @ h
+
+    @torch.no_grad()
+    def segmax(self, h, max_edges=4_000_000):
+        """out_i = max_{j in N(i)} h_j (0 for isolated nodes), chunked over rows."""
+        N, H = h.shape; out = torch.zeros(N, H, device=h.device)
+        rpc = self.rp.cpu().numpy(); r0 = 0
+        while r0 < N:
+            r1 = min(N, max(r0 + 1, int(np.searchsorted(rpc, rpc[r0] + max_edges, side="right")) - 1))
+            e0, e1 = int(rpc[r0]), int(rpc[r1])
+            if e1 > e0:
+                rows = torch.repeat_interleave(torch.arange(r1 - r0, device=h.device), self.deg[r0:r1])
+                m = torch.full((r1 - r0, H), float("-inf"), device=h.device)
+                m = m.scatter_reduce(0, rows.unsqueeze(1).expand(-1, H), h[self.col[e0:e1].long()], "amax")
+                out[r0:r1] = torch.where(torch.isinf(m), torch.zeros_like(m), m)
+            r0 = r1
+        return out
 
 
 # ---------------- layers ----------------
@@ -75,7 +114,11 @@ class Layer(nn.Module):
             return self.ws(h_self)
         v = valid.unsqueeze(-1).float()
         if self.kind == "sage":
-            agg = (h_nb * v).sum(1) / v.sum(1).clamp(min=1)
+            if OPT["agg"] == "max":
+                agg = h_nb.masked_fill(~valid.unsqueeze(-1), float("-inf")).max(1).values
+                agg = torch.where(torch.isinf(agg), torch.zeros_like(agg), agg)
+            else:  # mean; for wmean the neighbors were drawn proportionally to overlap area
+                agg = (h_nb * v).sum(1) / v.sum(1).clamp(min=1)
             return self.ws(h_self) + self.wn(agg)
         if self.kind == "gcn":
             dt_i = g.dinv[i_self]
@@ -99,6 +142,10 @@ class Layer(nn.Module):
         if self.kind == "mlp":
             return self.ws(h)
         if self.kind == "sage":
+            if OPT["agg"] == "wmean":
+                return self.ws(h) + self.wn((g.A_w @ h) / g.wsum.clamp(min=1e-6).unsqueeze(1))
+            if OPT["agg"] == "max":
+                return self.ws(h) + self.wn(g.segmax(h))
             return self.ws(h) + self.wn(g.spmm(h) / g.degf.clamp(min=1).unsqueeze(1))
         if self.kind == "gcn":
             di = g.dinv.unsqueeze(1)
@@ -238,16 +285,39 @@ def main():
     ap.add_argument("--residual", action="store_true"); ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--folds", default=""); ap.add_argument("--seeds", default="0,1,2")
     ap.add_argument("--steps", type=int, default=0)
+    ap.add_argument("--agg", default="mean", choices=["mean", "wmean", "max"])
+    ap.add_argument("--topk", type=int, default=0, help="use the directed top-k-by-overlap-area graph (all k neighbors)")
+    ap.add_argument("--layers", type=int, default=0, help="fix depth; then only lr is swept")
+    ap.add_argument("--label", default=LABELS[0])
+    ap.add_argument("--pred-root", default=PRED)
+    ap.add_argument("--name", default="")
+    ap.add_argument("--use-selection", default="", help="pred root whose <name>.selection.json gives the config (no inner sweep)")
     a = ap.parse_args()
+    global LABEL, SWEEP, FITS
+    LABEL = a.label
+    if a.pred_root != PRED:
+        FITS = os.path.join(P, "results", "phase5", "fits")
     if a.steps:
         FIXED["steps"] = a.steps
+    if a.layers:
+        SWEEP = [dict(layers=a.layers, lr=lr) for lr in (1e-3, 3e-3)]
+    OPT["agg"] = a.agg
+    OPT["sample"] = "all" if a.topk else ("weighted" if a.agg == "wmean" else "uniform")
+    if a.topk:
+        FIXED["fanout"] = a.topk
     torch.set_num_threads(2)
     dev = torch.device(f"cuda:{a.gpu}")
-    name = a.kind + ("_res" if a.residual else "")
+    name = a.name or a.kind + ("_res" if a.residual else "")
+    base_name = a.kind + ("_res" if a.residual else "")
     os.makedirs(FITS, exist_ok=True)
     df = load_nodes(pct=True)
-    rowptr, col = load_graph(df)
-    g = Graph(rowptr, col, dev)
+    if LABEL == "y_resolved":
+        df = add_labels_extra(df)
+    if a.topk:
+        rowptr, col = load_graph_topk(df, a.topk); g = Graph(rowptr, col, dev)
+    else:
+        rowptr, col = load_graph(df)
+        g = Graph(rowptr, col, dev, area=load_graph_area(df) if a.agg == "wmean" else None)
     Xraw = transform(df[FEATS].values, FEATS)
     y = df[LABEL].values.astype(np.int64); design = df.design.values; fam = df.family.values
     base = size_logit(df.est_vertices_pct.values)
@@ -259,7 +329,20 @@ def main():
     log = []
     for fold, tr_d, te_d in folds:
         tr = np.isin(design, tr_d); te = np.isin(design, te_d)
-        od = f"{PRED}/{a.protocol}/{fold}"; os.makedirs(od, exist_ok=True)
+        od = f"{a.pred_root}/{a.protocol}/{fold}"; os.makedirs(od, exist_ok=True)
+        if a.use_selection:  # reuse the config chosen (on training families only) in an earlier run
+            prev = json.load(open(f"{a.use_selection}/{a.protocol}/{fold}/{base_name}.selection.json"))
+            cfg = prev["sweep"][prev["selected"]]
+            for sd in seeds:
+                s, info = fit(a.kind, a.residual, cfg, Xraw, y, design, base, np.flatnonzero(tr), g, dev, seed=sd)
+                te_idx = np.flatnonzero(te)
+                df.iloc[te_idx][["design", "netIdx", LABEL]].assign(score=s[te_idx]).to_parquet(f"{od}/{name}_c0_s{sd}.parquet", index=False)
+                log.append({"protocol": a.protocol, "fold": fold, "model": name, "cfg": 0, "seed": sd, **cfg, **info, "selected": True})
+                print(f"[{a.protocol}/{name}/{LABEL}] {fold} reused cfg {cfg} seed{sd} {info}", flush=True)
+            with open(f"{od}/{name}.selection.json", "w") as fh:
+                json.dump({"reused_from": a.use_selection, "selected": 0, "sweep": [cfg], "fixed": FIXED, "opt": OPT}, fh)
+            pd.DataFrame(log).to_csv(f"{FITS}/{name}__{a.protocol}__{LABEL}.csv", index=False)
+            continue
         tr_f = sorted(set(fam[tr]))
         A_f, B_f = inner_split(tr_f, pos_by_fam)
         inner = []
@@ -281,8 +364,8 @@ def main():
                         "selected": ci == sel, "inner_score": round(inner[ci], 4)})
             print(f"[{a.protocol}/{name}] {fold} outer cfg{ci} seed{sd} {info}", flush=True)
         with open(f"{od}/{name}.selection.json", "w") as fh:
-            json.dump({"inner_split": [A_f, B_f], "inner_scores": inner, "selected": sel, "sweep": SWEEP, "fixed": FIXED}, fh)
-        pd.DataFrame(log).to_csv(f"{FITS}/{name}__{a.protocol}{'__' + a.folds.replace(',', '_') if a.folds else ''}.csv", index=False)
+            json.dump({"inner_split": [A_f, B_f], "inner_scores": inner, "selected": sel, "sweep": SWEEP, "fixed": FIXED, "opt": OPT}, fh)
+        pd.DataFrame(log).to_csv(f"{FITS}/{name}__{a.protocol}{'__' + LABEL if LABEL != LABELS[0] else ''}{'__' + a.folds.replace(',', '_') if a.folds else ''}.csv", index=False)
 
 
 if __name__ == "__main__":
