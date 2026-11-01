@@ -1,0 +1,81 @@
+diff -ruN src/db/Setting.h src_p6/db/Setting.h
+--- src/db/Setting.h	2026-10-31 01:27:27.381579525 -0400
++++ src_p6/db/Setting.h	2026-10-31 20:15:41.821167686 -0400
+@@ -86,6 +86,12 @@
+     // can be added to an earlier run's dataset without re-routing the design.
+     std::string dumpNetPinsFile;
+     bool exitAfterDumpNetPins = false;
++    // NN project Phase 6 (read-only): dump every iter-0 net's preRoute'd route guides in
++    // grid coordinates (layer, track range, cross-point range -- the same rangeSearch()
++    // the D7 seed uses), so hist-cost warm-start files can be built offline for
++    // -histWarmStartFile. Empty disables it; exitAfterDumpGuideGrid skips routing.
++    std::string dumpGuideGridFile;
++    bool exitAfterDumpGuideGrid = false;
+     double rrrInitVioCostDiscount = 0.1;
+     double rrrFadeCoeff = 0.01;  // should be <= 0.5 to make sure fade/(1-fade) <= 1
+ 
+diff -ruN src/main.cpp src_p6/main.cpp
+--- src/main.cpp	2026-10-31 01:27:29.727590599 -0400
++++ src_p6/main.cpp	2026-10-31 20:15:41.821167686 -0400
+@@ -105,6 +105,13 @@
+     if (vm.count("exitAfterDumpNetPins")) {
+         db::setting.exitAfterDumpNetPins = vm.at("exitAfterDumpNetPins").as<bool>();
+     }
++    // NN project Phase 6 guide-grid dump.
++    if (vm.count("dumpGuideGridFile")) {
++        db::setting.dumpGuideGridFile = vm.at("dumpGuideGridFile").as<std::string>();
++    }
++    if (vm.count("exitAfterDumpGuideGrid")) {
++        db::setting.exitAfterDumpGuideGrid = vm.at("exitAfterDumpGuideGrid").as<bool>();
++    }
+     if (vm.count("grOverflowSeedPriorityOnly")) {
+         db::setting.grOverflowSeedPriorityOnly = vm.at("grOverflowSeedPriorityOnly").as<bool>();
+     }
+@@ -277,6 +284,8 @@
+                 ("reportFinalUnresolvedNets", value<bool>())
+                 ("dumpNetPinsFile", value<std::string>())
+                 ("exitAfterDumpNetPins", value<bool>())
++                ("dumpGuideGridFile", value<std::string>())
++                ("exitAfterDumpGuideGrid", value<bool>())
+                 ("grOverflowSeedPriorityOnly", value<bool>())
+                 ("grOverflowCalibrateOnly", value<bool>())
+                 ("rrrInitVioCostDiscount", value<double>())
+diff -ruN src/multi_net/Router.cpp src_p6/multi_net/Router.cpp
+--- src/multi_net/Router.cpp	2026-07-23 17:11:29.227078975 -0400
++++ src_p6/multi_net/Router.cpp	2026-10-31 20:16:21.887283180 -0400
+@@ -3,6 +3,7 @@
+ 
+ #include <atomic>
+ #include <cstdlib>
++#include <fstream>
+ 
+ const MTStat& MTStat::operator+=(const MTStat& rhs) {
+     auto dur = rhs.durations;
+@@ -203,6 +204,27 @@
+     // predicted-expensive subset (priorityNetIdx) instead of all nets -- D7 alone found
+     // that raw design-wide overlap flags almost everywhere; overlap among nets we already
+     // believe are likely troublesome should be a much sparser, more targeted signal.
++    // NN project Phase 6 (read-only): iter-0 guides in grid coordinates, one row per box.
++    if (iter == 0 && !db::setting.dumpGuideGridFile.empty()) {
++        std::ofstream ofs(db::setting.dumpGuideGridFile);
++        ofs << "netIdx,layerIdx,trackLo,trackHi,cpLo,cpHi\n";
++        long nBoxes = 0;
++        for (const auto& router : routers) {
++            for (const auto& box : router.localNet.routeGuides) {
++                db::GridBoxOnLayer gb = database.rangeSearch(box);
++                ofs << router.dbNet.idx << "," << gb.layerIdx << "," << gb.trackRange.low << ","
++                    << gb.trackRange.high << "," << gb.crossPointRange.low << "," << gb.crossPointRange.high << "\n";
++                ++nBoxes;
++            }
++        }
++        ofs.close();
++        log() << "Dumped " << nBoxes << " iter-0 guide grid boxes to " << db::setting.dumpGuideGridFile << std::endl;
++        if (db::setting.exitAfterDumpGuideGrid) {
++            log() << "exitAfterDumpGuideGrid set: skipping routing." << std::endl;
++            std::exit(0);
++        }
++    }
++
+     if (iter == 0 && db::setting.grOverflowSeed) {
+         vector<std::pair<int, db::BoxOnLayer>> netGuideBoxes;
+         for (const auto& router : routers) {

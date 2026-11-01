@@ -85,3 +85,19 @@
 - Labels (fam-macro P@K, size / gbdt / gbdt_nbr_res / mlp_res / sage_res): y_any 0.448 / 0.484 / 0.507 / 0.474 / 0.471; y_resolved 0.271 / 0.283 / 0.289 / 0.299 / 0.287 (hard for every model; F8 about 0.05). Neural models reuse the y_persist12 selection.
 - Family spread (Δ vs size, mean ± SD over 6 families): gbdt_nbr_res +0.045 ± 0.060 (6/6 > 0), sage_res +0.034 ± 0.076 (4/6), mlp_res +0.023 ± 0.073 (4/6).
 - Conclusion: on ISPD-19, message passing does not beat a GBDT that is given neighborhood statistics and the residual-over-size formulation. On ISPD-18, the MLP is best and GraphSAGE adds nothing.
+
+## 2026-11-01 Phase 6: does the predictor help routing?
+- New: scripts/run_p6.sh (one router run, memory gate, nice, refuses existing dirs), p6_inputs.py (top-K lists a/b/c and guide-based hist maps), p6_random.py (3 random K-net lists), p6_metrics.py, drivers run_phase6_par.sh (3 flock slots x 8 threads = 24 threads; at most 2 concurrent test9 runs), run_phase6_rand_extra.sh, run_phase6_scale.sh. Outputs: run/nn_p6/<design>/<variant>/ (not committed). Tables: results/phase6/REPORT.md; summary: results/phase6/SUMMARY.md; metrics.csv.
+- Router: copy src_p6 with only an iteration-0 guide-grid dump (results/phase6/drcu_dump_guidegrid.patch). Baselines reproduce the label-source census and score exactly on test5 and test9.
+- Designs: test3, test4, test5, test9; K = y_persist12 positives (417 / 5,288 / 801 / 48,765). Random lists of the same size on test3/4/5. Since Dr. CU is deterministic, these measure the effect of reordering an arbitrary net set of the same size, not noise.
+- D5 (route top-K first), model list, Δ vw / Δ score vs baseline: test3 +0.60 / −0.15; test4 −0.23 / −0.19; test5 −0.56 / −0.43; test9 −0.25 / +0.15.
+  - Never better than random lists on vw; on test4 all random lists save more (−2.0 to −2.5 %).
+  - Better than all random lists on score on test3 and test5.
+  - The oracle list itself never improves both vw and score.
+  - Fraction of oracle recovered: test3 −0.10 vw / +0.13 score; test4 +0.05 vw; test5 +0.78 vw (random lists 0.26–1.24); test9 −0.43 score. The rest are undefined because the oracle is no better than baseline.
+- D6:
+  - Oracle final hist map: −3.87 % vw test9, −1.69 % test5; +5.46 % test3, +1.45 % test4.
+  - Guide-segment maps are WORSE on every design and net list, including the true labels: +0.7 to +41 % vw, +0.4 to +34 % score. The ≥2-overlap restriction doesn't fix it.
+  - test3 true-label guide map at 0.1x / 0.01x strength: +32.6 / +31.9 % vw, +34.3 / +28.5 % score, no better than 1x. D6-from-guides closed.
+  - Likely cause: footprint. The guide maps cover 70–3,800x more grid points than the final hist map. Strength-insensitivity is unexplained.
+- Conclusion: at iteration 0, the predictor's top-K list doesn't make Dr. CU faster or better through either existing intervention.

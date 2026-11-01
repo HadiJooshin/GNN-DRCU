@@ -5,3 +5,4 @@
 __pycache__/
 .venv/
 tools/guide_edges
+/results/phase6/runs/
