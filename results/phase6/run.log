@@ -69,3 +69,13 @@ ispd19_test9 d6_c_guide rc=0 peak=55G 2026-11-01T08:00:24-05:00 -> 2026-11-01T10
 ispd19_test9 d6_c_guide_r2 rc=0 peak=54G 2026-11-01T08:04:49-05:00 -> 2026-11-01T10:37:52-05:00
 ispd19_test9 DONE 2026-11-01T10:37:54-05:00
 ALLDONE 2026-11-01T10:37:54-05:00
+ispd19_test5 iters1 rc=0 peak=0G 2026-11-19T10:43:06-05:00 -> 2026-11-19T10:43:06-05:00  # FAILED: -rrrIterLimit is not a CLI option; dir renamed *_FAILED_unknown_option
+ispd19_test5 iters3 rc=0 peak=0G 2026-11-19T10:43:06-05:00 -> 2026-11-19T10:43:06-05:00  # FAILED: -rrrIterLimit is not a CLI option; dir renamed *_FAILED_unknown_option
+ispd19_test5 iters2 rc=0 peak=0G 2026-11-19T10:43:06-05:00 -> 2026-11-19T10:43:06-05:00  # FAILED: -rrrIterLimit is not a CLI option; dir renamed *_FAILED_unknown_option
+ispd19_test3 iters2 rc=0 peak=0G 2026-11-19T10:43:06-05:00 -> 2026-11-19T10:43:06-05:00  # FAILED: -rrrIterLimit is not a CLI option; dir renamed *_FAILED_unknown_option
+ispd19_test3 iters1 rc=0 peak=0G 2026-11-19T10:43:06-05:00 -> 2026-11-19T10:43:06-05:00  # FAILED: -rrrIterLimit is not a CLI option; dir renamed *_FAILED_unknown_option
+ispd19_test3 iters3 rc=0 peak=0G 2026-11-19T10:43:06-05:00 -> 2026-11-19T10:43:06-05:00  # FAILED: -rrrIterLimit is not a CLI option; dir renamed *_FAILED_unknown_option
+ispd19_test4 iters3 rc=0 peak=0G 2026-11-19T10:43:06-05:00 -> 2026-11-19T10:43:06-05:00  # FAILED: -rrrIterLimit is not a CLI option; dir renamed *_FAILED_unknown_option
+ispd19_test4 iters1 rc=0 peak=0G 2026-11-19T10:43:06-05:00 -> 2026-11-19T10:43:06-05:00  # FAILED: -rrrIterLimit is not a CLI option; dir renamed *_FAILED_unknown_option
+ispd19_test4 iters2 rc=0 peak=0G 2026-11-19T10:43:06-05:00 -> 2026-11-19T10:43:06-05:00  # FAILED: -rrrIterLimit is not a CLI option; dir renamed *_FAILED_unknown_option
+P7 ITERS DONE 2026-11-19T10:43:06-05:00
