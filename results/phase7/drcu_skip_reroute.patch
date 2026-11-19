@@ -1,0 +1,118 @@
+diff -ruN src_p6/db/Setting.h src_p7/db/Setting.h
+--- src_p6/db/Setting.h	2026-10-31 20:15:41.821167686 -0400
++++ src_p7/db/Setting.h	2026-11-19 10:55:59.898052201 -0500
+@@ -92,6 +92,16 @@
+     // -histWarmStartFile. Empty disables it; exitAfterDumpGuideGrid skips routing.
+     std::string dumpGuideGridFile;
+     bool exitAfterDumpGuideGrid = false;
++    // NN project Phase 7: skip rerouting chosen nets in RRR (iter >= 1). A skipped net keeps its
++    // current route (no rip-up, no reroute) and still violates, but it stays in the list passed to
++    // updateCost(), so hist-cost bookkeeping is unchanged. skipRerouteNetIdx (from
++    // skipRerouteNetsFile) is skipped from RRR iteration skipRerouteFromIter on. rrrNetRerouteCap > 0
++    // is the online rule: a net is skipped once it has been rerouted in that many RRR iterations.
++    // Empty file and cap 0 (the defaults) disable both.
++    std::string skipRerouteNetsFile;
++    std::unordered_set<int> skipRerouteNetIdx;
++    int skipRerouteFromIter = 1;
++    int rrrNetRerouteCap = 0;
+     double rrrInitVioCostDiscount = 0.1;
+     double rrrFadeCoeff = 0.01;  // should be <= 0.5 to make sure fade/(1-fade) <= 1
+ 
+diff -ruN src_p6/main.cpp src_p7/main.cpp
+--- src_p6/main.cpp	2026-10-31 20:15:41.821167686 -0400
++++ src_p7/main.cpp	2026-11-19 10:55:59.898052201 -0500
+@@ -112,6 +112,27 @@
+     if (vm.count("exitAfterDumpGuideGrid")) {
+         db::setting.exitAfterDumpGuideGrid = vm.at("exitAfterDumpGuideGrid").as<bool>();
+     }
++    // NN project Phase 7 skip-reroute experiment: one net idx (db::Net::idx) per line.
++    if (vm.count("skipRerouteNetsFile")) {
++        db::setting.skipRerouteNetsFile = vm.at("skipRerouteNetsFile").as<std::string>();
++        std::ifstream skipIn(db::setting.skipRerouteNetsFile);
++        if (!skipIn.good()) {
++            log() << "FATAL: cannot open skipRerouteNetsFile " << db::setting.skipRerouteNetsFile << std::endl;
++            std::abort();
++        }
++        int netIdx;
++        while (skipIn >> netIdx) {
++            db::setting.skipRerouteNetIdx.insert(netIdx);
++        }
++        log() << "Loaded " << db::setting.skipRerouteNetIdx.size() << " skip-reroute nets from "
++              << db::setting.skipRerouteNetsFile << std::endl;
++    }
++    if (vm.count("skipRerouteFromIter")) {
++        db::setting.skipRerouteFromIter = vm.at("skipRerouteFromIter").as<int>();
++    }
++    if (vm.count("rrrNetRerouteCap")) {
++        db::setting.rrrNetRerouteCap = vm.at("rrrNetRerouteCap").as<int>();
++    }
+     if (vm.count("grOverflowSeedPriorityOnly")) {
+         db::setting.grOverflowSeedPriorityOnly = vm.at("grOverflowSeedPriorityOnly").as<bool>();
+     }
+@@ -286,6 +307,9 @@
+                 ("exitAfterDumpNetPins", value<bool>())
+                 ("dumpGuideGridFile", value<std::string>())
+                 ("exitAfterDumpGuideGrid", value<bool>())
++                ("skipRerouteNetsFile", value<std::string>())
++                ("skipRerouteFromIter", value<int>())
++                ("rrrNetRerouteCap", value<int>())
+                 ("grOverflowSeedPriorityOnly", value<bool>())
+                 ("grOverflowCalibrateOnly", value<bool>())
+                 ("rrrInitVioCostDiscount", value<double>())
+diff -ruN src_p6/multi_net/Router.cpp src_p7/multi_net/Router.cpp
+--- src_p6/multi_net/Router.cpp	2026-10-31 20:16:21.887283180 -0400
++++ src_p7/multi_net/Router.cpp	2026-11-19 10:55:59.898052201 -0500
+@@ -84,6 +84,7 @@
+             // updateCost should before ripup, otherwise, violated nets have gone
+             utils::timer updateCostRipupTimer;
+             updateCost(netsToRoute);
++            skipReroute(netsToRoute);
+             ripup(netsToRoute);
+             utils::recordPhase(iter, "updateCost_ripup", updateCostRipupTimer.elapsed());
+         }
+@@ -170,6 +171,30 @@
+     }
+ }
+ 
++// Phase 7: drop nets that should keep their current route this iteration (see Setting.h).
++// Called after updateCost(), so skipped nets still count as violating for hist-cost fading.
++void Router::skipReroute(vector<int>& netsToRoute) {
++    const bool useList = !db::setting.skipRerouteNetIdx.empty() && iter >= db::setting.skipRerouteFromIter;
++    const int cap = db::setting.rrrNetRerouteCap;
++    if (!useList && cap <= 0) return;
++    if (rrrRerouteCount.empty()) rrrRerouteCount.resize(database.nets.size(), 0);
++    vector<int> kept;
++    int nList = 0, nCap = 0;
++    for (int netIdx : netsToRoute) {
++        if (useList && db::setting.skipRerouteNetIdx.count(netIdx)) {
++            ++nList;
++        } else if (cap > 0 && rrrRerouteCount[netIdx] >= cap) {
++            ++nCap;
++        } else {
++            kept.push_back(netIdx);
++            ++rrrRerouteCount[netIdx];
++        }
++    }
++    log() << "P7 skip-reroute: iter " << iter << ", violating " << netsToRoute.size() << ", skipped (list) " << nList
++          << ", skipped (cap) " << nCap << ", rerouted " << kept.size() << std::endl;
++    netsToRoute.swap(kept);
++}
++
+ void Router::updateCost(const vector<int>& netsToRoute) {
+     database.addHistCost();
+     database.fadeHistCost(netsToRoute);
+diff -ruN src_p6/multi_net/Router.h src_p7/multi_net/Router.h
+--- src_p6/multi_net/Router.h	2026-07-22 21:17:26.013880466 -0400
++++ src_p7/multi_net/Router.h	2026-11-19 10:55:59.898052201 -0500
+@@ -11,9 +11,11 @@
+     int iter = 0;
+     vector<float> _netsCost;
+     vector<db::RouteStatus> allNetStatus;
++    vector<int> rrrRerouteCount;  // Phase 7: RRR iterations each net has been rerouted in
+ 
+     vector<int> getNetsToRoute();
+     void ripup(const vector<int>& netsToRoute);
++    void skipReroute(vector<int>& netsToRoute);
+     void updateCost(const vector<int>& netsToRoute);
+     void route(const vector<int>& netsToRoute);
+     // Schedules and routes (maze + commit + via types) one net subset to completion,

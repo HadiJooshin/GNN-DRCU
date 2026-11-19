@@ -101,3 +101,17 @@
   - test3 true-label guide map at 0.1x / 0.01x strength: +32.6 / +31.9 % vw, +34.3 / +28.5 % score, no better than 1x. D6-from-guides closed.
   - Likely cause: footprint. The guide maps cover 70–3,800x more grid points than the final hist map. Strength-insensitivity is unexplained.
 - Conclusion: at iteration 0, the predictor's top-K list doesn't make Dr. CU faster or better through either existing intervention.
+
+## 2026-11-19 Phase 7: skip rerouting predicted-hopeless nets (runtime)
+- Approved by the user: new routing behavior behind flags that default to off. Copy src_p7 / build_p7 (patch: results/phase7/drcu_skip_reroute.patch). Flags:
+  - `-skipRerouteNetsFile F -skipRerouteFromIter R`: listed nets keep their route from RRR iteration R on. They stay in updateCost(), so hist bookkeeping is unchanged.
+  - `-rrrNetRerouteCap k`: online cap on RRR reroutes per net.
+  - Flags off reproduces the Phase 6 baseline census and score exactly on test3/4/5.
+- New: scripts/run_p7.sh, p7_inputs.py, p7_metrics.py, run_phase7.sh, run_phase7_t9.sh, run_p7_iters.sh. Results: results/phase7/{SUMMARY.md, REPORT.md, metrics.csv}.
+  - run_p7_iters.sh used a wrong option name (-rrrIterLimit; the real one is -rrrIters). Those dirs were renamed *_FAILED_unknown_option and never ran.
+  - Some early run.log lines show rc=3 from a broken failure check; all of those runs have final scores.
+- Lever: nets rerouted in every RRR round take 29/48/47/41 % of total vertex-work (test3/4/5/9).
+- Result: skipping cuts vw 19–45 %, but score is worse on every design and for every list, including the oracle.
+  - Score cost per 1 % vw saved: test5: no-ML best 0.015 (one fewer iteration), model 0.045, oracle 0.006. test9: cap1 0.014 (skips exactly the hopeless set in iteration 2), model 0.10. test3/test4: everything costs +4 to +36 % score; the model f2 ratio 0.31/0.24 is no better than size (0.17 on test4) or within the random-list swing (test3).
+  - Model ≈ size everywhere (test9 lists 90 % equal). Within round-1 violators, model AUC for hopeless is 0.76/0.74 on test5/test4 and ~0.52 on test3/test9.
+- Conclusion: iteration-0 critical-net prediction does not give a better runtime/quality trade-off than one fewer RRR iteration or a per-net reroute cap.
