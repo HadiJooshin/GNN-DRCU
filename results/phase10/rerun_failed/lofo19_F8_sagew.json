@@ -1,0 +1,55 @@
+{
+ "protocol": "lofo19",
+ "fold": "F8",
+ "model": "sagew",
+ "selected_inner": 0.4251377394936869,
+ "reruns": [
+  {
+   "trial": 0,
+   "cfg": {
+    "lr": 0.0020554062603827007,
+    "wd": 0.0007257005721594283,
+    "dropout": 0.30138168803582194,
+    "steps": 4000,
+    "res": false,
+    "nbr": true,
+    "loss": "rank",
+    "rank_w": 1.600401649423368,
+    "hidden": 512,
+    "layers": 4,
+    "norm": false,
+    "jk": "last",
+    "fanout": 5
+   },
+   "inner": 0.3378109529191927,
+   "halves": [
+    0.33959885482730995,
+    0.3360230510110755
+   ]
+  },
+  {
+   "trial": 1,
+   "cfg": {
+    "lr": 0.0028290679374167807,
+    "wd": 3.7446665357415703e-06,
+    "dropout": 0.47233445852479194,
+    "steps": 6000,
+    "res": false,
+    "nbr": true,
+    "loss": "rank",
+    "rank_w": 1.6898360018769674,
+    "hidden": 512,
+    "layers": 1,
+    "norm": false,
+    "jk": "last",
+    "fanout": 15
+   },
+   "inner": 0.36407668604515403,
+   "halves": [
+    0.3921260875435323,
+    0.3360272845467758
+   ]
+  }
+ ],
+ "beats_selected": false
+}

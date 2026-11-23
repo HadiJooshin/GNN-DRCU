@@ -1,0 +1,16 @@
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/scripts/phase10_gbdt.py", line 86, in <module>
+    main()
+  File "/home/hadi/drcu/nnproj/scripts/phase10_gbdt.py", line 43, in main
+    s = np.zeros(len(y)); s[te_idx] = fit_score(X, y, w_all, base, tr_idx, te_idx, GBDT_PARAMS, True, sd, a.threads)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_gbdt.py", line 17, in fit_score
+    m = lgb.LGBMClassifier(**params, n_jobs=threads, random_state=seed, verbose=-1)
+TypeError: lightgbm.sklearn.LGBMClassifier() got multiple values for keyword argument 'verbose'

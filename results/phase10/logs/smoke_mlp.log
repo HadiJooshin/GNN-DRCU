@@ -1,0 +1,18 @@
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 454, in <module>
+    main()
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 415, in main
+    s, info = fit(C, cfg, tr, 0)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 349, in fit
+    logit = step_logit(seeds) + B[seeds]
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 339, in step_logit
+    return net.forward_sampled(X, seeds, C.g, cfg["fanout"], gen)
+KeyError: 'fanout'

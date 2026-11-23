@@ -1,0 +1,88 @@
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/phase10_nn.py:92: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.A = torch.sparse_csr_tensor(self.rp.int(), self.col, torch.ones(e1 - e0, device=g.dev), size=(self.n, self.n))
+[W 2026-11-21 22:16:38,825] Trial 0 failed with parameters: {'lr': 0.0020554062603827007, 'wd': 0.0007257005721594283, 'dropout': 0.30138168803582194, 'steps': 4000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.600401649423368, 'hidden': 512, 'layers': 4, 'norm': False, 'jk': 'last', 'fanout3': 5} because of the following error: ValueError('Input contains NaN.').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 493, in objective
+    sc.append(fam_macro_pak(C.y, s, C.design, vi))
+  File "/home/hadi/drcu/nnproj/scripts/p10lib.py", line 53, in fam_macro_pak
+    per = {d: (rank_metrics(g.y.values, g.s.values).get("P@K", np.nan), g.y.sum()) for d, g in r.groupby("d")}
+  File "/home/hadi/drcu/nnproj/scripts/p10lib.py", line 53, in <dictcomp>
+    per = {d: (rank_metrics(g.y.values, g.s.values).get("P@K", np.nan), g.y.sum()) for d, g in r.groupby("d")}
+  File "/home/hadi/drcu/nnproj/scripts/nnlib.py", line 183, in rank_metrics
+    r["PR-AUC"] = average_precision_score(y, score)
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/utils/_param_validation.py", line 216, in wrapper
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/metrics/_ranking.py", line 263, in average_precision_score
+    return _average_binary_score(
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/metrics/_base.py", line 69, in _average_binary_score
+    return binary_metric(y_true, y_score, sample_weight=sample_weight)
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/metrics/_ranking.py", line 224, in _binary_uninterpolated_average_precision
+    precision, recall, _ = precision_recall_curve(
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/utils/_param_validation.py", line 189, in wrapper
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/metrics/_ranking.py", line 1005, in precision_recall_curve
+    fps, tps, thresholds = _binary_clf_curve(
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/metrics/_ranking.py", line 824, in _binary_clf_curve
+    assert_all_finite(y_score)
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/utils/validation.py", line 210, in assert_all_finite
+    _assert_all_finite(
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/utils/validation.py", line 120, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/utils/validation.py", line 169, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input contains NaN.
+[W 2026-11-21 22:16:38,826] Trial 0 failed with value None.
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 517, in <module>
+    main()
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 503, in main
+    study.optimize(objective, n_trials=a.trials, catch=(torch.cuda.OutOfMemoryError,))
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/study.py", line 502, in optimize
+    _optimize(
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 68, in _optimize
+    _optimize_sequential(
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 165, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 263, in _run_trial
+    raise func_err
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 493, in objective
+    sc.append(fam_macro_pak(C.y, s, C.design, vi))
+  File "/home/hadi/drcu/nnproj/scripts/p10lib.py", line 53, in fam_macro_pak
+    per = {d: (rank_metrics(g.y.values, g.s.values).get("P@K", np.nan), g.y.sum()) for d, g in r.groupby("d")}
+  File "/home/hadi/drcu/nnproj/scripts/p10lib.py", line 53, in <dictcomp>
+    per = {d: (rank_metrics(g.y.values, g.s.values).get("P@K", np.nan), g.y.sum()) for d, g in r.groupby("d")}
+  File "/home/hadi/drcu/nnproj/scripts/nnlib.py", line 183, in rank_metrics
+    r["PR-AUC"] = average_precision_score(y, score)
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/utils/_param_validation.py", line 216, in wrapper
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/metrics/_ranking.py", line 263, in average_precision_score
+    return _average_binary_score(
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/metrics/_base.py", line 69, in _average_binary_score
+    return binary_metric(y_true, y_score, sample_weight=sample_weight)
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/metrics/_ranking.py", line 224, in _binary_uninterpolated_average_precision
+    precision, recall, _ = precision_recall_curve(
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/utils/_param_validation.py", line 189, in wrapper
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/metrics/_ranking.py", line 1005, in precision_recall_curve
+    fps, tps, thresholds = _binary_clf_curve(
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/metrics/_ranking.py", line 824, in _binary_clf_curve
+    assert_all_finite(y_score)
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/utils/validation.py", line 210, in assert_all_finite
+    _assert_all_finite(
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/utils/validation.py", line 120, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/sklearn/utils/validation.py", line 169, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input contains NaN.

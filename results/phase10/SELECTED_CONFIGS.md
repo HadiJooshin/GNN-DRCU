@@ -22,6 +22,9 @@ models) its trainable-parameter count. Architecture definitions: `ARCHITECTURES.
 | F1 | 0.4026 | 717,825 | 0.000369 | 0.000433 | 0.457 | 2000 | False | True | rank | 512 | 1 | True | last | 5 | 0.103 | 1 |
 | F3 | 0.3606 | 228,353 | 0.00094 | 0.00789 | 0.329 | 2000 | False | True | bce | 256 | 1 | True | cat | 15 | 0 | 1 |
 | F5 | 0.4332 | 715,777 | 0.00305 | 0.000545 | 0.378 | 1000 | True | True | bce | 512 | 1 | False | last | 15 | 0 | 1 |
+| F6 | 0.4364 | 228,353 | 0.001 | 0.00967 | 0.305 | 1000 | False | True | bce | 256 | 1 | True | cat | 15 | 0 | 1 |
+| F7 | 0.4338 | 458,753 | 0.00175 | 5.97e-05 | 0.439 | 2000 | False | True | bce | 256 | 3 | True | last | 8 | 0 | 1 |
+| F8 | 0.4410 | 1,769,473 | 0.00997 | 0.000496 | 0.273 | 2000 | False | True | bce | 512 | 3 | True | last | 8 | 0 | 1 |
 
 ## GraphSAGE (area-weighted) (`sagew`)
 
@@ -32,6 +35,18 @@ models) its trainable-parameter count. Architecture definitions: `ARCHITECTURES.
 | F5 | 0.4469 | 1,240,577 | 0.00305 | 0.00167 | 0.139 | 2000 | True | True | bce | 512 | 2 | False | last | 10 | 0 | 1 |
 | F6 | 0.4392 | 1,769,473 | 0.0085 | 0.00435 | 0.27 | 2000 | False | True | bce | 512 | 3 | True | last | 8 | 0 | 1 |
 | F7 | 0.4200 | 2,295,297 | 0.00714 | 0.00766 | 0.269 | 1000 | False | True | rank | 512 | 4 | True | last | 8 | 0.54 | 2 |
+| F8 | 0.4251 | 717,825 | 0.00635 | 0.000513 | 0.352 | 2000 | False | True | bce | 512 | 1 | True | last | 5 | 0 | 1 |
+
+## GCN (`gcn`)
+
+| fold | inner P@K | params | lr | wd | dropout | steps | res | nbr | loss | hidden | layers | norm | jk | fanout | rank_w | micro-batches |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F1 | 0.3771 | 1,373,697 | 0.00397 | 1.74e-06 | 0.14 | 1000 | True | False | bce | 512 | 3 | True | cat | 5 | 0 | 1 |
+| F3 | 0.3618 | 40,193 | 0.000308 | 7.17e-06 | 0.0527 | 1000 | True | True | bce | 128 | 1 | True | last | 15 | 0 | 1 |
+| F5 | 0.4842 | 13,249 | 0.002 | 2.41e-06 | 0.385 | 1000 | False | False | bce | 64 | 1 | True | last | 15 | 0 | 1 |
+| F6 | 0.4247 | 48,641 | 0.00039 | 6.24e-05 | 0.247 | 6000 | False | True | bce | 128 | 1 | True | cat | 10 | 0 | 1 |
+| F7 | 0.3993 | 1,373,697 | 0.00179 | 1.13e-06 | 0.0317 | 1000 | False | False | bce | 512 | 3 | True | cat | 5 | 0 | 1 |
+| F8 | 0.4178 | 1,241,089 | 0.00338 | 0.0012 | 0.239 | 1000 | True | False | bce | 512 | 4 | True | last | 5 | 0 | 1 |
 
 ## GATv2 + edge features (`gat`)
 
@@ -42,6 +57,7 @@ models) its trainable-parameter count. Architecture definitions: `ARCHITECTURES.
 | F5 | 0.4745 | 1,243,649 | 0.00106 | 0.000601 | 0.148 | 2000 | False | True | rank | 512 | 2 | False | last | 5 | 0.138 | 1 |
 | F6 | 0.4354 | 56,449 | 0.00957 | 7.59e-05 | 0.0872 | 1000 | True | True | bce | 128 | 1 | False | last | 10 | 0 | 1 |
 | F7 | 0.4172 | 461,057 | 0.000436 | 4.46e-05 | 0.328 | 2000 | False | True | rank | 256 | 3 | True | last | 5 | 0.205 | 1 |
+| F8 | 0.4304 | 593,665 | 0.00121 | 0.00275 | 0.162 | 2000 | False | True | bce | 256 | 4 | True | last | 8 | 0 | 2 |
 
 ## Hop-token transformer (`hopf`)
 

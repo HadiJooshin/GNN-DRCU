@@ -1,0 +1,47 @@
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/phase10_nn.py:92: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.A = torch.sparse_csr_tensor(self.rp.int(), self.col, torch.ones(e1 - e0, device=g.dev), size=(self.n, self.n))
+OOM F3 trial 0 attempt 1/10, wait 120s
+[lofo19/gatT] F3 trial 0 inner 0.1858 {'lr': 0.0020554062603827007, 'wd': 0.0007257005721594283, 'dropout': 0.30138168803582194, 'steps': 4000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.600401649423368, 'hidden': 512, 'layers': 4, 'norm': False, 'jk': 'last', 'fanout': 5}
+[lofo19/gatT] F3 trial 1 inner 0.3167 {'lr': 0.0028290679374167807, 'wd': 3.7446665357415703e-06, 'dropout': 0.47233445852479194, 'steps': 6000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.6898360018769674, 'hidden': 512, 'layers': 1, 'norm': False, 'jk': 'last', 'fanout': 15}
+OOM F3 trial 2 attempt 1/10, wait 120s
+OOM F3 trial 2 attempt 2/10, wait 120s
+OOM F3 trial 2 attempt 3/10, wait 120s
+OOM F3 trial 2 attempt 4/10, wait 120s
+OOM F3 trial 2 attempt 5/10, wait 120s
+OOM F3 trial 2 attempt 6/10, wait 120s
+OOM F3 trial 2 attempt 7/10, wait 120s
+OOM F3 trial 2 attempt 8/10, wait 120s
+OOM F3 trial 2 attempt 9/10, wait 120s
+OOM F3 trial 2 attempt 10/10, wait 120s
+[W 2026-11-22 02:38:39,683] Trial 2 failed with parameters: {'lr': 0.0013965554282949657, 'wd': 0.008984529773922553, 'dropout': 0.051022405374014035, 'steps': 4000, 'res': True, 'nbr': False, 'loss': 'bce', 'hidden': 256, 'layers': 4, 'norm': False, 'jk': 'cat', 'fanout3': 8} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 4.00 GiB. GPU 1 has a total capacity of 95.01 GiB of which 3.75 GiB is free. Process 3439210 has 56.90 GiB memory in use. Process 3439208 has 686.00 MiB memory in use. Including non-PyTorch memory, this process has 28.07 GiB memory in use. Process 2015497 has 5.56 GiB memory in use. Of the allocated memory 27.33 GiB is allocated by PyTorch, and 64.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 542, in objective
+    s, info = fit_retry(C, cfg, ti, 0, vi, f"{fold} trial {trial.number}")
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 492, in fit_retry
+    return fit(C, cfg, idx, seed, eval_idx=eval_idx)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 415, in fit
+    logit = step_logit(seeds) + B[seeds]
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 405, in step_logit
+    return net.forward_sampled(X, seeds, C.g, cfg.get("fanout", 1), gen)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 207, in forward_sampled
+    m = blk.msg_sampled(hn, nbr, valids[k], ids[k], ids[k + 1].view(n, fanout), poss[k], g)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 144, in msg_sampled
+    e_nb = (Fn.leaky_relu(zs.unsqueeze(1) + zn + ze, 0.2).view(n, f, HEADS, dh) * self.att).sum(-1)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 1 has a total capacity of 95.01 GiB of which 3.75 GiB is free. Process 3439210 has 56.90 GiB memory in use. Process 3439208 has 686.00 MiB memory in use. Including non-PyTorch memory, this process has 28.07 GiB memory in use. Process 2015497 has 5.56 GiB memory in use. Of the allocated memory 27.33 GiB is allocated by PyTorch, and 64.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 02:38:39,684] Trial 2 failed with value None.
+[lofo19/gatT] F3 trial 3 inner 0.3142 {'lr': 0.00034419100041893223, 'wd': 1.3527821070347621e-05, 'dropout': 0.06009828060658445, 'steps': 6000, 'res': False, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 128, 'layers': 1, 'norm': True, 'jk': 'cat', 'fanout': 10}
+[lofo19/gatT] F3 trial 4 inner 0.3433 {'lr': 0.0032311241983714652, 'wd': 1.2023527271263165e-05, 'dropout': 0.36759701106129744, 'steps': 1000, 'res': True, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/gatT] F3 trial 5 inner 0.3277 {'lr': 0.0013261758017947746, 'wd': 0.0002664237007197918, 'dropout': 0.009596599154666763, 'steps': 2000, 'res': True, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 2, 'norm': False, 'jk': 'last', 'fanout': 10}
+[lofo19/gatT] F3 trial 6 inner 0.3382 {'lr': 0.009959651238504732, 'wd': 3.960893986343538e-06, 'dropout': 0.4340630286841071, 'steps': 6000, 'res': True, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 256, 'layers': 1, 'norm': False, 'jk': 'cat', 'fanout': 10}
+[lofo19/gatT] F3 trial 7 inner 0.3812 {'lr': 0.004850947979142984, 'wd': 7.865000457856675e-06, 'dropout': 0.17267584034845135, 'steps': 1000, 'res': True, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 128, 'layers': 1, 'norm': False, 'jk': 'last', 'fanout': 10}
+OOM F3 trial 8 attempt 1/10, wait 120s

@@ -1,0 +1,180 @@
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/phase10_nn.py:92: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.A = torch.sparse_csr_tensor(self.rp.int(), self.col, torch.ones(e1 - e0, device=g.dev), size=(self.n, self.n))
+[lofo19/sagewT] F1 trial 0 inner 0.2794 {'lr': 0.0020554062603827007, 'wd': 0.0007257005721594283, 'dropout': 0.30138168803582194, 'steps': 4000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.600401649423368, 'hidden': 512, 'layers': 4, 'norm': False, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F1 trial 1 inner 0.3140 {'lr': 0.0028290679374167807, 'wd': 3.7446665357415703e-06, 'dropout': 0.47233445852479194, 'steps': 6000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.6898360018769674, 'hidden': 512, 'layers': 1, 'norm': False, 'jk': 'last', 'fanout': 15}
+[lofo19/sagewT] F1 trial 2 inner 0.2788 {'lr': 0.0013965554282949657, 'wd': 0.008984529773922553, 'dropout': 0.051022405374014035, 'steps': 4000, 'res': True, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 256, 'layers': 4, 'norm': False, 'jk': 'cat', 'fanout': 8}
+[lofo19/sagewT] F1 trial 3 inner 0.2972 {'lr': 0.00034419100041893223, 'wd': 1.3527821070347621e-05, 'dropout': 0.06009828060658445, 'steps': 6000, 'res': False, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 128, 'layers': 1, 'norm': True, 'jk': 'cat', 'fanout': 10}
+[lofo19/sagewT] F1 trial 4 inner 0.3660 {'lr': 0.0032311241983714652, 'wd': 1.2023527271263165e-05, 'dropout': 0.36759701106129744, 'steps': 1000, 'res': True, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F1 trial 5 inner 0.2752 {'lr': 0.0013261758017947746, 'wd': 0.0002664237007197918, 'dropout': 0.009596599154666763, 'steps': 2000, 'res': True, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 2, 'norm': False, 'jk': 'last', 'fanout': 10}
+[lofo19/sagewT] F1 trial 6 inner 0.3577 {'lr': 0.009959651238504732, 'wd': 3.960893986343538e-06, 'dropout': 0.4340630286841071, 'steps': 6000, 'res': True, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 256, 'layers': 1, 'norm': False, 'jk': 'cat', 'fanout': 10}
+[lofo19/sagewT] F1 trial 7 inner 0.3285 {'lr': 0.004850947979142984, 'wd': 7.865000457856675e-06, 'dropout': 0.17267584034845135, 'steps': 1000, 'res': True, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 128, 'layers': 1, 'norm': False, 'jk': 'last', 'fanout': 10}
+[lofo19/sagewT] F1 trial 9 inner 0.4060 {'lr': 0.0005752045180882662, 'wd': 0.006473909557586704, 'dropout': 0.34374413819390764, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F1 trial 10 inner 0.3900 {'lr': 0.006348840155143778, 'wd': 0.0005128047364088157, 'dropout': 0.35206295102112667, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F1 trial 11 inner 0.3771 {'lr': 0.0022804580684665106, 'wd': 0.001384364769672929, 'dropout': 0.2601142973208619, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F1 trial 12 inner 0.3556 {'lr': 0.00037829196673989387, 'wd': 0.007624891572168001, 'dropout': 0.39882223426783375, 'steps': 2000, 'res': True, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F1 trial 13 inner 0.4049 {'lr': 0.008502541875204753, 'wd': 0.0043459225783816285, 'dropout': 0.27014327663287885, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 8}
+[lofo19/sagewT] F1 trial 14 inner 0.3808 {'lr': 0.0003661350861265768, 'wd': 0.0010431276071990747, 'dropout': 0.20860492837536254, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 8}
+[lofo19/sagewT] F1 trial 15 inner 0.3862 {'lr': 0.0026208731559672085, 'wd': 0.008005151270000864, 'dropout': 0.14278726693346253, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 0.10850916259479275, 'hidden': 512, 'layers': 4, 'norm': True, 'jk': 'last', 'fanout': 8}
+[lofo19/sagewT] F1 trial 16 inner 0.4011 {'lr': 0.0004253155507764873, 'wd': 0.008055273536777175, 'dropout': 0.21949539005014576, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 0.20613366274990966, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 15}
+[lofo19/sagewT] F1 trial 17 inner 0.3859 {'lr': 0.0008860502822440021, 'wd': 0.00012157389705683384, 'dropout': 0.47496832825430313, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F1 trial 19 inner 0.3880 {'lr': 0.0008416713668984016, 'wd': 0.002652585718544121, 'dropout': 0.2146280262594394, 'steps': 4000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 2, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F1 trial 20 inner 0.4097 {'lr': 0.003937289269669425, 'wd': 0.0002750231929060711, 'dropout': 0.11439606640112973, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 2, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F1 trial 22 inner 0.4080 {'lr': 0.002529247060483653, 'wd': 1.2392759155725327e-05, 'dropout': 0.040560372372147144, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 8}
+[lofo19/sagewT] F1 trial 23 inner 0.4035 {'lr': 0.002435117031737095, 'wd': 1.2533150330892431e-06, 'dropout': 0.0901328736126103, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F1 SELECTED inner 0.4097 {'lr': 0.003937289269669425, 'wd': 0.0002750231929060711, 'dropout': 0.11439606640112973, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 2, 'norm': True, 'jk': 'last', 'fanout': 5} final [{'val_ap': 0.5065, 'best_step': 1998, 'diverged': 0, 'microbatches': 1, 'fit_s': 30.2}, {'val_ap': 0.5275, 'best_step': 1665, 'diverged': 0, 'microbatches': 1, 'fit_s': 30.0}, {'val_ap': 0.498, 'best_step': 1665, 'diverged': 0, 'microbatches': 1, 'fit_s': 30.0}] 8461s
+[lofo19/sagewT] F3 trial 0 inner 0.2501 {'lr': 0.0020554062603827007, 'wd': 0.0007257005721594283, 'dropout': 0.30138168803582194, 'steps': 4000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.600401649423368, 'hidden': 512, 'layers': 4, 'norm': False, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F3 trial 1 inner 0.2650 {'lr': 0.0028290679374167807, 'wd': 3.7446665357415703e-06, 'dropout': 0.47233445852479194, 'steps': 6000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.6898360018769674, 'hidden': 512, 'layers': 1, 'norm': False, 'jk': 'last', 'fanout': 15}
+[lofo19/sagewT] F3 trial 2 inner 0.2188 {'lr': 0.0013965554282949657, 'wd': 0.008984529773922553, 'dropout': 0.051022405374014035, 'steps': 4000, 'res': True, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 256, 'layers': 4, 'norm': False, 'jk': 'cat', 'fanout': 8}
+[lofo19/sagewT] F3 trial 3 inner 0.2461 {'lr': 0.00034419100041893223, 'wd': 1.3527821070347621e-05, 'dropout': 0.06009828060658445, 'steps': 6000, 'res': False, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 128, 'layers': 1, 'norm': True, 'jk': 'cat', 'fanout': 10}
+[lofo19/sagewT] F3 trial 4 inner 0.3248 {'lr': 0.0032311241983714652, 'wd': 1.2023527271263165e-05, 'dropout': 0.36759701106129744, 'steps': 1000, 'res': True, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F3 trial 5 inner 0.2706 {'lr': 0.0013261758017947746, 'wd': 0.0002664237007197918, 'dropout': 0.009596599154666763, 'steps': 2000, 'res': True, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 2, 'norm': False, 'jk': 'last', 'fanout': 10}
+[lofo19/sagewT] F3 trial 6 inner 0.2943 {'lr': 0.009959651238504732, 'wd': 3.960893986343538e-06, 'dropout': 0.4340630286841071, 'steps': 6000, 'res': True, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 256, 'layers': 1, 'norm': False, 'jk': 'cat', 'fanout': 10}
+[lofo19/sagewT] F3 trial 7 inner 0.2858 {'lr': 0.004850947979142984, 'wd': 7.865000457856675e-06, 'dropout': 0.17267584034845135, 'steps': 1000, 'res': True, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 128, 'layers': 1, 'norm': False, 'jk': 'last', 'fanout': 10}
+[lofo19/sagewT] F3 trial 9 inner 0.3578 {'lr': 0.0005752045180882662, 'wd': 0.006473909557586704, 'dropout': 0.34374413819390764, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F3 trial 10 inner 0.3593 {'lr': 0.006348840155143778, 'wd': 0.0005128047364088157, 'dropout': 0.35206295102112667, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F3 trial 11 inner 0.3295 {'lr': 0.0022804580684665106, 'wd': 0.001384364769672929, 'dropout': 0.2601142973208619, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F3 trial 12 inner 0.3284 {'lr': 0.00037829196673989387, 'wd': 0.007624891572168001, 'dropout': 0.39882223426783375, 'steps': 2000, 'res': True, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F3 trial 13 inner 0.3718 {'lr': 0.008502541875204753, 'wd': 0.0043459225783816285, 'dropout': 0.27014327663287885, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 8}
+[lofo19/sagewT] F3 trial 14 inner 0.3685 {'lr': 0.009981138033292595, 'wd': 0.0008915251207507614, 'dropout': 0.26691476902254296, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 8}
+[lofo19/sagewT] F3 trial 15 inner 0.3688 {'lr': 0.005817966591313294, 'wd': 0.006419848513940437, 'dropout': 0.14016093940134394, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 0.10850916259479275, 'hidden': 512, 'layers': 4, 'norm': True, 'jk': 'last', 'fanout': 8}
+[lofo19/sagewT] F3 trial 16 inner 0.3528 {'lr': 0.002250605789516277, 'wd': 0.007785000498966711, 'dropout': 0.1536244611784803, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 0.1356199625829693, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 8}
+OOM F3 trial 17 attempt 1/10, wait 120s
+OOM F3 trial 17 attempt 2/10, wait 120s
+[lofo19/sagewT] F3 trial 17 inner 0.3351 {'lr': 0.005546602634966037, 'wd': 0.008117596481667244, 'dropout': 0.20880002555825358, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 2, 'norm': True, 'jk': 'last', 'fanout': 15}
+[lofo19/sagewT] F3 trial 19 inner 0.3569 {'lr': 0.0041240429416792125, 'wd': 0.000875896090002543, 'dropout': 0.12726059532324532, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 0.42297111955591965, 'hidden': 512, 'layers': 2, 'norm': True, 'jk': 'last', 'fanout': 15}
+[lofo19/sagewT] F3 trial 20 inner 0.3577 {'lr': 0.009928220170971197, 'wd': 0.0009952149534323937, 'dropout': 0.4416764927522644, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 2, 'norm': True, 'jk': 'last', 'fanout': 15}
+[lofo19/sagewT] F3 trial 21 inner 0.3638 {'lr': 0.008428820864983677, 'wd': 0.0035031022991318574, 'dropout': 0.004823682513273864, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 4, 'norm': True, 'jk': 'last', 'fanout': 8}
+[lofo19/sagewT] F3 trial 23 inner 0.3561 {'lr': 0.00714598656607799, 'wd': 0.0014172927672682946, 'dropout': 0.24675612826560334, 'steps': 1000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 2, 'norm': True, 'jk': 'last', 'fanout': 10}
+OOM final fit F3 seed 0 attempt 1/30, wait 300s
+OOM final fit F3 seed 0 attempt 2/30, wait 300s
+OOM final fit F3 seed 2 attempt 1/30, wait 300s
+OOM final fit F3 seed 2 attempt 2/30, wait 300s
+OOM final fit F3 seed 2 attempt 3/30, wait 300s
+OOM final fit F3 seed 2 attempt 4/30, wait 300s
+OOM final fit F3 seed 2 attempt 5/30, wait 300s
+OOM final fit F3 seed 2 attempt 6/30, wait 300s
+OOM final fit F3 seed 2 attempt 7/30, wait 300s
+OOM final fit F3 seed 2 attempt 8/30, wait 300s
+OOM final fit F3 seed 2 attempt 9/30, wait 300s
+OOM final fit F3 seed 2 attempt 10/30, wait 300s
+OOM final fit F3 seed 2 attempt 11/30, wait 300s
+OOM final fit F3 seed 2 attempt 12/30, wait 300s
+OOM final fit F3 seed 2 attempt 13/30, wait 300s
+OOM final fit F3 seed 2 attempt 14/30, wait 300s
+OOM final fit F3 seed 2 attempt 15/30, wait 300s
+OOM final fit F3 seed 2 attempt 16/30, wait 300s
+OOM final fit F3 seed 2 attempt 17/30, wait 300s
+OOM final fit F3 seed 2 attempt 18/30, wait 300s
+OOM final fit F3 seed 2 attempt 19/30, wait 300s
+OOM final fit F3 seed 2 attempt 20/30, wait 300s
+OOM final fit F3 seed 2 attempt 21/30, wait 300s
+OOM final fit F3 seed 2 attempt 22/30, wait 300s
+OOM final fit F3 seed 2 attempt 23/30, wait 300s
+OOM final fit F3 seed 2 attempt 24/30, wait 300s
+OOM final fit F3 seed 2 attempt 25/30, wait 300s
+OOM final fit F3 seed 2 attempt 26/30, wait 300s
+OOM final fit F3 seed 2 attempt 27/30, wait 300s
+[lofo19/sagewT] F3 SELECTED inner 0.3718 {'lr': 0.008502541875204753, 'wd': 0.0043459225783816285, 'dropout': 0.27014327663287885, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 8} final [{'val_ap': 0.5073, 'best_step': 1998, 'diverged': 0, 'microbatches': 1, 'fit_s': 190.7}, {'val_ap': 0.5219, 'best_step': 1665, 'diverged': 0, 'microbatches': 1, 'fit_s': 193.4}, {'val_ap': 0.5124, 'best_step': 2000, 'diverged': 0, 'microbatches': 1, 'fit_s': 210.2}] 22295s
+OOM F8 trial 0 attempt 1/10, wait 120s
+OOM F8 trial 0 attempt 2/10, wait 120s
+OOM F8 trial 0 attempt 3/10, wait 120s
+OOM F8 trial 0 attempt 4/10, wait 120s
+OOM F8 trial 0 attempt 5/10, wait 120s
+OOM F8 trial 0 attempt 6/10, wait 120s
+OOM F8 trial 0 attempt 7/10, wait 120s
+OOM F8 trial 0 attempt 8/10, wait 120s
+OOM F8 trial 0 attempt 9/10, wait 120s
+OOM F8 trial 0 attempt 10/10, wait 120s
+[W 2026-11-22 19:05:53,131] Trial 0 failed with parameters: {'lr': 0.0020554062603827007, 'wd': 0.0007257005721594283, 'dropout': 0.30138168803582194, 'steps': 4000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.600401649423368, 'hidden': 512, 'layers': 4, 'norm': False, 'jk': 'last', 'fanout3': 5} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 1.71 GiB. GPU 0 has a total capacity of 95.01 GiB of which 574.31 MiB is free. Process 2824868 has 33.57 GiB memory in use. Including non-PyTorch memory, this process has 9.40 GiB memory in use. Process 3220198 has 51.43 GiB memory in use. Of the allocated memory 8.67 GiB is allocated by PyTorch, and 48.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 560, in objective
+    s, info = fit_retry(C, cfg, ti, 0, vi, f"{fold} trial {trial.number}")
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 510, in fit_retry
+    return fit(C, cfg, idx, seed, eval_idx=eval_idx)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 442, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 405, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 224, in forward_full
+    m = Fn.gelu(blk.msg_full(blk.n(h), g)); h += m; del m
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 160, in msg_full
+    return self.ws(hs) + self.wn(g.wmean(hs))
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 108, in wmean
+    return (self.A_w @ h) / self.wsum.unsqueeze(1)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.71 GiB. GPU 0 has a total capacity of 95.01 GiB of which 574.31 MiB is free. Process 2824868 has 33.57 GiB memory in use. Including non-PyTorch memory, this process has 9.40 GiB memory in use. Process 3220198 has 51.43 GiB memory in use. Of the allocated memory 8.67 GiB is allocated by PyTorch, and 48.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 19:05:53,141] Trial 0 failed with value None.
+OOM F8 trial 1 attempt 1/10, wait 120s
+OOM F8 trial 1 attempt 2/10, wait 120s
+OOM F8 trial 1 attempt 3/10, wait 120s
+OOM F8 trial 1 attempt 4/10, wait 120s
+OOM F8 trial 1 attempt 5/10, wait 120s
+OOM F8 trial 1 attempt 6/10, wait 120s
+OOM F8 trial 1 attempt 7/10, wait 120s
+OOM F8 trial 1 attempt 8/10, wait 120s
+OOM F8 trial 1 attempt 9/10, wait 120s
+OOM F8 trial 1 attempt 10/10, wait 120s
+[W 2026-11-22 19:40:55,690] Trial 1 failed with parameters: {'lr': 0.0028290679374167807, 'wd': 3.7446665357415703e-06, 'dropout': 0.47233445852479194, 'steps': 6000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.6898360018769674, 'hidden': 512, 'layers': 1, 'norm': False, 'jk': 'last', 'fanout': 15} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 1.71 GiB. GPU 0 has a total capacity of 95.01 GiB of which 588.31 MiB is free. Process 2824868 has 33.59 GiB memory in use. Including non-PyTorch memory, this process has 9.36 GiB memory in use. Process 3220198 has 51.43 GiB memory in use. Of the allocated memory 8.65 GiB is allocated by PyTorch, and 38.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 560, in objective
+    s, info = fit_retry(C, cfg, ti, 0, vi, f"{fold} trial {trial.number}")
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 510, in fit_retry
+    return fit(C, cfg, idx, seed, eval_idx=eval_idx)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 442, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 405, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 224, in forward_full
+    m = Fn.gelu(blk.msg_full(blk.n(h), g)); h += m; del m
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 160, in msg_full
+    return self.ws(hs) + self.wn(g.wmean(hs))
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 108, in wmean
+    return (self.A_w @ h) / self.wsum.unsqueeze(1)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.71 GiB. GPU 0 has a total capacity of 95.01 GiB of which 588.31 MiB is free. Process 2824868 has 33.59 GiB memory in use. Including non-PyTorch memory, this process has 9.36 GiB memory in use. Process 3220198 has 51.43 GiB memory in use. Of the allocated memory 8.65 GiB is allocated by PyTorch, and 38.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 19:40:55,691] Trial 1 failed with value None.
+[lofo19/sagewT] F8 trial 2 inner 0.3403 {'lr': 0.0013965554282949657, 'wd': 0.008984529773922553, 'dropout': 0.051022405374014035, 'steps': 4000, 'res': True, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 256, 'layers': 4, 'norm': False, 'jk': 'cat', 'fanout': 8}
+[lofo19/sagewT] F8 trial 3 inner 0.3748 {'lr': 0.00034419100041893223, 'wd': 1.3527821070347621e-05, 'dropout': 0.06009828060658445, 'steps': 6000, 'res': False, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 128, 'layers': 1, 'norm': True, 'jk': 'cat', 'fanout': 10}
+OOM F8 trial 4 attempt 1/10, wait 120s
+OOM F8 trial 4 attempt 2/10, wait 120s
+OOM F8 trial 4 attempt 3/10, wait 120s
+OOM F8 trial 4 attempt 4/10, wait 120s
+OOM F8 trial 4 attempt 5/10, wait 120s
+OOM F8 trial 4 attempt 6/10, wait 120s
+OOM F8 trial 4 attempt 7/10, wait 120s
+[lofo19/sagewT] F8 trial 4 inner 0.4084 {'lr': 0.0032311241983714652, 'wd': 1.2023527271263165e-05, 'dropout': 0.36759701106129744, 'steps': 1000, 'res': True, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F8 trial 5 inner 0.3547 {'lr': 0.0013261758017947746, 'wd': 0.0002664237007197918, 'dropout': 0.009596599154666763, 'steps': 2000, 'res': True, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 2, 'norm': False, 'jk': 'last', 'fanout': 10}
+[lofo19/sagewT] F8 trial 6 inner 0.3807 {'lr': 0.009959651238504732, 'wd': 3.960893986343538e-06, 'dropout': 0.4340630286841071, 'steps': 6000, 'res': True, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 256, 'layers': 1, 'norm': False, 'jk': 'cat', 'fanout': 10}
+[lofo19/sagewT] F8 trial 7 inner 0.3809 {'lr': 0.004850947979142984, 'wd': 7.865000457856675e-06, 'dropout': 0.17267584034845135, 'steps': 1000, 'res': True, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 128, 'layers': 1, 'norm': False, 'jk': 'last', 'fanout': 10}
+[lofo19/sagewT] F8 trial 8 inner 0.3480 {'lr': 0.0013762112394241578, 'wd': 1.76678428617175e-05, 'dropout': 0.34817174440772974, 'steps': 1000, 'res': True, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 2, 'norm': False, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F8 trial 9 inner 0.4247 {'lr': 0.0005752045180882662, 'wd': 0.006473909557586704, 'dropout': 0.34374413819390764, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F8 trial 12 inner 0.4251 {'lr': 0.006348840155143778, 'wd': 0.0005128047364088157, 'dropout': 0.35206295102112667, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F8 trial 13 inner 0.4203 {'lr': 0.0022804580684665106, 'wd': 0.001384364769672929, 'dropout': 0.2601142973208619, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F8 trial 14 inner 0.4043 {'lr': 0.00037829196673989387, 'wd': 0.007624891572168001, 'dropout': 0.39882223426783375, 'steps': 2000, 'res': True, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F8 trial 15 inner 0.4120 {'lr': 0.0005721498103935033, 'wd': 0.00046831727628447896, 'dropout': 0.4246314263212961, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F8 trial 16 inner 0.4199 {'lr': 0.009957375186674939, 'wd': 0.00018157589418428714, 'dropout': 0.3334086637525323, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F8 trial 18 inner 0.4111 {'lr': 0.008032202827096773, 'wd': 0.0002292414508740029, 'dropout': 0.2752070239092086, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F8 trial 20 inner 0.4176 {'lr': 0.008873034023194046, 'wd': 0.0027946838445205083, 'dropout': 0.29712983148550437, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 3, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F8 trial 22 inner 0.4243 {'lr': 0.0009651311289813008, 'wd': 0.00010917540049886713, 'dropout': 0.3888098228993603, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 2, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F8 trial 23 inner 0.4172 {'lr': 0.001139360262597398, 'wd': 0.00028029557888028796, 'dropout': 0.3848880286819273, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 2, 'norm': True, 'jk': 'cat', 'fanout': 5}
+[lofo19/sagewT] F8 trial 24 inner 0.4050 {'lr': 0.0005215942257937752, 'wd': 0.00016936501331735207, 'dropout': 0.2951950205272257, 'steps': 4000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F8 trial 25 inner 0.4162 {'lr': 0.0013477942986313118, 'wd': 0.0001526327263323643, 'dropout': 0.4562378139785678, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5}
+[lofo19/sagewT] F8 SELECTED inner 0.4251 {'lr': 0.006348840155143778, 'wd': 0.0005128047364088157, 'dropout': 0.35206295102112667, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 512, 'layers': 1, 'norm': True, 'jk': 'last', 'fanout': 5} final [{'val_ap': 0.4882, 'best_step': 666, 'diverged': 0, 'microbatches': 1, 'fit_s': 17.1}, {'val_ap': 0.4734, 'best_step': 1665, 'diverged': 0, 'microbatches': 1, 'fit_s': 17.6}, {'val_ap': 0.4675, 'best_step': 2000, 'diverged': 0, 'microbatches': 1, 'fit_s': 17.3}] 9918s

@@ -1,0 +1,424 @@
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+[lofo19/mlpT] F5 trial 0 inner 0.4291 {'lr': 0.0020554062603827007, 'wd': 0.0007257005721594283, 'dropout': 0.30138168803582194, 'steps': 4000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.600401649423368, 'hidden': 512, 'layers': 4, 'norm': False, 'jk': 'last'}
+[lofo19/mlpT] F5 trial 1 inner 0.4431 {'lr': 0.004632042626636102, 'wd': 2.9723346443356557e-06, 'dropout': 0.3199605106637619, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 0.6256837783419192, 'hidden': 128, 'layers': 2, 'norm': True, 'jk': 'cat'}
+[lofo19/mlpT] F5 trial 2 inner 0.4132 {'lr': 0.0006273478086968597, 'wd': 3.2787264983352796e-06, 'dropout': 0.15771417546209193, 'steps': 6000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 0.20797207594610465, 'hidden': 256, 'layers': 1, 'norm': False, 'jk': 'cat'}
+[lofo19/mlpT] F5 trial 3 inner 0.3538 {'lr': 0.0004202110587026074, 'wd': 0.008050778165087029, 'dropout': 0.2343256008238508, 'steps': 1000, 'res': True, 'nbr': False, 'loss': 'rank', 'rank_w': 0.12118749734174748, 'hidden': 64, 'layers': 1, 'norm': False, 'jk': 'cat'}
+[lofo19/mlpT] F5 trial 4 inner 0.4205 {'lr': 0.0004762482776351332, 'wd': 0.0007333458125433299, 'dropout': 0.14470304647360055, 'steps': 6000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 128, 'layers': 4, 'norm': False, 'jk': 'last'}
+[lofo19/mlpT] F5 trial 5 inner 0.4219 {'lr': 0.005205190845378704, 'wd': 3.854987404324534e-05, 'dropout': 0.4405515985555808, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 128, 'layers': 2, 'norm': False, 'jk': 'cat'}
+[lofo19/mlpT] F5 trial 6 inner 0.3439 {'lr': 0.002247754982761694, 'wd': 0.0004100183366103222, 'dropout': 0.32605163500084444, 'steps': 2000, 'res': True, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 64, 'layers': 3, 'norm': False, 'jk': 'last'}
+[lofo19/mlpT] F5 trial 7 inner 0.4273 {'lr': 0.0012508696159831535, 'wd': 1.8908974745983059e-06, 'dropout': 0.3487143865722818, 'steps': 6000, 'res': True, 'nbr': True, 'loss': 'rank', 'rank_w': 0.11767802005569442, 'hidden': 256, 'layers': 2, 'norm': True, 'jk': 'cat'}
+[lofo19/mlpT] F5 trial 8 inner 0.4055 {'lr': 0.0026519021964233817, 'wd': 0.00020366403998978047, 'dropout': 0.11894641068725431, 'steps': 1000, 'res': True, 'nbr': False, 'loss': 'rank', 'rank_w': 0.9165955990241644, 'hidden': 64, 'layers': 2, 'norm': False, 'jk': 'last'}
+[lofo19/mlpT] F5 trial 9 inner 0.3894 {'lr': 0.00032711764099448447, 'wd': 1.8577981490658547e-06, 'dropout': 0.33969638674928365, 'steps': 6000, 'res': False, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 256, 'layers': 4, 'norm': False, 'jk': 'cat'}
+[lofo19/mlpT] F5 trial 11 inner 0.4426 {'lr': 0.002830047696600919, 'wd': 0.0001490397984050468, 'dropout': 0.2244636903464279, 'steps': 4000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.8742454923976466, 'hidden': 512, 'layers': 3, 'norm': False, 'jk': 'last'}
+[lofo19/mlpT] F5 trial 14 inner 0.4181 {'lr': 0.0010388800232624205, 'wd': 1.9778843281552005e-05, 'dropout': 0.22445366235711742, 'steps': 4000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.9184214056075903, 'hidden': 512, 'layers': 4, 'norm': False, 'jk': 'last'}
+[lofo19/mlpT] F5 trial 21 inner 0.4303 {'lr': 0.002432511127117504, 'wd': 0.0002882855780246786, 'dropout': 0.2777448744151894, 'steps': 4000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.9573845237169751, 'hidden': 128, 'layers': 4, 'norm': False, 'jk': 'last'}
+[lofo19/mlpT] F5 SELECTED inner 0.4431 {'lr': 0.004632042626636102, 'wd': 2.9723346443356557e-06, 'dropout': 0.3199605106637619, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 0.6256837783419192, 'hidden': 128, 'layers': 2, 'norm': True, 'jk': 'cat'} final [{'val_ap': 0.6317, 'best_step': 333, 'diverged': 0, 'fit_s': 130.2}, {'val_ap': 0.6213, 'best_step': 999, 'diverged': 0, 'fit_s': 68.3}, {'val_ap': 0.657, 'best_step': 1998, 'diverged': 0, 'fit_s': 18.1}] 3568s
+[lofo19/mlpT] F7 trial 0 inner 0.3592 {'lr': 0.0020554062603827007, 'wd': 0.0007257005721594283, 'dropout': 0.30138168803582194, 'steps': 4000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.600401649423368, 'hidden': 512, 'layers': 4, 'norm': False, 'jk': 'last'}
+[lofo19/mlpT] F7 trial 1 inner 0.3587 {'lr': 0.004632042626636102, 'wd': 2.9723346443356557e-06, 'dropout': 0.3199605106637619, 'steps': 2000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 0.6256837783419192, 'hidden': 128, 'layers': 2, 'norm': True, 'jk': 'cat'}
+[lofo19/mlpT] F7 trial 2 inner 0.3586 {'lr': 0.0006273478086968597, 'wd': 3.2787264983352796e-06, 'dropout': 0.15771417546209193, 'steps': 6000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 0.20797207594610465, 'hidden': 256, 'layers': 1, 'norm': False, 'jk': 'cat'}
+[lofo19/mlpT] F7 trial 3 inner 0.3608 {'lr': 0.0004202110587026074, 'wd': 0.008050778165087029, 'dropout': 0.2343256008238508, 'steps': 1000, 'res': True, 'nbr': False, 'loss': 'rank', 'rank_w': 0.12118749734174748, 'hidden': 64, 'layers': 1, 'norm': False, 'jk': 'cat'}
+[lofo19/mlpT] F7 trial 4 inner 0.3855 {'lr': 0.0004762482776351332, 'wd': 0.0007333458125433299, 'dropout': 0.14470304647360055, 'steps': 6000, 'res': False, 'nbr': True, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 128, 'layers': 4, 'norm': False, 'jk': 'last'}
+[lofo19/mlpT] F7 trial 5 inner 0.3946 {'lr': 0.005205190845378704, 'wd': 3.854987404324534e-05, 'dropout': 0.4405515985555808, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 128, 'layers': 2, 'norm': False, 'jk': 'cat'}
+[lofo19/mlpT] F7 trial 6 inner 0.3651 {'lr': 0.002247754982761694, 'wd': 0.0004100183366103222, 'dropout': 0.32605163500084444, 'steps': 2000, 'res': True, 'nbr': False, 'loss': 'bce', 'rank_w': 0.0, 'hidden': 64, 'layers': 3, 'norm': False, 'jk': 'last'}
+[lofo19/mlpT] F7 trial 7 inner 0.3359 {'lr': 0.0012508696159831535, 'wd': 1.8908974745983059e-06, 'dropout': 0.3487143865722818, 'steps': 6000, 'res': True, 'nbr': True, 'loss': 'rank', 'rank_w': 0.11767802005569442, 'hidden': 256, 'layers': 2, 'norm': True, 'jk': 'cat'}
+[W 2026-11-22 01:01:37,442] Trial 10 failed with parameters: {'lr': 0.004145802341352274, 'wd': 1.8689777610826811e-06, 'dropout': 0.14130386972521114, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'hidden': 128, 'layers': 3, 'norm': False, 'jk': 'cat'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 59.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.47 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 47.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 436, in fit
+    s_out = np.zeros(len(y), np.float32); s_out[idx.cpu().numpy()] = score(idx)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 738, in forward
+    return F.gelu(input, approximate=self.approximate)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 59.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.47 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 47.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:01:37,444] Trial 10 failed with value None.
+[W 2026-11-22 01:01:43,563] Trial 11 failed with parameters: {'lr': 0.000979583931339766, 'wd': 3.642118942041571e-05, 'dropout': 0.325847362333205, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'hidden': 128, 'layers': 2, 'norm': False, 'jk': 'last'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 85.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 23.77 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 424, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 738, in forward
+    return F.gelu(input, approximate=self.approximate)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 85.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 23.77 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:01:43,563] Trial 11 failed with value None.
+[W 2026-11-22 01:01:49,502] Trial 12 failed with parameters: {'lr': 0.0007709733603224242, 'wd': 0.002633584673434052, 'dropout': 0.4030097734409852, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'hidden': 128, 'layers': 2, 'norm': False, 'jk': 'cat'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 83.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.52 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 424, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 738, in forward
+    return F.gelu(input, approximate=self.approximate)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 83.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.52 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:01:49,503] Trial 12 failed with value None.
+[W 2026-11-22 01:01:55,524] Trial 13 failed with parameters: {'lr': 0.0017056933509201032, 'wd': 1.8943367360163066e-05, 'dropout': 0.23944964137964417, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'hidden': 128, 'layers': 3, 'norm': False, 'jk': 'cat'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 83.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 424, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 738, in forward
+    return F.gelu(input, approximate=self.approximate)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 83.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:01:55,525] Trial 13 failed with value None.
+[W 2026-11-22 01:02:02,656] Trial 14 failed with parameters: {'lr': 0.007023839324199803, 'wd': 3.563414335957923e-06, 'dropout': 0.1779162818017314, 'steps': 6000, 'res': False, 'nbr': False, 'loss': 'bce', 'hidden': 128, 'layers': 1, 'norm': False, 'jk': 'cat'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 83.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.90 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 424, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 738, in forward
+    return F.gelu(input, approximate=self.approximate)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 83.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.90 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:02:02,656] Trial 14 failed with value None.
+[W 2026-11-22 01:02:09,578] Trial 15 failed with parameters: {'lr': 0.00361363637536018, 'wd': 1.6031055740777665e-05, 'dropout': 0.029751321110457807, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'hidden': 256, 'layers': 4, 'norm': False, 'jk': 'cat'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 876.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 515.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.02 GiB memory in use. Of the allocated memory 1.32 GiB is allocated by PyTorch, and 25.68 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 424, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/linear.py", line 125, in forward
+    return F.linear(input, self.weight, self.bias)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 876.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 515.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.02 GiB memory in use. Of the allocated memory 1.32 GiB is allocated by PyTorch, and 25.68 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:02:09,579] Trial 15 failed with value None.
+[W 2026-11-22 01:02:16,181] Trial 16 failed with parameters: {'lr': 0.0005101574243277573, 'wd': 0.0011808841586394931, 'dropout': 0.4926137792035704, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'hidden': 128, 'layers': 2, 'norm': False, 'jk': 'cat'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 83.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.52 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 424, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 738, in forward
+    return F.gelu(input, approximate=self.approximate)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 83.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.26 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.52 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:02:16,181] Trial 16 failed with value None.
+[W 2026-11-22 01:02:23,443] Trial 17 failed with parameters: {'lr': 0.002296813375491007, 'wd': 1.4056037796672961e-05, 'dropout': 0.47902473518134425, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'hidden': 128, 'layers': 1, 'norm': False, 'jk': 'cat'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 67.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.90 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 424, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 738, in forward
+    return F.gelu(input, approximate=self.approximate)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 67.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.90 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:02:23,443] Trial 17 failed with value None.
+[W 2026-11-22 01:02:30,181] Trial 18 failed with parameters: {'lr': 0.006423560535375915, 'wd': 0.0010771255912004599, 'dropout': 0.43953810748486366, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'hidden': 512, 'layers': 2, 'norm': False, 'jk': 'cat'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 1.71 GiB. GPU 0 has a total capacity of 95.01 GiB of which 489.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.03 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 24.20 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 424, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/linear.py", line 125, in forward
+    return F.linear(input, self.weight, self.bias)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.71 GiB. GPU 0 has a total capacity of 95.01 GiB of which 489.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.03 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 24.20 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:02:30,181] Trial 18 failed with value None.
+[W 2026-11-22 01:02:37,692] Trial 19 failed with parameters: {'lr': 0.0018193366046521566, 'wd': 2.525159973534913e-05, 'dropout': 0.44165539657650627, 'steps': 2000, 'res': True, 'nbr': False, 'loss': 'bce', 'hidden': 128, 'layers': 1, 'norm': False, 'jk': 'cat'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 65.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.90 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 424, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 738, in forward
+    return F.gelu(input, approximate=self.approximate)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 65.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.90 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:02:37,693] Trial 19 failed with value None.
+[W 2026-11-22 01:02:44,334] Trial 20 failed with parameters: {'lr': 0.005356534382757777, 'wd': 0.00017145981190725575, 'dropout': 0.4904295571485513, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'hidden': 128, 'layers': 3, 'norm': False, 'jk': 'cat'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 65.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 424, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 738, in forward
+    return F.gelu(input, approximate=self.approximate)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 65.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:02:44,334] Trial 20 failed with value None.
+[W 2026-11-22 01:02:50,643] Trial 21 failed with parameters: {'lr': 0.001360437322105035, 'wd': 1.2848341079664251e-06, 'dropout': 0.41788249808392425, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'hidden': 128, 'layers': 3, 'norm': False, 'jk': 'cat'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 65.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 424, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 738, in forward
+    return F.gelu(input, approximate=self.approximate)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 65.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:02:50,644] Trial 21 failed with value None.
+[W 2026-11-22 01:02:56,962] Trial 22 failed with parameters: {'lr': 0.0011150428387713019, 'wd': 1.0534582200980367e-06, 'dropout': 0.31119084452253876, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'hidden': 128, 'layers': 4, 'norm': False, 'jk': 'cat'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 63.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.45 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 26.77 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 424, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 738, in forward
+    return F.gelu(input, approximate=self.approximate)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 63.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.45 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 26.77 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:02:56,962] Trial 22 failed with value None.
+[W 2026-11-22 01:03:03,572] Trial 23 failed with parameters: {'lr': 0.0005234694935234203, 'wd': 0.0020856373467630024, 'dropout': 0.023439046944217223, 'steps': 2000, 'res': False, 'nbr': False, 'loss': 'bce', 'hidden': 128, 'layers': 2, 'norm': False, 'jk': 'cat'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 65.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.52 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 528, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 424, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 400, in score
+    out[a:b] = net.forward_full(X[a:b], sg) + B[a:b]
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 221, in forward_full
+    h = self.enc(X)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/nn/modules/activation.py", line 738, in forward
+    return F.gelu(input, approximate=self.approximate)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 438.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 65.00 MiB is free. Process 3485939 has 51.43 GiB memory in use. Process 3485937 has 756.00 MiB memory in use. Process 1252249 has 40.28 GiB memory in use. Including non-PyTorch memory, this process has 2.44 GiB memory in use. Of the allocated memory 1.74 GiB is allocated by PyTorch, and 25.52 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-22 01:03:03,572] Trial 23 failed with value None.
+OOM in final fit F7 seed 0, retry
+OOM in final fit F7 seed 0, retry

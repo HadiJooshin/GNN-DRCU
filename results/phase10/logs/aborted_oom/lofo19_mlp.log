@@ -1,0 +1,24 @@
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+/home/hadi/drcu/nnproj/scripts/p10lib.py:35: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df[c] = z[c].values
+[W 2026-11-21 21:16:38,513] Trial 0 failed with parameters: {'lr': 0.0020554062603827007, 'wd': 0.0007257005721594283, 'dropout': 0.30138168803582194, 'steps': 4000, 'res': False, 'nbr': True, 'loss': 'rank', 'rank_w': 1.600401649423368, 'hidden': 512, 'layers': 4, 'norm': False, 'jk': 'last'} because of the following error: OutOfMemoryError('CUDA out of memory. Tried to allocate 5.97 GiB. GPU 1 has a total capacity of 95.01 GiB of which 5.38 GiB is free. Process 3439210 has 56.90 GiB memory in use. Process 3439208 has 686.00 MiB memory in use. Including non-PyTorch memory, this process has 32.01 GiB memory in use. Of the allocated memory 31.31 GiB is allocated by PyTorch, and 26.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)').
+Traceback (most recent call last):
+  File "/home/hadi/drcu/nnproj/.venv/lib64/python3.9/site-packages/optuna/study/_optimize.py", line 206, in _run_trial
+    value_or_values = func(trial)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 427, in objective
+    s, info = fit(C, cfg, ti, 0, eval_idx=vi)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 356, in fit
+    s = score(vt)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 336, in score
+    return (net.forward_full(X, C.g) + B)[idx].cpu().numpy()
+  File "/home/hadi/.local/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/hadi/drcu/nnproj/scripts/phase10_nn.py", line 195, in forward_full
+    h = h + Fn.gelu(blk.msg_full(blk.n(h), g)); outs.append(h)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.97 GiB. GPU 1 has a total capacity of 95.01 GiB of which 5.38 GiB is free. Process 3439210 has 56.90 GiB memory in use. Process 3439208 has 686.00 MiB memory in use. Including non-PyTorch memory, this process has 32.01 GiB memory in use. Of the allocated memory 31.31 GiB is allocated by PyTorch, and 26.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[W 2026-11-21 21:16:38,514] Trial 0 failed with value None.

@@ -1,0 +1,43 @@
+ispd18_test1: 89,540 strips, grid 66x64x9, mean util 4.393, 0s
+ispd18_test2: 1,060,821 strips, grid 217x192x9, mean util 4.725, 1s
+ispd18_test3: 1,068,955 strips, grid 330x236x9, mean util 4.885, 1s
+ispd18_test4: 2,639,445 strips, grid 593x404x9, mean util 3.560, 1s
+ispd18_test5: 3,355,308 strips, grid 620x615x9, mean util 3.115, 19s
+ispd18_test6: 5,260,813 strips, grid 572x355x9, mean util 3.108, 22s
+ispd18_test7: 8,357,108 strips, grid 907x885x9, mean util 2.933, 45s
+ispd18_test8: 8,435,338 strips, grid 907x885x9, mean util 2.896, 14s
+ispd18_test9: 8,382,308 strips, grid 608x524x9, mean util 2.872, 36s
+ispd18_test10: 9,072,059 strips, grid 608x524x9, mean util 3.063, 132s
+ispd19_test1: 110,750 strips, grid 99x98x9, mean util 3.016, 0s
+ispd19_test2: 2,654,453 strips, grid 582x393x9, mean util 3.608, 2s
+ispd19_test3: 184,349 strips, grid 131x131x9, mean util 4.433, 0s
+ispd19_test4: 2,551,170 strips, grid 535x518x5, mean util 2.554, 2s
+ispd19_test5: 438,888 strips, grid 303x303x5, mean util 3.058, 0s
+ispd19_test6: 6,745,404 strips, grid 908x885x9, mean util 3.498, 7s
+ispd19_test7: 18,117,954 strips, grid 1054x1012x9, mean util 4.683, 565s
+ispd19_test8: 27,634,578 strips, grid 1203x1139x9, mean util 3.585, 1499s
+ispd19_test9: 45,953,451 strips, grid 1338x1434x9, mean util 3.740, 2154s
+ispd19_test10: 47,144,399 strips, grid 1338x1434x9, mean util 4.129, 1377s
+	Command being timed: "../.venv/bin/python gcell_features.py ispd18_test1 ispd18_test2 ispd18_test3 ispd18_test4 ispd18_test5 ispd18_test6 ispd18_test7 ispd18_test8 ispd18_test9 ispd18_test10 ispd19_test1 ispd19_test2 ispd19_test3 ispd19_test4 ispd19_test5 ispd19_test6 ispd19_test7 ispd19_test8 ispd19_test9 ispd19_test10"
+	User time (seconds): 170.26
+	System time (seconds): 6390.08
+	Percent of CPU this job got: 111%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:37:58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 28982692
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 276
+	Minor (reclaiming a frame) page faults: 12181870
+	Voluntary context switches: 127458
+	Involuntary context switches: 21617
+	Swaps: 0
+	File system inputs: 27351576
+	File system outputs: 434480
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
