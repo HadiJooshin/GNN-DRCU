@@ -1,0 +1,213 @@
+diff -ruN -x '*.orig' src_p7/db/Setting.h src_p8/db/Setting.h
+--- src_p7/db/Setting.h	2026-11-19 10:55:59.898052201 -0500
++++ src_p8/db/Setting.h	2026-11-19 18:40:00.057122172 -0500
+@@ -2,6 +2,8 @@
+ 
+ #include "global.h"
+ 
++#include <map>
++
+ namespace db {
+ 
+ BETTER_ENUM(VerboseLevelT, int, LOW = 0, MIDDLE = 1, HIGH = 2);
+@@ -102,6 +104,21 @@
+     std::unordered_set<int> skipRerouteNetIdx;
+     int skipRerouteFromIter = 1;
+     int rrrNetRerouteCap = 0;
++    // NN project Phase 8: route critical nets first within RRR rounds (iter >= rrrPriorityFromIter).
++    // The round's violating nets are ripped up as usual, then the priority subset is routed as its
++    // own sub-phase before the rest (like D5 two-phase, but in RRR rounds). The priority subset is
++    // chosen by one of: rrrPriorityNetIdx (file; a line is "netIdx" for every round or "iter netIdx"
++    // for that round), the top rrrPriorityByVioCost fraction by the router's own violation cost, nets
++    // rerouted in an earlier RRR round (rrrPriorityByHistory), or a random rrrPriorityRandomFrac
++    // fraction (control). All empty/zero (the defaults) disable it.
++    std::string rrrPriorityNetsFile;
++    std::unordered_set<int> rrrPriorityNetIdx;
++    std::map<int, std::unordered_set<int>> rrrPriorityIterNetIdx;
++    int rrrPriorityFromIter = 1;
++    double rrrPriorityByVioCost = 0;
++    bool rrrPriorityByHistory = false;
++    double rrrPriorityRandomFrac = 0;
++    int rrrPriorityRandomSeed = 1;
+     double rrrInitVioCostDiscount = 0.1;
+     double rrrFadeCoeff = 0.01;  // should be <= 0.5 to make sure fade/(1-fade) <= 1
+ 
+diff -ruN -x '*.orig' src_p7/main.cpp src_p8/main.cpp
+--- src_p7/main.cpp	2026-11-19 10:55:59.898052201 -0500
++++ src_p8/main.cpp	2026-11-19 18:40:00.058122176 -0500
+@@ -3,6 +3,7 @@
+ #include "multi_net/Router.h"
+ 
+ #include <fstream>
++#include <sstream>
+ 
+ // -----------------------------------------------------------------------------
+ 
+@@ -133,6 +134,45 @@
+     if (vm.count("rrrNetRerouteCap")) {
+         db::setting.rrrNetRerouteCap = vm.at("rrrNetRerouteCap").as<int>();
+     }
++    // NN project Phase 8 RRR priority experiment.
++    if (vm.count("rrrPriorityNetsFile")) {
++        db::setting.rrrPriorityNetsFile = vm.at("rrrPriorityNetsFile").as<std::string>();
++        std::ifstream prioIn(db::setting.rrrPriorityNetsFile);
++        if (!prioIn.good()) {
++            log() << "FATAL: cannot open rrrPriorityNetsFile " << db::setting.rrrPriorityNetsFile << std::endl;
++            std::abort();
++        }
++        std::string line;
++        int nIter = 0;
++        while (std::getline(prioIn, line)) {
++            std::istringstream ss(line);
++            int a, b;
++            if (!(ss >> a)) continue;
++            if (ss >> b) {
++                db::setting.rrrPriorityIterNetIdx[a].insert(b);
++                ++nIter;
++            } else {
++                db::setting.rrrPriorityNetIdx.insert(a);
++            }
++        }
++        log() << "Loaded " << db::setting.rrrPriorityNetIdx.size() << " RRR priority nets (all rounds) and " << nIter
++              << " (iter, net) entries from " << db::setting.rrrPriorityNetsFile << std::endl;
++    }
++    if (vm.count("rrrPriorityFromIter")) {
++        db::setting.rrrPriorityFromIter = vm.at("rrrPriorityFromIter").as<int>();
++    }
++    if (vm.count("rrrPriorityByVioCost")) {
++        db::setting.rrrPriorityByVioCost = vm.at("rrrPriorityByVioCost").as<double>();
++    }
++    if (vm.count("rrrPriorityByHistory")) {
++        db::setting.rrrPriorityByHistory = vm.at("rrrPriorityByHistory").as<bool>();
++    }
++    if (vm.count("rrrPriorityRandomFrac")) {
++        db::setting.rrrPriorityRandomFrac = vm.at("rrrPriorityRandomFrac").as<double>();
++    }
++    if (vm.count("rrrPriorityRandomSeed")) {
++        db::setting.rrrPriorityRandomSeed = vm.at("rrrPriorityRandomSeed").as<int>();
++    }
+     if (vm.count("grOverflowSeedPriorityOnly")) {
+         db::setting.grOverflowSeedPriorityOnly = vm.at("grOverflowSeedPriorityOnly").as<bool>();
+     }
+@@ -310,6 +350,12 @@
+                 ("skipRerouteNetsFile", value<std::string>())
+                 ("skipRerouteFromIter", value<int>())
+                 ("rrrNetRerouteCap", value<int>())
++                ("rrrPriorityNetsFile", value<std::string>())
++                ("rrrPriorityFromIter", value<int>())
++                ("rrrPriorityByVioCost", value<double>())
++                ("rrrPriorityByHistory", value<bool>())
++                ("rrrPriorityRandomFrac", value<double>())
++                ("rrrPriorityRandomSeed", value<int>())
+                 ("grOverflowSeedPriorityOnly", value<bool>())
+                 ("grOverflowCalibrateOnly", value<bool>())
+                 ("rrrInitVioCostDiscount", value<double>())
+diff -ruN -x '*.orig' src_p7/multi_net/Router.cpp src_p8/multi_net/Router.cpp
+--- src_p7/multi_net/Router.cpp	2026-11-19 10:55:59.898052201 -0500
++++ src_p8/multi_net/Router.cpp	2026-11-19 18:40:00.067122212 -0500
+@@ -4,6 +4,8 @@
+ #include <atomic>
+ #include <cstdlib>
+ #include <fstream>
++#include <random>
++#include <unordered_set>
+ 
+ const MTStat& MTStat::operator+=(const MTStat& rhs) {
+     auto dur = rhs.durations;
+@@ -157,6 +159,10 @@
+             if (UpdateDB::checkViolation(net)) {
+                 netsToRoute.push_back(net.idx);
+                 _netsCost.push_back(UpdateDB::getNetVioCost(net));
++                if (rrrPriorityOn()) {
++                    if (netVioCost.empty()) netVioCost.resize(database.nets.size(), 0);
++                    netVioCost[net.idx] = _netsCost.back();
++                }
+             }
+         }
+     }
+@@ -195,6 +201,45 @@
+     netsToRoute.swap(kept);
+ }
+ 
++bool Router::rrrPriorityOn() const {
++    const auto& st = db::setting;
++    return iter >= 1 && iter >= st.rrrPriorityFromIter &&
++           (!st.rrrPriorityNetIdx.empty() || !st.rrrPriorityIterNetIdx.empty() || st.rrrPriorityByVioCost > 0 ||
++            st.rrrPriorityByHistory || st.rrrPriorityRandomFrac > 0);
++}
++
++// Phase 8: split this round's nets into the priority subset (returned, in the original order) and the rest.
++vector<int> Router::rrrPrioritySplit(const vector<int>& netsToRoute, vector<int>& rest) const {
++    const auto& st = db::setting;
++    std::unordered_set<int> prio;
++    auto itIter = st.rrrPriorityIterNetIdx.find(iter);
++    for (int netIdx : netsToRoute) {
++        if (st.rrrPriorityNetIdx.count(netIdx) || (itIter != st.rrrPriorityIterNetIdx.end() && itIter->second.count(netIdx)) ||
++            (st.rrrPriorityByHistory && !rrrRoutedCount.empty() && rrrRoutedCount[netIdx] > 0)) {
++            prio.insert(netIdx);
++        }
++    }
++    auto takeTop = [&](vector<int> order, double frac) {
++        int n = static_cast<int>(std::round(frac * netsToRoute.size()));
++        for (int i = 0; i < n && i < order.size(); ++i) prio.insert(order[i]);
++    };
++    if (st.rrrPriorityByVioCost > 0) {
++        vector<int> order = netsToRoute;
++        std::stable_sort(order.begin(), order.end(), [&](int a, int b) { return netVioCost[a] > netVioCost[b]; });
++        takeTop(order, st.rrrPriorityByVioCost);
++    }
++    if (st.rrrPriorityRandomFrac > 0) {
++        vector<int> order = netsToRoute;
++        std::sort(order.begin(), order.end());
++        std::mt19937 rng(st.rrrPriorityRandomSeed * 1000 + iter);
++        std::shuffle(order.begin(), order.end(), rng);
++        takeTop(order, st.rrrPriorityRandomFrac);
++    }
++    vector<int> first;
++    for (int netIdx : netsToRoute) (prio.count(netIdx) ? first : rest).push_back(netIdx);
++    return first;
++}
++
+ void Router::updateCost(const vector<int>& netsToRoute) {
+     database.addHistCost();
+     database.fadeHistCost(netsToRoute);
+@@ -354,9 +399,21 @@
+         }
+         routeSubset(firstPhase, iBatch, allMazeMT, allCommitMT, allGetViaTypesMT, allCommitViaTypesMT);
+         routeSubset(secondPhase, iBatch, allMazeMT, allCommitMT, allGetViaTypesMT, allCommitViaTypesMT);
++    } else if (rrrPriorityOn()) {
++        // Phase 8: the round's critical nets first, as their own sub-phase, then the rest.
++        vector<int> rest;
++        vector<int> firstPhase = rrrPrioritySplit(netsToRoute, rest);
++        log() << "P8 RRR priority: iter " << iter << ", " << firstPhase.size() << " priority nets first, then "
++              << rest.size() << " others." << std::endl;
++        routeSubset(firstPhase, iBatch, allMazeMT, allCommitMT, allGetViaTypesMT, allCommitViaTypesMT);
++        routeSubset(rest, iBatch, allMazeMT, allCommitMT, allGetViaTypesMT, allCommitViaTypesMT);
+     } else {
+         routeSubset(netsToRoute, iBatch, allMazeMT, allCommitMT, allGetViaTypesMT, allCommitViaTypesMT);
+     }
++    if (iter >= 1) {
++        if (rrrRoutedCount.empty()) rrrRoutedCount.resize(database.nets.size(), 0);
++        for (int netIdx : netsToRoute) ++rrrRoutedCount[netIdx];
++    }
+ 
+     if (db::setting.multiNetVerbose >= +db::VerboseLevelT::MIDDLE) {
+         printlog("allMazeMT", allMazeMT);
+diff -ruN -x '*.orig' src_p7/multi_net/Router.h src_p8/multi_net/Router.h
+--- src_p7/multi_net/Router.h	2026-11-19 10:55:59.898052201 -0500
++++ src_p8/multi_net/Router.h	2026-11-19 18:40:00.066122208 -0500
+@@ -12,10 +12,14 @@
+     vector<float> _netsCost;
+     vector<db::RouteStatus> allNetStatus;
+     vector<int> rrrRerouteCount;  // Phase 7: RRR iterations each net has been rerouted in
++    vector<int> rrrRoutedCount;   // Phase 8: RRR iterations each net has been routed in
++    vector<float> netVioCost;     // Phase 8: violation cost from getNetsToRoute (before rip-up)
+ 
+     vector<int> getNetsToRoute();
+     void ripup(const vector<int>& netsToRoute);
+     void skipReroute(vector<int>& netsToRoute);
++    bool rrrPriorityOn() const;
++    vector<int> rrrPrioritySplit(const vector<int>& netsToRoute, vector<int>& rest) const;
+     void updateCost(const vector<int>& netsToRoute);
+     void route(const vector<int>& netsToRoute);
+     // Schedules and routes (maze + commit + via types) one net subset to completion,

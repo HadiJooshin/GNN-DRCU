@@ -1,0 +1,53 @@
+ispd19_test3 baseline rc=0 peak=0G 2026-11-19T18:50:54-05:00 -> 2026-11-19T18:51:24-05:00
+ispd19_test3 prio_oracle_round rc=0 peak=1G 2026-11-19T18:50:54-05:00 -> 2026-11-19T18:51:27-05:00
+ispd19_test3 prio_oracle_static rc=0 peak=0G 2026-11-19T18:50:54-05:00 -> 2026-11-19T18:51:29-05:00
+ispd19_test3 prio_model rc=0 peak=0G 2026-11-19T18:51:24-05:00 -> 2026-11-19T18:51:54-05:00
+ispd19_test3 prio_size rc=0 peak=1G 2026-11-19T18:51:27-05:00 -> 2026-11-19T18:51:58-05:00
+ispd19_test3 prio_viocost rc=0 peak=1G 2026-11-19T18:51:29-05:00 -> 2026-11-19T18:52:00-05:00
+ispd19_test3 prio_history rc=0 peak=0G 2026-11-19T18:51:54-05:00 -> 2026-11-19T18:52:24-05:00
+ispd19_test3 prio_rand1 rc=0 peak=0G 2026-11-19T18:51:58-05:00 -> 2026-11-19T18:52:30-05:00
+ispd19_test3 prio_rand2 rc=0 peak=0G 2026-11-19T18:52:00-05:00 -> 2026-11-19T18:52:31-05:00
+ispd19_test3 prio_rand3 rc=0 peak=1G 2026-11-19T18:52:24-05:00 -> 2026-11-19T18:52:59-05:00
+ispd19_test5 baseline rc=0 peak=1G 2026-11-19T18:52:30-05:00 -> 2026-11-19T18:53:53-05:00
+ispd19_test5 prio_oracle_static rc=0 peak=1G 2026-11-19T18:52:32-05:00 -> 2026-11-19T18:53:59-05:00
+ispd19_test5 prio_oracle_round rc=0 peak=1G 2026-11-19T18:53:00-05:00 -> 2026-11-19T18:54:28-05:00
+ispd19_test5 prio_model rc=0 peak=1G 2026-11-19T18:53:53-05:00 -> 2026-11-19T18:55:24-05:00
+ispd19_test5 prio_size rc=0 peak=1G 2026-11-19T18:53:59-05:00 -> 2026-11-19T18:55:25-05:00
+ispd19_test5 prio_viocost rc=0 peak=1G 2026-11-19T18:54:28-05:00 -> 2026-11-19T18:55:53-05:00
+ispd19_test5 prio_history rc=0 peak=1G 2026-11-19T18:55:24-05:00 -> 2026-11-19T18:56:48-05:00
+ispd19_test5 prio_rand1 rc=0 peak=1G 2026-11-19T18:55:25-05:00 -> 2026-11-19T18:56:50-05:00
+ispd19_test5 prio_rand2 rc=0 peak=1G 2026-11-19T18:55:53-05:00 -> 2026-11-19T18:57:18-05:00
+ispd19_test5 prio_rand3 rc=0 peak=1G 2026-11-19T18:56:48-05:00 -> 2026-11-19T18:58:18-05:00
+ispd19_test4 baseline rc=0 peak=11G 2026-11-19T18:56:50-05:00 -> 2026-11-19T19:14:50-05:00
+ispd19_test4 prio_oracle_static rc=0 peak=11G 2026-11-19T18:57:19-05:00 -> 2026-11-19T19:15:46-05:00
+ispd19_test4 prio_oracle_round rc=0 peak=11G 2026-11-19T18:58:19-05:00 -> 2026-11-19T19:17:01-05:00
+ispd19_test4 prio_size rc=0 peak=11G 2026-11-19T19:15:46-05:00 -> 2026-11-19T19:35:39-05:00
+ispd19_test4 prio_model rc=0 peak=12G 2026-11-19T19:14:51-05:00 -> 2026-11-19T19:36:21-05:00
+ispd19_test4 prio_viocost rc=0 peak=11G 2026-11-19T19:17:01-05:00 -> 2026-11-19T19:39:00-05:00
+ispd19_test4 prio_history rc=0 peak=11G 2026-11-19T19:35:40-05:00 -> 2026-11-19T19:55:31-05:00
+ispd19_test4 prio_rand1 rc=0 peak=10G 2026-11-19T19:36:21-05:00 -> 2026-11-19T19:56:19-05:00
+ispd19_test4 prio_rand2 rc=0 peak=11G 2026-11-19T19:39:00-05:00 -> 2026-11-19T19:58:32-05:00
+ispd19_test4 prio_rand3 rc=0 peak=10G 2026-11-19T19:55:32-05:00 -> 2026-11-19T20:14:04-05:00
+DONE ispd19_test3 ispd19_test5 ispd19_test4 2026-11-19T20:14:04-05:00
+ispd19_test3 baseline_p8b rc=0 peak=0G 2026-11-19T20:14:43-05:00 -> 2026-11-19T20:15:16-05:00
+ispd19_test3 last_oracle_static rc=0 peak=0G 2026-11-19T20:14:43-05:00 -> 2026-11-19T20:15:24-05:00
+ispd19_test3 last_model rc=0 peak=0G 2026-11-19T20:14:43-05:00 -> 2026-11-19T20:15:25-05:00
+ispd19_test3 last_rand1 rc=0 peak=0G 2026-11-19T20:15:16-05:00 -> 2026-11-19T20:15:59-05:00
+ispd19_test3 last_oracle_fixable rc=0 peak=0G 2026-11-19T20:15:25-05:00 -> 2026-11-19T20:16:05-05:00
+ispd19_test3 prio_oracle_fixable rc=0 peak=1G 2026-11-19T20:15:24-05:00 -> 2026-11-19T20:16:07-05:00
+ispd19_test5 last_oracle_static rc=0 peak=1G 2026-11-19T20:15:59-05:00 -> 2026-11-19T20:17:27-05:00
+ispd19_test5 last_rand1 rc=0 peak=1G 2026-11-19T20:16:07-05:00 -> 2026-11-19T20:17:39-05:00
+ispd19_test5 last_model rc=0 peak=1G 2026-11-19T20:16:05-05:00 -> 2026-11-19T20:17:45-05:00
+ispd19_test5 prio_oracle_fixable rc=0 peak=1G 2026-11-19T20:17:27-05:00 -> 2026-11-19T20:18:55-05:00
+ispd19_test5 last_oracle_fixable rc=0 peak=1G 2026-11-19T20:17:39-05:00 -> 2026-11-19T20:19:09-05:00
+ispd19_test4 last_model rc=0 peak=10G 2026-11-19T20:18:55-05:00 -> 2026-11-19T20:37:11-05:00
+ispd19_test4 last_oracle_static rc=0 peak=11G 2026-11-19T20:17:45-05:00 -> 2026-11-19T20:38:38-05:00
+ispd19_test4 last_rand1 rc=0 peak=12G 2026-11-19T20:19:09-05:00 -> 2026-11-19T20:41:34-05:00
+ispd19_test4 last_oracle_fixable rc=0 peak=10G 2026-11-19T20:38:38-05:00 -> 2026-11-19T20:53:18-05:00
+ispd19_test4 prio_oracle_fixable rc=0 peak=10G 2026-11-19T20:37:11-05:00 -> 2026-11-19T20:54:00-05:00
+DONE8b ispd19_test3 ispd19_test5 ispd19_test4 2026-11-19T20:54:00-05:00
+21:54:12 waiting for memory: avail=44G need=68G
+ispd19_test9 prio_oracle_static rc=0 peak=48G 2026-11-20T10:03:07-05:00 -> 2026-11-20T12:34:47-05:00
+ispd19_test9 prio_model rc=0 peak=48G 2026-11-20T12:34:49-05:00 -> 2026-11-20T15:08:00-05:00
+ispd19_test9 last_oracle_static rc=0 peak=48G 2026-11-20T15:08:02-05:00 -> 2026-11-20T17:16:36-05:00
+DONE test9 2026-11-20T17:16:37-05:00

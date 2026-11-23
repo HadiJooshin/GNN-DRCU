@@ -1,0 +1,58 @@
+diff -ruN -x '*.orig' src_p8/db/Setting.h src_p8b/db/Setting.h
+--- src_p8/db/Setting.h	2026-11-19 18:40:00.057122172 -0500
++++ src_p8b/db/Setting.h	2026-11-19 18:58:04.510358064 -0500
+@@ -119,6 +119,8 @@
+     bool rrrPriorityByHistory = false;
+     double rrrPriorityRandomFrac = 0;
+     int rrrPriorityRandomSeed = 1;
++    // Phase 8b: route the priority subset after the rest instead of before it (direction check).
++    bool rrrPriorityLast = false;
+     double rrrInitVioCostDiscount = 0.1;
+     double rrrFadeCoeff = 0.01;  // should be <= 0.5 to make sure fade/(1-fade) <= 1
+ 
+diff -ruN -x '*.orig' src_p8/main.cpp src_p8b/main.cpp
+--- src_p8/main.cpp	2026-11-19 18:40:00.058122176 -0500
++++ src_p8b/main.cpp	2026-11-19 18:58:04.510358064 -0500
+@@ -170,6 +170,9 @@
+     if (vm.count("rrrPriorityRandomFrac")) {
+         db::setting.rrrPriorityRandomFrac = vm.at("rrrPriorityRandomFrac").as<double>();
+     }
++    if (vm.count("rrrPriorityLast")) {
++        db::setting.rrrPriorityLast = vm.at("rrrPriorityLast").as<bool>();
++    }
+     if (vm.count("rrrPriorityRandomSeed")) {
+         db::setting.rrrPriorityRandomSeed = vm.at("rrrPriorityRandomSeed").as<int>();
+     }
+@@ -356,6 +359,7 @@
+                 ("rrrPriorityByHistory", value<bool>())
+                 ("rrrPriorityRandomFrac", value<double>())
+                 ("rrrPriorityRandomSeed", value<int>())
++                ("rrrPriorityLast", value<bool>())
+                 ("grOverflowSeedPriorityOnly", value<bool>())
+                 ("grOverflowCalibrateOnly", value<bool>())
+                 ("rrrInitVioCostDiscount", value<double>())
+diff -ruN -x '*.orig' src_p8/multi_net/Router.cpp src_p8b/multi_net/Router.cpp
+--- src_p8/multi_net/Router.cpp	2026-11-19 18:40:00.067122212 -0500
++++ src_p8b/multi_net/Router.cpp	2026-11-19 18:58:04.510358064 -0500
+@@ -403,10 +403,17 @@
+         // Phase 8: the round's critical nets first, as their own sub-phase, then the rest.
+         vector<int> rest;
+         vector<int> firstPhase = rrrPrioritySplit(netsToRoute, rest);
+-        log() << "P8 RRR priority: iter " << iter << ", " << firstPhase.size() << " priority nets first, then "
+-              << rest.size() << " others." << std::endl;
+-        routeSubset(firstPhase, iBatch, allMazeMT, allCommitMT, allGetViaTypesMT, allCommitViaTypesMT);
+-        routeSubset(rest, iBatch, allMazeMT, allCommitMT, allGetViaTypesMT, allCommitViaTypesMT);
++        if (db::setting.rrrPriorityLast) {
++            log() << "P8 RRR priority (last): iter " << iter << ", " << firstPhase.size() << " priority nets after "
++                  << rest.size() << " others." << std::endl;
++            routeSubset(rest, iBatch, allMazeMT, allCommitMT, allGetViaTypesMT, allCommitViaTypesMT);
++            routeSubset(firstPhase, iBatch, allMazeMT, allCommitMT, allGetViaTypesMT, allCommitViaTypesMT);
++        } else {
++            log() << "P8 RRR priority: iter " << iter << ", " << firstPhase.size() << " priority nets first, then "
++                  << rest.size() << " others." << std::endl;
++            routeSubset(firstPhase, iBatch, allMazeMT, allCommitMT, allGetViaTypesMT, allCommitViaTypesMT);
++            routeSubset(rest, iBatch, allMazeMT, allCommitMT, allGetViaTypesMT, allCommitViaTypesMT);
++        }
+     } else {
+         routeSubset(netsToRoute, iBatch, allMazeMT, allCommitMT, allGetViaTypesMT, allCommitViaTypesMT);
+     }
