@@ -143,3 +143,14 @@
 - Online task (scripts/p11_routefeat.py, p11_gbdt.py, p11_eval.py -> results/phase11/B_y_in2.md, B_y_unres.md): among the iteration-1 rip-up set of ISPD-19 designs, rank nets still violating at iteration 2 (`y_in2` = y_persist12 on the set) or at the end (`y_unres`). lofo19, tuned LightGBM (24 trials), paired bootstrap.
 - Result `y_in2`: pre-routing GBDT 0.642, + routing-time 0.673 (Δ +0.031 [+0.025, +0.038], 5/6 families), routing-time only 0.675; size alone 0.635, own violation cost alone 0.641. `y_unres`: pre-routing 0.477, + routing-time 0.533 (Δ +0.056 [+0.044, +0.069], 5/6), own violation cost alone 0.522. Success criterion met for both labels, but the absolute gain is small and the one-feature baseline (violation cost) gets most of it for y_unres.
 - Neural models on the online task (scripts/p11_nn.py: GATv2, MLP, GraphSAGE, GCN; same protocol) running.
+
+## 2026-11-24 Phase 11 B: conflict-graph features, first neural results (online task)
+- Conflict-graph dump (-dumpVioEdgesFile, build_p11c) on all 20 designs: rc=0, no watchdog kills, routed DEFs
+  byte-identical to the dump runs. Features: scripts/p11_conflict.py (+ wrong-way/extension edge counts: on the large
+  ISPD-19 designs ~60% of violating edges have no partner and are not pin/obstacle; mostly wrong-way).
+- GBDT + conflict features (results/phase11/B_<label>.md, table "against gbdtT_route"):
+  y_in2: pre+route+cg 0.679 vs route 0.673, Δ +0.005 [+0.001, +0.010], 5/6 families (small but clear);
+         routeonly+cg 0.667 (no clear difference).
+  y_unres: no gain (Δ -0.000 [-0.010, +0.011]).
+- Neural, routing-time inputs, guide-overlap graph, y_in2: GraphSAGE 0.665 (Δ vs gbdtT_route -0.009 [-0.014, -0.002]),
+  GCN 0.663 (-0.010 [-0.016, -0.004]). Both beat the pre-routing GBDT but lose to the routing-time GBDT. GAT at F7, MLP started.
