@@ -78,3 +78,25 @@ a model that never saw its family), then on all 20 designs.
 Router behaviour changes only behind default-off flags; dump hooks must leave output bit-identical. New runs in new directories
 (`run/nn_p11/...`), never overwrite. Total threads <= 24, RAM gate before each router run (test9 peaks at ~48 GB). nice.
 No conclusions from wall clock.
+
+## C, oracle stage: concrete arms and go/no-go (fixed 2026-11-24, before any C run)
+
+Binary build_p11 (flags off = baseline, verified). Dev designs ispd18_test5, ispd18_test10, ispd19_test7, ispd19_test4.
+Baseline = the dataset run (byte-identical to the Phase 11 dump runs); its Innovus score is the Phase 9 baseline evaluation.
+Net lists: scripts/p11c_inputs.py -> run/nn_p11/<d>/inputs_c/. Dr. CU is deterministic, so the spread between arms
+comes from the net set; it is measured with two random sets (seeds 1, 2).
+
+- L1 guide margin, k in {2, 4} (`-extraGuideExpandNetsFile <list> -extraGuideExpand k`, iteration 0 only):
+  oracle = y_drv nets (baseline Innovus DRC report); controls rs1, rs2 = same number of non-oracle nets matched on
+  est_vertices (20 within-design bins). 6 runs per design: g{k}_drv, g{k}_rs1, g{k}_rs2.
+- L2 extra RRR, n = 2 (`-extraRrrIters 2 [-extraRrrNetsFile <list>]`): x2_all (no list = every violating net, the cost
+  ceiling), x2_drv (oracle), x2_ru1, x2_ru2 (|y_drv & y_unres| nets drawn from the baseline's unresolved nets, i.e. the
+  same number of nets the oracle list can act on). 4 runs per design.
+Measured: official Innovus score (all solutions must be valid; DRVs, wirelength, vias), plus deterministic router
+quantities (router score estimate, unresolved nets, vertex-work = sum of estimatedNumOfVertices over reroutes).
+
+Go/no-go per lever and k (or n): GO only if the oracle arm (i) improves the Innovus score over the baseline on >= 3 of 4
+dev designs and (ii) beats BOTH random arms on >= 3 of 4, and (iii) its mean relative gain over the mean of the two random
+arms exceeds the mean relative |rs1 - rs2| (|ru1 - ru2|) spread. For L2 the oracle must additionally beat x2_all on score,
+or match it within the random spread at lower vertex-work (otherwise the list adds nothing over plain extra iterations).
+NO-GO -> the lever is dropped and reported; no predicted-set runs for it.
