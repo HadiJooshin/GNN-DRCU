@@ -7,7 +7,7 @@
 # Small artifacts (log, cmdline, timing, gzipped census) are copied to nnproj/results/phase11/runs/<design>/<variant>/.
 set -u
 D=$1; V=$2; shift 2
-BIN=/home/hadi/drcu/build_p11/ispd19dr
+BIN=${BIN:-/home/hadi/drcu/build_p11/ispd19dr}   # build_p11c adds -dumpVioEdgesFile (conflict graph)
 B=/home/hadi/drcu/DART/benchmarks/ispd/$D
 OUT=/home/hadi/drcu/run/nn_p11/$D/$V
 G=$B/$D.input.guide; [ -e $G ] || G=$B/$D.guide

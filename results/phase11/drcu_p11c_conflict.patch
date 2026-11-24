@@ -1,0 +1,128 @@
+diff -ruN /home/hadi/drcu/src_p11/db/Setting.h /home/hadi/drcu/src_p11c/db/Setting.h
+--- /home/hadi/drcu/src_p11/db/Setting.h	2026-11-23 03:43:35.687594931 -0500
++++ /home/hadi/drcu/src_p11c/db/Setting.h	2026-11-23 20:31:35.975053604 -0500
+@@ -121,6 +121,11 @@
+     // outputFile + ".iter0.routedgeom.csv" after iteration 0. Read-only (getNetVioCost, never checkViolation, which
+     // updates routeGuideVios), so the routed result is unchanged.
+     std::string dumpNetVioFile;
++    // dumpVioEdgesFile (Phase 11 conflict graph): at the start of every RRR iteration >= 1, one row per VIOLATING edge
++    // of every net about to be rerouted: iter, netIdx, kind (0 via, 1 wire, 2 wrong-way wire, 3 ext wire), layerIdx,
++    // dbu box, vioCost, and the violation broken down by type (wire: shortUsage, spaceVios, onVias, poorCPs;
++    // via: onVias, onWires, poor). Read-only const queries of RouteGrid, so the routed result is unchanged.
++    std::string dumpVioEdgesFile;
+     // Nets in extraGuideExpandNetsFile get extraGuideExpand more pitches of guide expansion, in iteration 0 only
+     // (default) or in every iteration (extraGuideExpandAllIters).
+     std::string extraGuideExpandNetsFile;
+diff -ruN /home/hadi/drcu/src_p11/main.cpp /home/hadi/drcu/src_p11c/main.cpp
+--- /home/hadi/drcu/src_p11/main.cpp	2026-11-23 03:43:35.687594931 -0500
++++ /home/hadi/drcu/src_p11c/main.cpp	2026-11-23 20:31:35.984053636 -0500
+@@ -162,6 +162,9 @@
+     if (vm.count("dumpNetVioFile")) {
+         db::setting.dumpNetVioFile = vm.at("dumpNetVioFile").as<std::string>();
+     }
++    if (vm.count("dumpVioEdgesFile")) {
++        db::setting.dumpVioEdgesFile = vm.at("dumpVioEdgesFile").as<std::string>();
++    }
+     if (vm.count("extraGuideExpandNetsFile")) {
+         db::setting.extraGuideExpandNetsFile = vm.at("extraGuideExpandNetsFile").as<std::string>();
+         std::ifstream in11(db::setting.extraGuideExpandNetsFile);
+@@ -395,6 +398,7 @@
+                 ("rrrPriorityNetsFile", value<std::string>())
+                 ("rrrPriorityFromIter", value<int>())
+                 ("dumpNetVioFile", value<std::string>())
++                ("dumpVioEdgesFile", value<std::string>())
+                 ("extraGuideExpandNetsFile", value<std::string>())
+                 ("extraGuideExpand", value<int>())
+                 ("extraGuideExpandAllIters", value<bool>())
+diff -ruN /home/hadi/drcu/src_p11/multi_net/Router.cpp /home/hadi/drcu/src_p11c/multi_net/Router.cpp
+--- /home/hadi/drcu/src_p11/multi_net/Router.cpp	2026-11-23 03:43:46.223687486 -0500
++++ /home/hadi/drcu/src_p11c/multi_net/Router.cpp	2026-11-23 20:31:35.985053640 -0500
+@@ -72,6 +72,11 @@
+         vioDump.open(db::setting.dumpNetVioFile);
+         vioDump << "iter,netIdx,vioCost,nVioEdges\n";
+     }
++    std::ofstream edgeDump;  // Phase 11 conflict graph
++    if (!db::setting.dumpVioEdgesFile.empty()) {
++        edgeDump.open(db::setting.dumpVioEdgesFile);
++        edgeDump << "iter,netIdx,kind,layerIdx,xlo,ylo,xhi,yhi,vioCost,a,b,c,d\n";
++    }
+     for (iter = 0; iter < db::setting.rrrIterLimit + db::setting.extraRrrIters; iter++) {
+         log() << std::endl;
+         log() << "################################################################" << std::endl;
+@@ -82,6 +87,9 @@
+         if (vioDump.is_open() && iter > 0) {
+             for (int netIdx : netsToRoute) dumpNetVio(vioDump, iter, database.nets[netIdx]);
+         }
++        if (edgeDump.is_open() && iter > 0) {
++            for (int netIdx : netsToRoute) dumpVioEdges(edgeDump, iter, database.nets[netIdx]);
++        }
+         // Phase 11: extra RRR iterations reroute only listed nets (all violating nets if no list)
+         if (iter >= db::setting.rrrIterLimit && !db::setting.extraRrrNetIdx.empty()) {
+             vector<int> kept;
+@@ -150,6 +158,7 @@
+         }
+         vioDump.close();
+     }
++    if (edgeDump.is_open()) edgeDump.close();
+     if (db::setting.reportFinalUnresolvedNets) {
+         std::atomic<int> nUnresolved{0};
+         runJobsMT(database.nets.size(), [&](int netIdx) {
+@@ -188,6 +197,47 @@
+     out << it << ',' << net.idx << ',' << cost << ',' << nEdges << '\n';
+ }
+ 
++// Phase 11 conflict graph: read-only dump of every violating edge of a net, with the violation split by type
++// (wire: a = short usage (other nets' wire overlap, summed over intervals), b = same-track spacing violations,
++//  c = conflicts with vias, d = cross points on poor wire (pin/obstacle); via: a = conflicts with vias,
++//  b = conflicts with wires, c = poor via (1/0), d = 0). The other net is matched offline from the routed geometry.
++void Router::dumpVioEdges(std::ofstream& out, int it, const db::Net& net) {
++    auto wireRow = [&](int kind, const db::TrackSegment& ts, double c, const db::GridEdge& edge) {
++        int shortU = 0, poor = 0;
++        database.iterateWireSegments(ts, net.idx, [&](const utils::IntervalT<int>&, int u) { shortU += u; });
++        database.iteratePoorWireSegments(ts, net.idx, [&](const utils::IntervalT<int>& iv) { poor += iv.range() + 1; });
++        auto loc = database.getLoc(edge);
++        out << it << ',' << net.idx << ',' << kind << ',' << ts.layerIdx << ',' << min(loc.first.x, loc.second.x) << ','
++            << min(loc.first.y, loc.second.y) << ',' << max(loc.first.x, loc.second.x) << ','
++            << max(loc.first.y, loc.second.y) << ',' << c << ',' << shortU << ','
++            << database.getWireSegmentSpaceVioOnWires(ts, net.idx).size() << ','
++            << database.getWireSegmentUsageOnVias(ts, net.idx).size() << ',' << poor << '\n';
++    };
++    auto checkEdge = [&](const db::GridEdge& edge, bool ext) {
++        double c = database.getEdgeVioCost(edge, net.idx, false);
++        if (c <= 0) return;
++        if (edge.isVia()) {
++            const db::GridPoint& v = edge.lowerGridPoint();
++            auto loc = database.getLoc(v);
++            out << it << ',' << net.idx << ",0," << v.layerIdx << ',' << loc.x << ',' << loc.y << ',' << loc.x << ','
++                << loc.y << ',' << c << ',' << database.getViaUsageOnVias(v, net.idx) << ','
++                << database.getViaUsageOnWires(v, net.idx) << ','
++                << (database.getViaPoorness(v, net.idx) == db::RouteGrid::ViaPoorness::Poor ? 1 : 0) << ",0\n";
++        } else if (edge.isTrackSegment()) {
++            wireRow(ext ? 3 : 1, db::TrackSegment(edge), c, edge);
++        } else if (edge.isWrongWaySegment()) {
++            auto loc = database.getLoc(edge);
++            out << it << ',' << net.idx << ",2," << edge.u.layerIdx << ',' << min(loc.first.x, loc.second.x) << ','
++                << min(loc.first.y, loc.second.y) << ',' << max(loc.first.x, loc.second.x) << ','
++                << max(loc.first.y, loc.second.y) << ',' << c << ",0,0,0,0\n";
++        }
++    };
++    net.postOrderVisitGridTopo([&](std::shared_ptr<db::GridSteiner> node) {
++        if (node->parent) checkEdge({*node, *(node->parent)}, false);
++        if (node->extWireSeg) checkEdge(*(node->extWireSeg), true);
++    });
++}
++
+ vector<int> Router::getNetsToRoute() {
+     vector<int> netsToRoute;
+     _netsCost.clear();
+diff -ruN /home/hadi/drcu/src_p11/multi_net/Router.h /home/hadi/drcu/src_p11c/multi_net/Router.h
+--- /home/hadi/drcu/src_p11/multi_net/Router.h	2026-11-23 03:43:35.688594940 -0500
++++ /home/hadi/drcu/src_p11c/multi_net/Router.h	2026-11-23 20:31:35.984053636 -0500
+@@ -18,6 +18,7 @@
+ 
+     vector<int> getNetsToRoute();
+     void dumpNetVio(std::ofstream& out, int it, const db::Net& net);  // Phase 11
++    void dumpVioEdges(std::ofstream& out, int it, const db::Net& net);  // Phase 11 conflict graph
+     void ripup(const vector<int>& netsToRoute);
+     void skipReroute(vector<int>& netsToRoute);
+     bool rrrPriorityOn() const;
