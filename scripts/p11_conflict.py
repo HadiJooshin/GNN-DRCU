@@ -17,6 +17,7 @@ data/<d>/conflict11.parquet (per net, nodes.parquet order; 0 outside the rip-up 
   cg_edges        violating edges                  cg_edges_matched  edges with at least one partner
   cg_obs_frac     share of the net's violation cost on edges with poor wire/via and no partner
   cg_short, cg_space, cg_onvia, cg_poor   edge counts by type
+  cg_wrong, cg_ext   wrong-way / extension-wire edges; cg_wrong_frac = share of violation cost on wrong-way edges
   cg_p_vio_sum, cg_p_vio_max   partners' violation cost   cg_p_deg_mean, cg_p_deg_max   partners' conflict degree
   cg_p_size_max, cg_p_size_mean  partners' est_vertices percentile   cg_bigger_frac  partners larger than the net
 Usage: p11_conflict.py [design ...]"""
@@ -138,6 +139,8 @@ def one(d):
     out["cg_poor"] = per(poor_edge)
     obs_cost = per(np.where(poor_edge & ~matched, E.vioCost.values, 0)); tot = per(E.vioCost.values)
     out["cg_obs_frac"] = np.where(tot > 0, obs_cost / np.maximum(tot, 1e-9), 0)
+    out["cg_wrong"] = per(k == 2); out["cg_ext"] = per(k == 3)   # wrong-way / extension-wire edges (no partner by nature)
+    out["cg_wrong_frac"] = np.where(tot > 0, per(np.where(k == 2, E.vioCost.values, 0)) / np.maximum(tot, 1e-9), 0)
     u, v = row[ew.u.values], row[ew.v.values]
     deg = np.bincount(u, minlength=N).astype(float)
     in1 = rt.r_in1.values.astype(float); vio = rt.r_vio1.values.astype(float)

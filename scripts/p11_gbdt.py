@@ -8,6 +8,8 @@ Feature sets:
   pre        Phase 10's best pre-routing set (base + 1-hop neighbour statistics), retrained on this task = the reference
   route      pre + routing-time features (scripts/p11_routefeat.py) + their percentiles within the design's rip-up set
   routeonly  routing-time features only (+ percentiles)
+  routecg    route + conflict-graph features (scripts/p11_conflict.py: who the net conflicts with, by edge type)
+  routeonlycg  routeonly + conflict-graph features
 Residual-over-size is not used here (the size prior of Phase 10 is for the all-nets task).
 Usage: p11_gbdt.py --label y_in2 --feats route [--trials 24] [--threads 8] [--folds F1,..]
 Writes data/preds/phase11/<label>/<fold>/gbdtT_<feats>_s<seed>.parquet + tuning json."""
@@ -24,6 +26,11 @@ R_SETPCT = ["r_nvio1", "r_wl0", "r_via0", "r_wl0_hpwl", "r_nb_in1_n", "r_nb_in1_
             "r_nb_vio1_max", "r_gc_util_mean", "r_gc_hot90", "r_gc_excess_mean", "r_gc_vio_mean"]
 R_FEATS = R_RAW + [c + "_spct" for c in R_SETPCT] + ["r_set_frac"]
 F19 = [f for f, _, _ in protocol_folds("lofo19")]
+CG_RAW = ["cg_edges", "cg_edges_matched", "cg_short", "cg_space", "cg_onvia", "cg_poor", "cg_obs_frac", "cg_deg",
+          "cg_deg_in1", "cg_p_vio_sum", "cg_p_vio_max", "cg_p_deg_mean", "cg_p_deg_max", "cg_p_size_max", "cg_p_size_mean",
+          "cg_bigger_frac", "cg_wrong", "cg_ext", "cg_wrong_frac"]
+CG_SETPCT = ["cg_edges", "cg_deg", "cg_p_vio_sum", "cg_p_vio_max"]
+CG_FEATS = CG_RAW + [c + "_spct" for c in CG_SETPCT]
 
 
 def load_task():
@@ -49,6 +56,19 @@ def load_task():
     return t
 
 
+def add_cg(t):
+    """conflict-graph features (scripts/p11_conflict.py) merged onto the task rows, + within-set percentiles"""
+    parts = []
+    for d, g in t.groupby("design", sort=False):
+        c = pd.read_parquet(f"{DATA}/{d}/conflict11.parquet")
+        z = g.merge(c, on="netIdx", how="left", validate="one_to_one")
+        assert len(z) == len(g) and z.cg_edges.notna().all(), d
+        for k in CG_SETPCT:
+            z[k + "_spct"] = z[k].rank(pct=True).astype(np.float32)
+        parts.append(z)
+    return pd.concat(parts, ignore_index=True)
+
+
 def fam_macro_pak(y, s, design, idx):
     r = pd.DataFrame({"d": design[idx], "y": y[idx], "s": s[idx]})
     per = {d: (rank_metrics(g.y.values, g.s.values).get("P@K", np.nan), g.y.sum()) for d, g in r.groupby("d")}
@@ -70,7 +90,10 @@ def main():
     a = ap.parse_args()
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     df = load_task()
-    feats = {"pre": FEATS["base+nbr"], "route": FEATS["base+nbr"] + R_FEATS, "routeonly": R_FEATS}[a.feats]
+    if "cg" in a.feats:
+        df = add_cg(df)
+    feats = {"pre": FEATS["base+nbr"], "route": FEATS["base+nbr"] + R_FEATS, "routeonly": R_FEATS,
+             "routecg": FEATS["base+nbr"] + R_FEATS + CG_FEATS, "routeonlycg": R_FEATS + CG_FEATS}[a.feats]
     X = df[feats].values.astype(np.float32); y = df[a.label].values.astype(int)
     design = df.design.values; fam = df.family.values
     pos_by_fam = df.groupby("family")[a.label].sum().to_dict()
