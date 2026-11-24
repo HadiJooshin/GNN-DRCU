@@ -1,0 +1,239 @@
+diff -ruN /home/hadi/drcu/src_p8b/db/Setting.cpp /home/hadi/drcu/src_p11/db/Setting.cpp
+--- /home/hadi/drcu/src_p8b/db/Setting.cpp	2026-07-17 19:17:04.602869906 -0400
++++ /home/hadi/drcu/src_p11/db/Setting.cpp	2026-11-23 03:43:35.687594931 -0500
+@@ -33,7 +33,8 @@
+             addDiffLayerGuides = true;
+         }
+     }
+-    converMinAreaToOtherVio = ((iter + 1) < setting.rrrIterLimit);
++    converMinAreaToOtherVio = ((iter + 1) < setting.rrrIterLimit + setting.extraRrrIters);  // == original when extraRrrIters = 0
++    this->iter = iter;
+ }
+ 
+ void RrrIterSetting::print() const {
+diff -ruN /home/hadi/drcu/src_p8b/db/Setting.h /home/hadi/drcu/src_p11/db/Setting.h
+--- /home/hadi/drcu/src_p8b/db/Setting.h	2026-11-19 18:58:04.510358064 -0500
++++ /home/hadi/drcu/src_p11/db/Setting.h	2026-11-23 03:43:35.687594931 -0500
+@@ -115,6 +115,23 @@
+     std::unordered_set<int> rrrPriorityNetIdx;
+     std::map<int, std::unordered_set<int>> rrrPriorityIterNetIdx;
+     int rrrPriorityFromIter = 1;
++    // NN project Phase 11 (all off by default).
++    // dumpNetVioFile: at the start of every RRR iteration >= 1, one row (iter, netIdx, vioCost, nVioEdges) per net about
++    // to be rerouted; after the last iteration, rows with iter = -1 for every net still violating. Also writes
++    // outputFile + ".iter0.routedgeom.csv" after iteration 0. Read-only (getNetVioCost, never checkViolation, which
++    // updates routeGuideVios), so the routed result is unchanged.
++    std::string dumpNetVioFile;
++    // Nets in extraGuideExpandNetsFile get extraGuideExpand more pitches of guide expansion, in iteration 0 only
++    // (default) or in every iteration (extraGuideExpandAllIters).
++    std::string extraGuideExpandNetsFile;
++    std::unordered_set<int> extraGuideExpandNetIdx;
++    int extraGuideExpand = 0;
++    bool extraGuideExpandAllIters = false;
++    // After the rrrIterLimit normal RRR iterations, up to extraRrrIters more iterations that reroute only the violating
++    // nets listed in extraRrrNetsFile (every violating net if no file is given). Unit violation cost stays at 1.
++    int extraRrrIters = 0;
++    std::string extraRrrNetsFile;
++    std::unordered_set<int> extraRrrNetIdx;
+     double rrrPriorityByVioCost = 0;
+     bool rrrPriorityByHistory = false;
+     double rrrPriorityRandomFrac = 0;
+@@ -174,6 +191,7 @@
+     double wrongWayPointDensity;
+     bool addDiffLayerGuides;
+     bool converMinAreaToOtherVio;
++    int iter = 0;  // Phase 11: current RRR iteration (for per-net guide expansion)
+ 
+     void update(int iter);
+     void print() const;
+diff -ruN /home/hadi/drcu/src_p8b/main.cpp /home/hadi/drcu/src_p11/main.cpp
+--- /home/hadi/drcu/src_p8b/main.cpp	2026-11-19 18:58:04.510358064 -0500
++++ /home/hadi/drcu/src_p11/main.cpp	2026-11-23 03:43:35.687594931 -0500
+@@ -158,6 +158,45 @@
+         log() << "Loaded " << db::setting.rrrPriorityNetIdx.size() << " RRR priority nets (all rounds) and " << nIter
+               << " (iter, net) entries from " << db::setting.rrrPriorityNetsFile << std::endl;
+     }
++    // NN project Phase 11 (see Setting.h)
++    if (vm.count("dumpNetVioFile")) {
++        db::setting.dumpNetVioFile = vm.at("dumpNetVioFile").as<std::string>();
++    }
++    if (vm.count("extraGuideExpandNetsFile")) {
++        db::setting.extraGuideExpandNetsFile = vm.at("extraGuideExpandNetsFile").as<std::string>();
++        std::ifstream in11(db::setting.extraGuideExpandNetsFile);
++        if (!in11.good()) {
++            log() << "FATAL: cannot open extraGuideExpandNetsFile " << db::setting.extraGuideExpandNetsFile << std::endl;
++            std::abort();
++        }
++        int netIdx;
++        while (in11 >> netIdx) {
++            db::setting.extraGuideExpandNetIdx.insert(netIdx);
++        }
++        log() << "Loaded " << db::setting.extraGuideExpandNetIdx.size() << " nets from " << db::setting.extraGuideExpandNetsFile << std::endl;
++    }
++    if (vm.count("extraGuideExpand")) {
++        db::setting.extraGuideExpand = vm.at("extraGuideExpand").as<int>();
++    }
++    if (vm.count("extraGuideExpandAllIters")) {
++        db::setting.extraGuideExpandAllIters = vm.at("extraGuideExpandAllIters").as<bool>();
++    }
++    if (vm.count("extraRrrIters")) {
++        db::setting.extraRrrIters = vm.at("extraRrrIters").as<int>();
++    }
++    if (vm.count("extraRrrNetsFile")) {
++        db::setting.extraRrrNetsFile = vm.at("extraRrrNetsFile").as<std::string>();
++        std::ifstream in11(db::setting.extraRrrNetsFile);
++        if (!in11.good()) {
++            log() << "FATAL: cannot open extraRrrNetsFile " << db::setting.extraRrrNetsFile << std::endl;
++            std::abort();
++        }
++        int netIdx;
++        while (in11 >> netIdx) {
++            db::setting.extraRrrNetIdx.insert(netIdx);
++        }
++        log() << "Loaded " << db::setting.extraRrrNetIdx.size() << " nets from " << db::setting.extraRrrNetsFile << std::endl;
++    }
+     if (vm.count("rrrPriorityFromIter")) {
+         db::setting.rrrPriorityFromIter = vm.at("rrrPriorityFromIter").as<int>();
+     }
+@@ -355,6 +394,12 @@
+                 ("rrrNetRerouteCap", value<int>())
+                 ("rrrPriorityNetsFile", value<std::string>())
+                 ("rrrPriorityFromIter", value<int>())
++                ("dumpNetVioFile", value<std::string>())
++                ("extraGuideExpandNetsFile", value<std::string>())
++                ("extraGuideExpand", value<int>())
++                ("extraGuideExpandAllIters", value<bool>())
++                ("extraRrrIters", value<int>())
++                ("extraRrrNetsFile", value<std::string>())
+                 ("rrrPriorityByVioCost", value<double>())
+                 ("rrrPriorityByHistory", value<bool>())
+                 ("rrrPriorityRandomFrac", value<double>())
+diff -ruN /home/hadi/drcu/src_p8b/multi_net/Router.cpp /home/hadi/drcu/src_p11/multi_net/Router.cpp
+--- /home/hadi/drcu/src_p8b/multi_net/Router.cpp	2026-11-19 18:58:04.510358064 -0500
++++ /home/hadi/drcu/src_p11/multi_net/Router.cpp	2026-11-23 03:43:46.223687486 -0500
+@@ -67,13 +67,30 @@
+ void Router::run() {
+     utils::timer runTimer;
+     allNetStatus.resize(database.nets.size(), db::RouteStatus::FAIL_UNPROCESSED);
+-    for (iter = 0; iter < db::setting.rrrIterLimit; iter++) {
++    std::ofstream vioDump;  // Phase 11
++    if (!db::setting.dumpNetVioFile.empty()) {
++        vioDump.open(db::setting.dumpNetVioFile);
++        vioDump << "iter,netIdx,vioCost,nVioEdges\n";
++    }
++    for (iter = 0; iter < db::setting.rrrIterLimit + db::setting.extraRrrIters; iter++) {
+         log() << std::endl;
+         log() << "################################################################" << std::endl;
+         log() << "Start RRR iteration " << iter << std::endl;
+         log() << std::endl;
+         db::routeStat.clear();
+         vector<int> netsToRoute = getNetsToRoute();
++        if (vioDump.is_open() && iter > 0) {
++            for (int netIdx : netsToRoute) dumpNetVio(vioDump, iter, database.nets[netIdx]);
++        }
++        // Phase 11: extra RRR iterations reroute only listed nets (all violating nets if no list)
++        if (iter >= db::setting.rrrIterLimit && !db::setting.extraRrrNetIdx.empty()) {
++            vector<int> kept;
++            for (int netIdx : netsToRoute)
++                if (db::setting.extraRrrNetIdx.count(netIdx)) kept.push_back(netIdx);
++            log() << "Phase 11 extra RRR iteration " << iter << ": " << kept.size() << " of " << netsToRoute.size()
++                  << " violating nets are listed" << std::endl;
++            netsToRoute.swap(kept);
++        }
+         if (netsToRoute.empty()) {
+             if (db::setting.multiNetVerbose >= +db::VerboseLevelT::MIDDLE) {
+                 log() << "No net is identified for this iteration of RRR." << std::endl;
+@@ -93,7 +110,8 @@
+         database.statHistCost();
+         if (db::setting.rrrIterLimit > 1) {
+             double step = (1.0 - db::setting.rrrInitVioCostDiscount) / (db::setting.rrrIterLimit - 1);
+-            database.setUnitVioCost(db::setting.rrrInitVioCostDiscount + step * iter);
++            // Phase 11: extra iterations (iter >= rrrIterLimit) keep the full unit violation cost; normal iterations unchanged
++            database.setUnitVioCost(iter < db::setting.rrrIterLimit ? db::setting.rrrInitVioCostDiscount + step * iter : 1.0);
+         }
+         if (db::setting.multiNetVerbose >= +db::VerboseLevelT::MIDDLE) {
+             db::rrrIterSetting.print();
+@@ -106,6 +124,9 @@
+         if (iter == 0) {
+             database.logMemCensus();
+         }
++        if (vioDump.is_open() && iter == 0) {
++            database.writeRoutedGeomCSV(db::setting.outputFile + ".iter0.routedgeom.csv");
++        }
+         if (db::setting.microtest && iter == 0) {
+             // Snapshot committed geometry right after iter0's forced-concurrent wave,
+             // before iterations 1-3's rip-up-reroute can fix any collisions it caused --
+@@ -123,6 +144,12 @@
+             unfinish();
+         }
+     }
++    if (vioDump.is_open()) {  // Phase 11: nets still violating after the last iteration
++        for (auto& net : database.nets) {
++            if (UpdateDB::getNetVioCost(net) > 0) dumpNetVio(vioDump, -1, net);
++        }
++        vioDump.close();
++    }
+     if (db::setting.reportFinalUnresolvedNets) {
+         std::atomic<int> nUnresolved{0};
+         runJobsMT(database.nets.size(), [&](int netIdx) {
+@@ -145,6 +172,22 @@
+     utils::recordPhase(-1, "run_total", runTimer.elapsed());
+ }
+ 
++// Phase 11: read-only per-net violation summary (no routeGuideVios update)
++void Router::dumpNetVio(std::ofstream& out, int it, const db::Net& net) {
++    double cost = 0;
++    int nEdges = 0;
++    auto checkEdge = [&](const db::GridEdge& edge) {
++        double c = database.getEdgeVioCost(edge, net.idx, false);
++        cost += c;
++        if (c > 0) ++nEdges;
++    };
++    net.postOrderVisitGridTopo([&](std::shared_ptr<db::GridSteiner> node) {
++        if (node->parent) checkEdge({*node, *(node->parent)});
++        if (node->extWireSeg) checkEdge(*(node->extWireSeg));
++    });
++    out << it << ',' << net.idx << ',' << cost << ',' << nEdges << '\n';
++}
++
+ vector<int> Router::getNetsToRoute() {
+     vector<int> netsToRoute;
+     _netsCost.clear();
+diff -ruN /home/hadi/drcu/src_p8b/multi_net/Router.h /home/hadi/drcu/src_p11/multi_net/Router.h
+--- /home/hadi/drcu/src_p8b/multi_net/Router.h	2026-11-19 18:40:00.066122208 -0500
++++ /home/hadi/drcu/src_p11/multi_net/Router.h	2026-11-23 03:43:35.688594940 -0500
+@@ -1,3 +1,4 @@
++#include <fstream>
+ #pragma once
+ 
+ #include "db/Database.h"
+@@ -16,6 +17,7 @@
+     vector<float> netVioCost;     // Phase 8: violation cost from getNetsToRoute (before rip-up)
+ 
+     vector<int> getNetsToRoute();
++    void dumpNetVio(std::ofstream& out, int it, const db::Net& net);  // Phase 11
+     void ripup(const vector<int>& netsToRoute);
+     void skipReroute(vector<int>& netsToRoute);
+     bool rrrPriorityOn() const;
+diff -ruN /home/hadi/drcu/src_p8b/single_net/PreRoute.cpp /home/hadi/drcu/src_p11/single_net/PreRoute.cpp
+--- /home/hadi/drcu/src_p8b/single_net/PreRoute.cpp	2026-07-17 19:17:04.618869977 -0400
++++ /home/hadi/drcu/src_p11/single_net/PreRoute.cpp	2026-11-23 03:43:35.687594931 -0500
+@@ -56,10 +56,16 @@
+ }
+ 
+ db::RouteStatus PreRoute::runIterative() {
+-    db::RouteStatus status = run(db::rrrIterSetting.defaultGuideExpand);
++    int baseExpand = db::rrrIterSetting.defaultGuideExpand;
++    // Phase 11: listed nets get extra guide expansion (iteration 0 only unless extraGuideExpandAllIters)
++    if (db::setting.extraGuideExpand > 0 && (db::rrrIterSetting.iter == 0 || db::setting.extraGuideExpandAllIters) &&
++        db::setting.extraGuideExpandNetIdx.count(localNet.dbNet.idx)) {
++        baseExpand += db::setting.extraGuideExpand;
++    }
++    db::RouteStatus status = run(baseExpand);
+ 
+     int iter = 0;
+-    int numPitchForGuideExpand = db::rrrIterSetting.defaultGuideExpand;
++    int numPitchForGuideExpand = baseExpand;
+     utils::timer singleNetTimer;
+     while (status == +db::RouteStatus::FAIL_DETACHED_GUIDE && iter < db::setting.guideExpandIterLimit) {
+         iter++;

@@ -148,7 +148,38 @@ Comparisons use paired bootstrap confidence intervals: nets are resampled within
 every model. The success criterion was fixed beforehand: a neural model must beat the tuned GBDT on the same features
 with the 95% CI excluding 0 and at least 4 of 6 families positive.
 
-## 6. Models from earlier phases
+## 6. Phase 11 models: online prediction during routing (`scripts/p11_gbdt.py`, `scripts/p11_nn.py`)
+
+**Task.** At the start of Dr. CU's rip-up-and-reroute iteration 1, consider the nets the router is about to rip up.
+Rank them by how likely they are to still violate at iteration 2 (`y_in2`, primary) or after the last iteration
+(`y_unres`). Only ISPD-19 designs, leave-one-family-out (lofo19). The population is the rip-up set only (457k nets
+over 10 designs, 10-83 % positive per design).
+
+**Routing-time inputs** (`scripts/p11_routefeat.py`, from an instrumented router run whose output is bit-identical to
+the baseline). Known at the start of iteration 1:
+- own iteration-0 outcome: violation cost, number of violating edges, routed wirelength and via count, wirelength / pin
+  HPWL;
+- guide-overlap neighbours: how many are in the rip-up set (count, fraction, overlap-area-weighted fraction), and their
+  summed and maximum violation cost;
+- G-cell maps rebuilt from the iteration-0 routed wires (grid of 15 M2 pitches): others' track utilisation, fraction of
+  hot cells, excess over the layer's 90th percentile, density of violating nets' wires;
+- percentiles of these within the design's rip-up set, and the rip-up-set fraction of the design.
+
+**GBDT (LightGBM).** Same search space and nested tuning as section 4, without the residual-over-size option. Three
+input sets: `pre` (Phase 10's best pre-routing set: base + neighbour statistics, retrained on this task; the reference),
+`route` (pre + routing-time), `routeonly` (routing-time only).
+
+**Neural models.** The Phase 10 architectures of section 3 (MLP, GraphSAGE, GCN, GATv2) with the code unchanged.
+Message passing uses the full guide-overlap graph of each design (all nets, so a ripped-up net also sees neighbours that
+were not ripped up). Training seeds, early stopping, the tuning objective and test scores use rip-up-set nets only.
+Inputs: base + routing-time features (within-set percentiles are 0 outside the set) + a rip-up-set flag, with the
+neighbour statistics as a tuned option.
+
+**Protocol and criterion.** As in section 5, with the reference being the `pre` GBDT. The criterion was fixed in
+`results/phase11/PLAN.md`: routing-time inputs must beat the pre-routing GBDT with the paired 95 % CI excluding 0 and at
+least 4 of 6 families positive.
+
+## 7. Models from earlier phases
 
 | Phase | Models | Script |
 |---|---|---|

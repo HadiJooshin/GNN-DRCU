@@ -1,0 +1,28 @@
+/home/hadi/drcu/nnproj/scripts/p11_labels.py:86: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  out[["drv_n", "drv_short_n", "drv_area"]] = out[["drv_n", "drv_short_n", "drv_area"]].fillna(0)
+ispd18_test1: nets 3,152 | DRV records attributed 0, no net 546, unmatched names 0 | y_drv 0 | y_detour 319 | routed WL 0 for 0 nets | 0s
+ispd18_test10: nets 182,000 | DRV records attributed 8,825, no net 1,125, unmatched names 0 | y_drv 2,921 | y_detour 18,196 | routed WL 0 for 0 nets | 0s
+/home/hadi/drcu/nnproj/scripts/p11_labels.py:86: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  out[["drv_n", "drv_short_n", "drv_area"]] = out[["drv_n", "drv_short_n", "drv_area"]].fillna(0)
+ispd18_test2: nets 36,374 | DRV records attributed 0, no net 8,124, unmatched names 0 | y_drv 0 | y_detour 3,640 | routed WL 0 for 0 nets | 0s
+ispd18_test3: nets 36,576 | DRV records attributed 14,060, no net 16,988, unmatched names 0 | y_drv 8,380 | y_detour 3,660 | routed WL 0 for 0 nets | 0s
+ispd18_test4: nets 72,286 | DRV records attributed 1,198, no net 3,858, unmatched names 0 | y_drv 716 | y_detour 7,231 | routed WL 0 for 0 nets | 0s
+ispd18_test5: nets 72,258 | DRV records attributed 683, no net 5,374, unmatched names 0 | y_drv 516 | y_detour 7,296 | routed WL 0 for 0 nets | 0s
+ispd18_test6: nets 107,589 | DRV records attributed 984, no net 927, unmatched names 0 | y_drv 618 | y_detour 10,695 | routed WL 0 for 0 nets | 0s
+ispd18_test7: nets 179,703 | DRV records attributed 1,022, no net 14,233, unmatched names 0 | y_drv 645 | y_detour 17,855 | routed WL 0 for 0 nets | 0s
+ispd18_test8: nets 179,703 | DRV records attributed 1,034, no net 12,107, unmatched names 0 | y_drv 677 | y_detour 17,974 | routed WL 0 for 0 nets | 0s
+ispd18_test9: nets 178,858 | DRV records attributed 606, no net 4,764, unmatched names 0 | y_drv 393 | y_detour 17,975 | routed WL 0 for 0 nets | 0s
+/home/hadi/drcu/nnproj/scripts/p11_labels.py:86: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  out[["drv_n", "drv_short_n", "drv_area"]] = out[["drv_n", "drv_short_n", "drv_area"]].fillna(0)
+ispd19_test1: nets 3,152 | DRV records attributed 0, no net 0, unmatched names 0 | y_drv 0 | y_detour 319 | routed WL 0 for 0 nets | 0s
+ispd19_test10: nets 895,075 | DRV records attributed 51,500, no net 487, unmatched names 3987 | y_drv 38,445 | y_detour 89,513 | routed WL 0 for 0 nets | 40s
+ispd19_test2: nets 72,286 | DRV records attributed 16,359, no net 11, unmatched names 1428 | y_drv 9,116 | y_detour 7,231 | routed WL 0 for 0 nets | 0s
+/home/hadi/drcu/nnproj/scripts/p11_labels.py:86: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  out[["drv_n", "drv_short_n", "drv_area"]] = out[["drv_n", "drv_short_n", "drv_area"]].fillna(0)
+ispd19_test3: nets 8,638 | DRV records attributed 0, no net 0, unmatched names 0 | y_drv 0 | y_detour 867 | routed WL 0 for 0 nets | 0s
+ispd19_test4: nets 151,612 | DRV records attributed 5,398, no net 93, unmatched names 1 | y_drv 2,565 | y_detour 15,035 | routed WL 0 for 25 nets | 0s
+ispd19_test5: nets 29,416 | DRV records attributed 751, no net 785, unmatched names 0 | y_drv 578 | y_detour 2,908 | routed WL 0 for 8 nets | 0s
+ispd19_test6: nets 179,703 | DRV records attributed 13,427, no net 31, unmatched names 4 | y_drv 8,514 | y_detour 17,970 | routed WL 0 for 0 nets | 0s
+ispd19_test7: nets 358,560 | DRV records attributed 37,377, no net 254, unmatched names 20411 | y_drv 25,464 | y_detour 35,858 | routed WL 0 for 0 nets | 1s
+ispd19_test8: nets 537,417 | DRV records attributed 27,010, no net 312, unmatched names 2105 | y_drv 20,000 | y_detour 53,745 | routed WL 0 for 0 nets | 1s
+ispd19_test9: nets 895,074 | DRV records attributed 50,472, no net 432, unmatched names 3750 | y_drv 38,356 | y_detour 89,513 | routed WL 0 for 0 nets | 102s
