@@ -167,7 +167,16 @@ the baseline). Known at the start of iteration 1:
 
 **GBDT (LightGBM).** Same search space and nested tuning as section 4, without the residual-over-size option. Three
 input sets: `pre` (Phase 10's best pre-routing set: base + neighbour statistics, retrained on this task; the reference),
-`route` (pre + routing-time), `routeonly` (routing-time only).
+`route` (pre + routing-time), `routeonly` (routing-time only), and two sets with conflict-graph features added,
+`routecg` (route + cg) and `routeonlycg` (routeonly + cg).
+
+**Conflict-graph features (`scripts/p11_conflict.py`).** From a read-only router hook (`-dumpVioEdgesFile`, output
+byte-identical) that lists every violating routing edge of every ripped-up net at the start of RRR iteration 1, with
+its type (short, same-track spacing, wire/via on via, pin/obstacle, wrong-way, extension wire). Each edge is matched
+geometrically to the other nets' iteration-0 wires and vias within < 1 pitch, giving a net-to-net conflict graph
+(`data/<d>/conflict11.npz`). Per net: edge counts by type, conflict degree (and how many partners are also ripped up),
+the share of violation cost on pin/obstacle or wrong-way edges with no partner, the partners' violation cost, degree
+and size, plus within-set percentiles of four of them.
 
 **Neural models.** The Phase 10 architectures of section 3 (MLP, GraphSAGE, GCN, GATv2) with the code unchanged.
 Message passing uses the full guide-overlap graph of each design (all nets, so a ripped-up net also sees neighbours that
