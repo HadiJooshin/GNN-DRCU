@@ -160,3 +160,10 @@
   all significantly worse than the routing-time GBDT, all better than the pre-routing GBDT.
 - C: the memory watchdog killed 5 router runs on 2026-11-24 20:21-20:39 (another user's jobs; dirs kept as
   *_FAILED_watchdog); rerunning them 2026-11-25. Verdict after all 40 arms are scored.
+
+## 2026-11-25 Phase 11 C oracle stage: NO-GO for both levers (results/phase11/C_oracle.md)
+- 40/40 arms valid (5 rerun after watchdog kills). L1 guide margin k=2/4: oracle beats both random sets on 2/4 designs
+  only -> NO-GO. L2 extra RRR n=2: oracle beats extra iterations on all violating nets 4/4 (+0.36 %, less vertex-work),
+  but random lists from the unresolved nets do as well (-0.06 % vs random) -> NO-GO. No predicted-set runs.
+- Side observation: restricting extra iterations to nets violating at the end of the normal iterations is at least as
+  good as rerouting every violating net, and cheaper (router-only heuristic, no prediction needed).
