@@ -100,3 +100,16 @@ dev designs and (ii) beats BOTH random arms on >= 3 of 4, and (iii) its mean rel
 arms exceeds the mean relative |rs1 - rs2| (|ru1 - ru2|) spread. For L2 the oracle must additionally beat x2_all on score,
 or match it within the random spread at lower vertex-work (otherwise the list adds nothing over plain extra iterations).
 NO-GO -> the lever is dropped and reported; no predicted-set runs for it.
+
+## D. Router-only follow-up: frozen extra-iteration set (fixed 2026-11-25, before any D run on the 20 designs)
+
+From the C side observation. New default-off flag `-extraRrrFreeze 1` (src_p11d / build_p11d, patch
+results/phase11/drcu_p11d_freeze.patch): with `-extraRrrIters n` and no net list, the extra iterations reroute only the
+nets violating at the start of the first extra iteration. No prediction involved.
+Checks on ispd18_test5 before the sweep: flags off byte-identical to the baseline DEF; `-extraRrrIters 2` without the
+freeze byte-identical to the C run x2_all (build_p11).
+Arms on all 20 designs: x2_all (`-extraRrrIters 2`), x2_frz (`-extraRrrIters 2 -extraRrrFreeze 1`); baseline = dataset
+run (Phase 9 Innovus evaluation). Official Innovus score, all solutions valid.
+Success: x2_frz better than x2_all on >= 14 of 20 designs AND mean relative score change vs x2_all < 0. Reported also:
+two-sided sign test, x2_frz vs baseline, vertex-work. Otherwise the negative result is reported.
+The 4 dev designs were used to find the effect, so the 16 other designs are reported separately as the clean test.

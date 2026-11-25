@@ -1,0 +1,50 @@
+diff -ru src_p11/db/Setting.h src_p11d/db/Setting.h
+--- src_p11/db/Setting.h	2026-11-23 03:43:35.687594931 -0500
++++ src_p11d/db/Setting.h	2026-11-25 15:02:07.599738341 -0500
+@@ -130,6 +130,9 @@
+     // After the rrrIterLimit normal RRR iterations, up to extraRrrIters more iterations that reroute only the violating
+     // nets listed in extraRrrNetsFile (every violating net if no file is given). Unit violation cost stays at 1.
+     int extraRrrIters = 0;
++    // extraRrrFreeze (Phase 11 D): with no extraRrrNetsFile, the extra iterations reroute only the nets that are violating
++    // at the start of the first extra iteration (the set is frozen then; nets that become violating later are left alone).
++    bool extraRrrFreeze = false;
+     std::string extraRrrNetsFile;
+     std::unordered_set<int> extraRrrNetIdx;
+     double rrrPriorityByVioCost = 0;
+diff -ru src_p11/main.cpp src_p11d/main.cpp
+--- src_p11/main.cpp	2026-11-23 03:43:35.687594931 -0500
++++ src_p11d/main.cpp	2026-11-25 15:02:07.600738344 -0500
+@@ -181,6 +181,9 @@
+     if (vm.count("extraGuideExpandAllIters")) {
+         db::setting.extraGuideExpandAllIters = vm.at("extraGuideExpandAllIters").as<bool>();
+     }
++    if (vm.count("extraRrrFreeze")) {
++        db::setting.extraRrrFreeze = vm.at("extraRrrFreeze").as<bool>();
++    }
+     if (vm.count("extraRrrIters")) {
+         db::setting.extraRrrIters = vm.at("extraRrrIters").as<int>();
+     }
+@@ -399,6 +402,7 @@
+                 ("extraGuideExpand", value<int>())
+                 ("extraGuideExpandAllIters", value<bool>())
+                 ("extraRrrIters", value<int>())
++                ("extraRrrFreeze", value<bool>())
+                 ("extraRrrNetsFile", value<std::string>())
+                 ("rrrPriorityByVioCost", value<double>())
+                 ("rrrPriorityByHistory", value<bool>())
+diff -ru src_p11/multi_net/Router.cpp src_p11d/multi_net/Router.cpp
+--- src_p11/multi_net/Router.cpp	2026-11-23 03:43:46.223687486 -0500
++++ src_p11d/multi_net/Router.cpp	2026-11-25 15:02:07.600738344 -0500
+@@ -82,6 +82,12 @@
+         if (vioDump.is_open() && iter > 0) {
+             for (int netIdx : netsToRoute) dumpNetVio(vioDump, iter, database.nets[netIdx]);
+         }
++        // Phase 11 D: freeze the extra-iteration set to the nets violating when the normal iterations end
++        if (iter == db::setting.rrrIterLimit && db::setting.extraRrrFreeze && db::setting.extraRrrNetIdx.empty()) {
++            db::setting.extraRrrNetIdx.insert(netsToRoute.begin(), netsToRoute.end());
++            log() << "Phase 11 extraRrrFreeze: extra iterations limited to the " << netsToRoute.size()
++                  << " nets violating at iteration " << iter << std::endl;
++        }
+         // Phase 11: extra RRR iterations reroute only listed nets (all violating nets if no list)
+         if (iter >= db::setting.rrrIterLimit && !db::setting.extraRrrNetIdx.empty()) {
+             vector<int> kept;
