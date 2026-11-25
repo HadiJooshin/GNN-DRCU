@@ -1,0 +1,136 @@
+LAUNCH 2026-11-24T16:32:08-05:00
+START ispd19_test7 g2_drv 2026-11-24T16:32:08-05:00
+START ispd18_test5 g2_drv 2026-11-24T16:33:08-05:00
+ispd18_test5 g2_drv rc=0 peak=7G 2026-11-24T16:33:08-05:00 -> 2026-11-24T16:39:28-05:00
+START ispd18_test5 g2_rs1 2026-11-24T16:39:28-05:00
+ispd18_test5 g2_rs1 rc=0 peak=7G 2026-11-24T16:39:28-05:00 -> 2026-11-24T16:46:02-05:00
+START ispd18_test5 g2_rs2 2026-11-24T16:46:02-05:00
+ispd18_test5 g2_rs2 rc=0 peak=7G 2026-11-24T16:46:02-05:00 -> 2026-11-24T16:52:10-05:00
+START ispd18_test5 g4_drv 2026-11-24T16:52:10-05:00
+ispd18_test5 g4_drv rc=0 peak=7G 2026-11-24T16:52:10-05:00 -> 2026-11-24T16:58:13-05:00
+START ispd18_test5 g4_rs1 2026-11-24T16:58:13-05:00
+ispd18_test5 g4_rs1 rc=0 peak=6G 2026-11-24T16:58:13-05:00 -> 2026-11-24T17:04:08-05:00
+START ispd18_test5 g4_rs2 2026-11-24T17:04:08-05:00
+ispd18_test5 g4_rs2 rc=0 peak=7G 2026-11-24T17:04:08-05:00 -> 2026-11-24T17:09:55-05:00
+START ispd18_test5 x2_all 2026-11-24T17:09:55-05:00
+ispd18_test5 x2_all rc=0 peak=12G 2026-11-24T17:09:55-05:00 -> 2026-11-24T17:21:51-05:00
+START ispd18_test5 x2_drv 2026-11-24T17:21:51-05:00
+ispd18_test5 x2_drv rc=0 peak=11G 2026-11-24T17:21:51-05:00 -> 2026-11-24T17:32:09-05:00
+START ispd18_test5 x2_ru1 2026-11-24T17:32:09-05:00
+ispd19_test7 g2_drv rc=0 peak=20G 2026-11-24T16:32:08-05:00 -> 2026-11-24T17:40:20-05:00
+START ispd19_test7 g2_rs1 2026-11-24T17:40:21-05:00
+ispd18_test5 x2_ru1 rc=0 peak=12G 2026-11-24T17:32:09-05:00 -> 2026-11-24T17:42:07-05:00
+START ispd18_test5 x2_ru2 2026-11-24T17:42:07-05:00
+ispd18_test5 x2_ru2 rc=0 peak=12G 2026-11-24T17:42:07-05:00 -> 2026-11-24T17:53:18-05:00
+START ispd19_test4 g2_drv 2026-11-24T17:53:18-05:00
+ispd19_test4 g2_drv rc=0 peak=11G 2026-11-24T17:53:18-05:00 -> 2026-11-24T18:08:17-05:00
+START ispd19_test4 g2_rs1 2026-11-24T18:08:17-05:00
+ispd19_test4 g2_rs1 rc=0 peak=11G 2026-11-24T18:08:17-05:00 -> 2026-11-24T18:22:39-05:00
+START ispd19_test4 g2_rs2 2026-11-24T18:22:39-05:00
+ispd19_test4 g2_rs2 rc=0 peak=11G 2026-11-24T18:22:39-05:00 -> 2026-11-24T18:37:47-05:00
+START ispd19_test4 g4_drv 2026-11-24T18:37:47-05:00
+ispd19_test7 g2_rs1 rc=0 peak=20G 2026-11-24T17:40:21-05:00 -> 2026-11-24T18:50:21-05:00
+START ispd19_test7 g2_rs2 2026-11-24T18:50:22-05:00
+ispd19_test4 g4_drv rc=0 peak=11G 2026-11-24T18:37:47-05:00 -> 2026-11-24T18:52:18-05:00
+START ispd19_test4 g4_rs1 2026-11-24T18:52:18-05:00
+ispd19_test4 g4_rs1 rc=0 peak=11G 2026-11-24T18:52:18-05:00 -> 2026-11-24T19:05:28-05:00
+START ispd19_test4 g4_rs2 2026-11-24T19:05:28-05:00
+ispd19_test4 g4_rs2 rc=0 peak=10G 2026-11-24T19:05:28-05:00 -> 2026-11-24T19:20:51-05:00
+START ispd19_test4 x2_all 2026-11-24T19:20:51-05:00
+ispd19_test4 x2_all rc=0 peak=19G 2026-11-24T19:20:52-05:00 -> 2026-11-24T19:47:53-05:00
+START ispd19_test4 x2_drv 2026-11-24T19:47:53-05:00
+ispd19_test7 g2_rs2 rc=0 peak=20G 2026-11-24T18:50:22-05:00 -> 2026-11-24T19:57:25-05:00
+START ispd19_test7 g4_drv 2026-11-24T19:57:25-05:00
+ispd19_test4 x2_drv rc=0 peak=17G 2026-11-24T19:47:53-05:00 -> 2026-11-24T20:13:28-05:00
+START ispd19_test4 x2_ru1 2026-11-24T20:13:29-05:00
+WATCHDOG 2026-11-24T20:21:50-05:00 MemAvailable=19G: killing newest router run pid 3666861
+ispd19_test4 x2_ru1 rc=3 peak=9G 2026-11-24T20:13:29-05:00 -> 2026-11-24T20:21:53-05:00
+START ispd19_test4 x2_ru2 2026-11-24T20:21:53-05:00
+WATCHDOG 2026-11-24T20:28:10-05:00 MemAvailable=15G: killing newest router run pid 3692279
+ispd19_test4 x2_ru2 rc=3 peak=6G 2026-11-24T20:21:53-05:00 -> 2026-11-24T20:28:13-05:00
+START ispd18_test10 g2_drv 2026-11-24T20:28:13-05:00
+20:28:13 waiting for memory: avail=20G need=25G
+WATCHDOG 2026-11-24T20:30:30-05:00 MemAvailable=11G: killing newest router run pid 3636415
+ispd19_test7 g4_drv rc=3 peak=19G 2026-11-24T19:57:25-05:00 -> 2026-11-24T20:30:44-05:00
+START ispd19_test7 g4_rs1 2026-11-24T20:30:44-05:00
+20:30:44 waiting for memory: avail=32G need=36G
+20:35:44 waiting for memory: avail=21G need=36G
+WATCHDOG 2026-11-24T20:36:30-05:00 MemAvailable=17G: killing newest router run pid 3716512
+ispd18_test10 g2_drv rc=3 peak=10G 2026-11-24T20:33:13-05:00 -> 2026-11-24T20:36:33-05:00
+START ispd18_test10 g2_rs1 2026-11-24T20:36:33-05:00
+WATCHDOG 2026-11-24T20:39:10-05:00 MemAvailable=18G: killing newest router run pid 3725128
+ispd18_test10 g2_rs1 rc=3 peak=9G 2026-11-24T20:36:33-05:00 -> 2026-11-24T20:39:14-05:00
+START ispd18_test10 g2_rs2 2026-11-24T20:39:14-05:00
+20:40:44 waiting for memory: avail=18G need=36G
+ispd18_test10 g2_rs2 rc=0 peak=12G 2026-11-24T20:39:14-05:00 -> 2026-11-24T21:00:34-05:00
+START ispd18_test10 g4_drv 2026-11-24T21:00:34-05:00
+ispd18_test10 g4_drv rc=0 peak=11G 2026-11-24T21:00:34-05:00 -> 2026-11-24T21:21:37-05:00
+START ispd18_test10 g4_rs1 2026-11-24T21:21:37-05:00
+ispd18_test10 g4_rs1 rc=0 peak=11G 2026-11-24T21:21:37-05:00 -> 2026-11-24T21:42:48-05:00
+START ispd18_test10 g4_rs2 2026-11-24T21:42:49-05:00
+ispd19_test7 g4_rs1 rc=0 peak=20G 2026-11-24T20:45:44-05:00 -> 2026-11-24T21:51:33-05:00
+START ispd19_test7 g4_rs2 2026-11-24T21:51:33-05:00
+ispd18_test10 g4_rs2 rc=0 peak=11G 2026-11-24T21:42:49-05:00 -> 2026-11-24T22:04:03-05:00
+START ispd18_test10 x2_all 2026-11-24T22:04:04-05:00
+ispd18_test10 x2_all rc=0 peak=12G 2026-11-24T22:04:04-05:00 -> 2026-11-24T23:13:12-05:00
+START ispd18_test10 x2_drv 2026-11-24T23:13:13-05:00
+ispd19_test7 g4_rs2 rc=0 peak=20G 2026-11-24T21:51:33-05:00 -> 2026-11-24T23:22:14-05:00
+START ispd19_test7 x2_all 2026-11-24T23:22:15-05:00
+ispd18_test10 x2_drv rc=0 peak=11G 2026-11-24T23:13:13-05:00 -> 2026-11-25T00:06:59-05:00
+START ispd18_test10 x2_ru1 2026-11-25T00:06:59-05:00
+ispd18_test10 x2_ru1 rc=0 peak=12G 2026-11-25T00:06:59-05:00 -> 2026-11-25T01:01:56-05:00
+START ispd18_test10 x2_ru2 2026-11-25T01:01:57-05:00
+ispd19_test7 x2_all rc=0 peak=21G 2026-11-24T23:22:15-05:00 -> 2026-11-25T01:49:07-05:00
+START ispd19_test7 x2_drv 2026-11-25T01:49:07-05:00
+ispd18_test10 x2_ru2 rc=0 peak=12G 2026-11-25T01:01:57-05:00 -> 2026-11-25T02:03:32-05:00
+ispd19_test7 x2_drv rc=0 peak=23G 2026-11-25T01:49:08-05:00 -> 2026-11-25T03:42:59-05:00
+START ispd19_test7 x2_ru1 2026-11-25T03:43:00-05:00
+ispd19_test7 x2_ru1 rc=0 peak=22G 2026-11-25T03:43:00-05:00 -> 2026-11-25T05:14:31-05:00
+START ispd19_test7 x2_ru2 2026-11-25T05:14:32-05:00
+ispd19_test7 x2_ru2 rc=0 peak=21G 2026-11-25T05:14:32-05:00 -> 2026-11-25T06:41:11-05:00
+ALL DONE(first pass) 2026-11-25T06:41:12-05:00
+eval ispd18_test5 g2_drv rc=0 2026-11-25T06:42:01-05:00 -> 2026-11-25T06:42:21-05:00 Total Score | 98741630.30
+eval ispd18_test5 g2_rs1 rc=0 2026-11-25T06:42:21-05:00 -> 2026-11-25T06:42:42-05:00 Total Score | 98750946.25
+eval ispd18_test5 g2_rs2 rc=0 2026-11-25T06:42:42-05:00 -> 2026-11-25T06:43:00-05:00 Total Score | 98740038.23
+eval ispd18_test5 g4_drv rc=0 2026-11-25T06:43:00-05:00 -> 2026-11-25T06:43:21-05:00 Total Score | 98718883.86
+eval ispd18_test5 g4_rs1 rc=0 2026-11-25T06:43:21-05:00 -> 2026-11-25T06:43:41-05:00 Total Score | 98759464.13
+eval ispd18_test5 g4_rs2 rc=0 2026-11-25T06:43:41-05:00 -> 2026-11-25T06:44:02-05:00 Total Score | 98759319.92
+eval ispd18_test5 x2_all rc=0 2026-11-25T06:44:02-05:00 -> 2026-11-25T06:44:22-05:00 Total Score | 98740549.16
+eval ispd18_test5 x2_drv rc=0 2026-11-25T06:44:22-05:00 -> 2026-11-25T06:44:41-05:00 Total Score | 98736296.24
+eval ispd18_test5 x2_ru1 rc=0 2026-11-25T06:44:41-05:00 -> 2026-11-25T06:44:59-05:00 Total Score | 98739084.11
+eval ispd18_test5 x2_ru2 rc=0 2026-11-25T06:44:59-05:00 -> 2026-11-25T06:45:19-05:00 Total Score | 98743261.35
+eval ispd19_test4 g2_drv rc=0 2026-11-25T06:45:19-05:00 -> 2026-11-25T06:45:40-05:00 Total Score | 22331783.43
+eval ispd19_test4 g2_rs1 rc=0 2026-11-25T06:45:40-05:00 -> 2026-11-25T06:46:00-05:00 Total Score | 22738115.59
+eval ispd19_test4 g2_rs2 rc=0 2026-11-25T06:46:00-05:00 -> 2026-11-25T06:46:21-05:00 Total Score | 22852571.89
+eval ispd19_test4 g4_drv rc=0 2026-11-25T06:46:21-05:00 -> 2026-11-25T06:46:41-05:00 Total Score | 22493878.54
+eval ispd19_test4 g4_rs1 rc=0 2026-11-25T06:46:41-05:00 -> 2026-11-25T06:47:02-05:00 Total Score | 22740501.74
+eval ispd19_test4 g4_rs2 rc=0 2026-11-25T06:47:02-05:00 -> 2026-11-25T06:47:22-05:00 Total Score | 22285613.32
+eval ispd19_test4 x2_all rc=0 2026-11-25T06:47:22-05:00 -> 2026-11-25T06:47:43-05:00 Total Score | 21664720.43
+eval ispd19_test4 x2_drv rc=0 2026-11-25T06:47:43-05:00 -> 2026-11-25T06:48:03-05:00 Total Score | 21533427.28
+eval ispd19_test4 x2_ru1: missing /home/hadi/drcu/run/nn_p11/ispd19_test4/x2_ru1/ispd19_test4.solution.def
+eval ispd19_test4 x2_ru2: missing /home/hadi/drcu/run/nn_p11/ispd19_test4/x2_ru2/ispd19_test4.solution.def
+eval ispd18_test10 g2_drv: missing /home/hadi/drcu/run/nn_p11/ispd18_test10/g2_drv/ispd18_test10.solution.def
+eval ispd18_test10 g2_rs1: missing /home/hadi/drcu/run/nn_p11/ispd18_test10/g2_rs1/ispd18_test10.solution.def
+eval ispd18_test10 g2_rs2 rc=0 2026-11-25T06:48:03-05:00 -> 2026-11-25T06:48:44-05:00 Total Score | 49025944.26
+eval ispd18_test10 g4_drv rc=0 2026-11-25T06:48:44-05:00 -> 2026-11-25T06:49:29-05:00 Total Score | 49150216.64
+eval ispd18_test10 g4_rs1 rc=0 2026-11-25T06:49:29-05:00 -> 2026-11-25T06:50:14-05:00 Total Score | 49275782.96
+eval ispd18_test10 g4_rs2 rc=0 2026-11-25T06:50:14-05:00 -> 2026-11-25T06:50:59-05:00 Total Score | 49064589.78
+eval ispd18_test10 x2_all rc=0 2026-11-25T06:50:59-05:00 -> 2026-11-25T06:51:44-05:00 Total Score | 48736164.51
+eval ispd18_test10 x2_drv rc=0 2026-11-25T06:51:44-05:00 -> 2026-11-25T06:52:29-05:00 Total Score | 48594629.59
+eval ispd18_test10 x2_ru1 rc=0 2026-11-25T06:52:29-05:00 -> 2026-11-25T06:53:14-05:00 Total Score | 49075725.11
+eval ispd18_test10 x2_ru2 rc=0 2026-11-25T06:53:14-05:00 -> 2026-11-25T06:54:00-05:00 Total Score | 48627200.07
+eval ispd19_test7 g2_drv rc=0 2026-11-25T06:54:00-05:00 -> 2026-11-25T06:55:25-05:00 Total Score | 98744147.56
+eval ispd19_test7 g2_rs1 rc=0 2026-11-25T06:55:25-05:00 -> 2026-11-25T06:56:49-05:00 Total Score | 98764447.61
+eval ispd19_test7 g2_rs2 rc=0 2026-11-25T06:56:49-05:00 -> 2026-11-25T06:58:13-05:00 Total Score | 98803307.08
+eval ispd19_test7 g4_drv: missing /home/hadi/drcu/run/nn_p11/ispd19_test7/g4_drv/ispd19_test7.solution.def
+eval ispd19_test7 g4_rs1 rc=0 2026-11-25T06:58:13-05:00 -> 2026-11-25T06:59:37-05:00 Total Score | 98766392.21
+eval ispd19_test7 g4_rs2 rc=0 2026-11-25T06:59:37-05:00 -> 2026-11-25T07:01:03-05:00 Total Score | 98811240.45
+eval ispd19_test7 x2_all rc=0 2026-11-25T07:01:03-05:00 -> 2026-11-25T07:02:27-05:00 Total Score | 99144065.80
+eval ispd19_test7 x2_drv rc=0 2026-11-25T07:02:27-05:00 -> 2026-11-25T07:03:51-05:00 Total Score | 98618324.61
+eval ispd19_test7 x2_ru1 rc=0 2026-11-25T07:03:51-05:00 -> 2026-11-25T07:05:15-05:00 Total Score | 98733677.29
+eval ispd19_test7 x2_ru2 rc=0 2026-11-25T07:05:15-05:00 -> 2026-11-25T07:06:39-05:00 Total Score | 98929575.52
+EVAL DONE 2026-11-25T07:06:39-05:00
+RERUN of 5 watchdog-killed arms 2026-11-25T11:38:32-05:00
+LAUNCH 2026-11-25T11:38:32-05:00
+START ispd19_test7 g4_drv 2026-11-25T11:38:32-05:00
+START ispd19_test4 x2_ru1 2026-11-25T11:39:32-05:00

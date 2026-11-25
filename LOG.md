@@ -154,3 +154,9 @@
   y_unres: no gain (Δ -0.000 [-0.010, +0.011]).
 - Neural, routing-time inputs, guide-overlap graph, y_in2: GraphSAGE 0.665 (Δ vs gbdtT_route -0.009 [-0.014, -0.002]),
   GCN 0.663 (-0.010 [-0.016, -0.004]). Both beat the pre-routing GBDT but lose to the routing-time GBDT. GAT at F7, MLP started.
+
+## 2026-11-25 Phase 11: all four neural models done; C oracle runs (35/40 scored)
+- y_in2, vs gbdtT_route (0.673): GATv2 0.666 (-0.007 [-0.011, -0.001]), GraphSAGE -0.009, GCN -0.010, MLP -0.015;
+  all significantly worse than the routing-time GBDT, all better than the pre-routing GBDT.
+- C: the memory watchdog killed 5 router runs on 2026-11-24 20:21-20:39 (another user's jobs; dirs kept as
+  *_FAILED_watchdog); rerunning them 2026-11-25. Verdict after all 40 arms are scored.
