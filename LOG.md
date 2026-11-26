@@ -167,3 +167,8 @@
   but random lists from the unresolved nets do as well (-0.06 % vs random) -> NO-GO. No predicted-set runs.
 - Side observation: restricting extra iterations to nets violating at the end of the normal iterations is at least as
   good as rerouting every violating net, and cheaper (router-only heuristic, no prediction needed).
+
+## 2026-11-26 Phase 11 D: frozen extra-iteration set, 20 designs: criterion not met (results/phase11/D_freeze.md)
+- -extraRrrFreeze (src_p11d, flags-off byte-identical). x2_frz vs x2_all: 8 better / 6 worse / 6 identical (needed 14);
+  on the 16 non-dev designs 5/6/5, mean -0.018 %. The C observation does not generalize. 10 runs hit a /home disk-full
+  window on 2026-11-25 ~18:12 (not caused by these runs; dirs kept as *_FAILED_diskfull) and were rerun.

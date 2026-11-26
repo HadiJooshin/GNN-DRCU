@@ -1,0 +1,146 @@
+LAUNCH 2026-11-25T15:16:33-05:00
+START ispd19_test7 x2_frz 2026-11-25T15:16:33-05:00
+START ispd19_test6 x2_frz 2026-11-25T15:17:33-05:00
+START ispd19_test4 x2_frz 2026-11-25T15:18:33-05:00
+ispd19_test4 x2_frz rc=0 peak=19G 2026-11-25T15:18:33-05:00 -> 2026-11-25T15:50:04-05:00
+START ispd19_test2 x2_frz 2026-11-25T15:50:05-05:00
+ispd19_test6 x2_frz rc=0 peak=14G 2026-11-25T15:17:33-05:00 -> 2026-11-25T16:09:14-05:00
+START ispd19_test6 x2_all 2026-11-25T16:09:14-05:00
+ispd19_test2 x2_frz rc=0 peak=16G 2026-11-25T15:50:05-05:00 -> 2026-11-25T16:19:29-05:00
+START ispd19_test2 x2_all 2026-11-25T16:19:29-05:00
+ispd19_test2 x2_all rc=0 peak=18G 2026-11-25T16:19:29-05:00 -> 2026-11-25T16:52:51-05:00
+START ispd18_test7 x2_frz 2026-11-25T16:52:51-05:00
+ispd19_test6 x2_all rc=0 peak=13G 2026-11-25T16:09:14-05:00 -> 2026-11-25T17:05:49-05:00
+START ispd18_test10 x2_frz 2026-11-25T17:05:49-05:00
+ispd18_test7 x2_frz rc=0 peak=17G 2026-11-25T16:52:51-05:00 -> 2026-11-25T17:26:41-05:00
+START ispd18_test7 x2_all 2026-11-25T17:26:41-05:00
+ispd19_test7 x2_frz rc=0 peak=23G 2026-11-25T15:16:33-05:00 -> 2026-11-25T17:34:17-05:00
+START ispd19_test8 x2_frz 2026-11-25T17:34:18-05:00
+ispd18_test7 x2_all rc=0 peak=17G 2026-11-25T17:26:41-05:00 -> 2026-11-25T18:02:35-05:00
+START ispd18_test9 x2_frz 2026-11-25T18:02:35-05:00
+ispd18_test10 x2_frz rc=3 peak=12G 2026-11-25T17:05:49-05:00 -> 2026-11-25T18:12:23-05:00
+START ispd18_test8 x2_frz 2026-11-25T18:12:23-05:00
+mkdir: cannot create directory ‘/home/hadi/drcu/nnproj/results/phase11/runs/ispd18_test9/x2_frz’: No space left on device
+./run_p11.sh: line 37: /home/hadi/drcu/nnproj/results/phase11/runs/ispd18_test9/x2_frz/census.csv.gz: No such file or directory
+ispd18_test9 x2_frz rc=3 peak=G 2026-11-25T18:02:36-05:00 -> 2026-11-25T18:17:20-05:00
+START ispd18_test9 x2_all 2026-11-25T18:17:20-05:00
+mkdir: cannot create directory ‘/home/hadi/drcu/run/nn_p11/ispd18_test9/x2_all’: No space left on device
+./run_p11.sh: line 25: /home/hadi/drcu/run/nn_p11/ispd18_test9/x2_all/cmdline.txt: No such file or directory
+./run_p11.sh: line 26: /home/hadi/drcu/run/nn_p11/ispd18_test9/x2_all/binary.sha256: No such file or directory
+./run_p11.sh: line 28: /home/hadi/drcu/run/nn_p11/ispd18_test9/x2_all/ispd18_test9.log: No such file or directory
+grep: /home/hadi/drcu/run/nn_p11/ispd18_test9/x2_all/ispd18_test9.log: No such file or directory
+grep: /home/hadi/drcu/run/nn_p11/ispd18_test9/x2_all/ispd18_test9.log: No such file or directory
+grep: /home/hadi/drcu/run/nn_p11/ispd18_test9/x2_all/ispd18_test9.log: No such file or directory
+mkdir: cannot create directory ‘/home/hadi/drcu/nnproj/results/phase11/runs/ispd18_test9/x2_all’: No space left on device
+cut: /home/hadi/drcu/run/nn_p11/ispd18_test9/x2_all/binary.sha256: No such file or directory
+ispd18_test9 x2_all rc=3 peak=G 2026-11-25T18:17:21-05:00 -> 2026-11-25T18:17:21-05:00
+START ispd18_test4 x2_frz 2026-11-25T18:17:21-05:00
+mkdir: cannot create directory ‘/home/hadi/drcu/run/nn_p11/ispd18_test4/x2_frz’: No space left on device
+./run_p11.sh: line 25: /home/hadi/drcu/run/nn_p11/ispd18_test4/x2_frz/cmdline.txt: No such file or directory
+./run_p11.sh: line 26: /home/hadi/drcu/run/nn_p11/ispd18_test4/x2_frz/binary.sha256: No such file or directory
+./run_p11.sh: line 28: /home/hadi/drcu/run/nn_p11/ispd18_test4/x2_frz/ispd18_test4.log: No such file or directory
+grep: /home/hadi/drcu/run/nn_p11/ispd18_test4/x2_frz/ispd18_test4.log: No such file or directory
+grep: /home/hadi/drcu/run/nn_p11/ispd18_test4/x2_frz/ispd18_test4.log: No such file or directory
+grep: /home/hadi/drcu/run/nn_p11/ispd18_test4/x2_frz/ispd18_test4.log: No such file or directory
+mkdir: cannot create directory ‘/home/hadi/drcu/nnproj/results/phase11/runs/ispd18_test4/x2_frz’: No space left on device
+cut: /home/hadi/drcu/run/nn_p11/ispd18_test4/x2_frz/binary.sha256: No such file or directory
+ispd18_test4 x2_frz rc=3 peak=G 2026-11-25T18:17:21-05:00 -> 2026-11-25T18:17:21-05:00
+START ispd18_test4 x2_all 2026-11-25T18:17:21-05:00
+mkdir: cannot create directory ‘/home/hadi/drcu/run/nn_p1ispd18_test8 x2_frz rc=3 peak=17G 2026-11-25T18:12:23-05:00 -> 2026-11-25T18:34:44-05:00
+START ispd18_test8 x2_all 2026-11-25T18:34:44-05:00
+ispd18_test8 x2_all rc=0 peak=18G 2026-11-25T18:34:44-05:00 -> 2026-11-25T18:57:58-05:00
+START ispd18_test6 x2_frz 2026-11-25T18:57:59-05:00
+ispd18_test6 x2_frz rc=0 peak=6G 2026-11-25T18:57:59-05:00 -> 2026-11-25T19:06:45-05:00
+START ispd18_test6 x2_all 2026-11-25T19:06:45-05:00
+ispd18_test6 x2_all rc=0 peak=6G 2026-11-25T19:06:45-05:00 -> 2026-11-25T19:14:39-05:00
+START ispd18_test3 x2_frz 2026-11-25T19:14:39-05:00
+ispd18_test3 x2_frz rc=0 peak=3G 2026-11-25T19:14:39-05:00 -> 2026-11-25T19:18:44-05:00
+START ispd18_test3 x2_all 2026-11-25T19:18:44-05:00
+ispd18_test3 x2_all rc=0 peak=3G 2026-11-25T19:18:44-05:00 -> 2026-11-25T19:22:51-05:00
+START ispd19_test5 x2_frz 2026-11-25T19:22:51-05:00
+ispd19_test5 x2_frz rc=0 peak=2G 2026-11-25T19:22:51-05:00 -> 2026-11-25T19:26:35-05:00
+START ispd19_test5 x2_all 2026-11-25T19:26:35-05:00
+ispd19_test5 x2_all rc=0 peak=2G 2026-11-25T19:26:36-05:00 -> 2026-11-25T19:30:22-05:00
+START ispd18_test2 x2_frz 2026-11-25T19:30:22-05:00
+ispd18_test2 x2_frz rc=0 peak=2G 2026-11-25T19:30:22-05:00 -> 2026-11-25T19:31:56-05:00
+START ispd18_test2 x2_all 2026-11-25T19:31:56-05:00
+ispd18_test2 x2_all rc=0 peak=2G 2026-11-25T19:31:56-05:00 -> 2026-11-25T19:33:23-05:00
+START ispd19_test1 x2_frz 2026-11-25T19:33:23-05:00
+ispd19_test1 x2_frz rc=0 peak=1G 2026-11-25T19:33:23-05:00 -> 2026-11-25T19:36:14-05:00
+START ispd19_test1 x2_all 2026-11-25T19:36:14-05:00
+ispd19_test1 x2_all rc=0 peak=1G 2026-11-25T19:36:14-05:00 -> 2026-11-25T19:39:13-05:00
+ispd19_test8 x2_frz rc=3 peak=34G 2026-11-25T17:34:18-05:00 -> 2026-11-25T20:12:34-05:00
+START ispd19_test8 x2_all 2026-11-25T20:12:35-05:00
+ispd19_test8 x2_all rc=0 peak=33G 2026-11-25T20:12:35-05:00 -> 2026-11-25T22:49:04-05:00
+START ispd19_test9 x2_frz 2026-11-25T22:49:05-05:00
+ispd19_test9 x2_frz rc=0 peak=50G 2026-11-25T22:49:05-05:00 -> 2026-11-26T03:17:36-05:00
+START ispd19_test9 x2_all 2026-11-26T03:17:37-05:00
+ispd19_test9 x2_all rc=0 peak=49G 2026-11-26T03:17:37-05:00 -> 2026-11-26T07:22:50-05:00
+START ispd19_test10 x2_frz 2026-11-26T07:22:52-05:00
+RERUN LAUNCH 2026-11-26T10:59:23-05:00
+START(rerun) ispd18_test9 x2_frz 2026-11-26T10:59:23-05:00
+START(rerun) ispd18_test10 x2_frz 2026-11-26T11:00:23-05:00
+ispd18_test9 x2_frz rc=0 peak=11G 2026-11-26T10:59:23-05:00 -> 2026-11-26T11:14:56-05:00
+START(rerun) ispd18_test9 x2_all 2026-11-26T11:14:56-05:00
+ispd19_test10 x2_frz rc=0 peak=50G 2026-11-26T07:22:52-05:00 -> 2026-11-26T11:22:15-05:00
+START ispd19_test10 x2_all 2026-11-26T11:22:16-05:00
+ispd18_test9 x2_all rc=0 peak=11G 2026-11-26T11:14:56-05:00 -> 2026-11-26T11:31:04-05:00
+START(rerun) ispd18_test4 x2_frz 2026-11-26T11:31:05-05:00
+ispd18_test10 x2_frz rc=0 peak=12G 2026-11-26T11:00:23-05:00 -> 2026-11-26T11:47:39-05:00
+START(rerun) ispd18_test8 x2_frz 2026-11-26T11:47:39-05:00
+ispd18_test4 x2_frz rc=0 peak=12G 2026-11-26T11:31:05-05:00 -> 2026-11-26T11:49:40-05:00
+START(rerun) ispd18_test4 x2_all 2026-11-26T11:49:40-05:00
+ispd18_test4 x2_all rc=0 peak=12G 2026-11-26T11:49:40-05:00 -> 2026-11-26T12:07:09-05:00
+START(rerun) ispd19_test3 x2_frz 2026-11-26T12:07:09-05:00
+ispd19_test3 x2_frz rc=0 peak=1G 2026-11-26T12:07:09-05:00 -> 2026-11-26T12:07:48-05:00
+START(rerun) ispd19_test3 x2_all 2026-11-26T12:07:48-05:00
+ispd19_test3 x2_all rc=0 peak=1G 2026-11-26T12:07:48-05:00 -> 2026-11-26T12:08:30-05:00
+ispd18_test8 x2_frz rc=0 peak=17G 2026-11-26T11:47:39-05:00 -> 2026-11-26T12:09:45-05:00
+START(rerun) ispd18_test1 x2_frz 2026-11-26T12:09:46-05:00
+ispd18_test1 x2_frz rc=0 peak=0G 2026-11-26T12:09:46-05:00 -> 2026-11-26T12:09:53-05:00
+START(rerun) ispd18_test1 x2_all 2026-11-26T12:09:53-05:00
+ispd18_test1 x2_all rc=0 peak=0G 2026-11-26T12:09:53-05:00 -> 2026-11-26T12:09:59-05:00
+ispd19_test10 x2_all rc=0 peak=51G 2026-11-26T11:22:16-05:00 -> 2026-11-26T15:14:01-05:00
+ALL DONE 2026-11-26T15:14:02-05:00
+eval ispd18_test1 x2_all rc=0 2026-11-26T15:14:02-05:00 -> 2026-11-26T15:14:12-05:00 Total Score | 676046.50
+eval ispd18_test1 x2_frz rc=0 2026-11-26T15:14:12-05:00 -> 2026-11-26T15:14:23-05:00 Total Score | 676046.50
+eval ispd18_test2 x2_all rc=0 2026-11-26T15:14:23-05:00 -> 2026-11-26T15:14:35-05:00 Total Score | 11282716.38
+eval ispd18_test2 x2_frz rc=0 2026-11-26T15:14:35-05:00 -> 2026-11-26T15:14:47-05:00 Total Score | 11282716.38
+eval ispd18_test3 x2_all rc=0 2026-11-26T15:14:47-05:00 -> 2026-11-26T15:15:02-05:00 Total Score | 32438883.01
+eval ispd18_test3 x2_frz rc=0 2026-11-26T15:15:02-05:00 -> 2026-11-26T15:15:16-05:00 Total Score | 32464611.55
+eval ispd18_test4 x2_all rc=0 2026-11-26T15:15:16-05:00 -> 2026-11-26T15:15:36-05:00 Total Score | 57798870.66
+eval ispd18_test4 x2_frz rc=0 2026-11-26T15:15:36-05:00 -> 2026-11-26T15:15:57-05:00 Total Score | 57804801.11
+START(rerun) ispd19_test8 x2_frz 2026-11-26T15:16:00-05:00
+eval ispd18_test5 x2_frz rc=0 2026-11-26T15:15:57-05:00 -> 2026-11-26T15:16:17-05:00 Total Score | 98740549.16
+eval ispd18_test6 x2_all rc=0 2026-11-26T15:16:17-05:00 -> 2026-11-26T15:16:48-05:00 Total Score | 24572747.18
+eval ispd18_test6 x2_frz rc=0 2026-11-26T15:16:48-05:00 -> 2026-11-26T15:17:17-05:00 Total Score | 24572747.18
+eval ispd18_test7 x2_all rc=0 2026-11-26T15:17:17-05:00 -> 2026-11-26T15:17:58-05:00 Total Score | 205979161.80
+eval ispd18_test7 x2_frz rc=0 2026-11-26T15:17:58-05:00 -> 2026-11-26T15:18:39-05:00 Total Score | 205977419.36
+eval ispd18_test8 x2_all rc=0 2026-11-26T15:18:39-05:00 -> 2026-11-26T15:19:19-05:00 Total Score | 205082556.92
+eval ispd18_test8 x2_frz rc=0 2026-11-26T15:19:19-05:00 -> 2026-11-26T15:20:00-05:00 Total Score | 205082556.92
+eval ispd18_test9 x2_all rc=0 2026-11-26T15:20:00-05:00 -> 2026-11-26T15:20:41-05:00 Total Score | 39616220.53
+eval ispd18_test9 x2_frz rc=0 2026-11-26T15:20:41-05:00 -> 2026-11-26T15:21:22-05:00 Total Score | 39616220.53
+eval ispd18_test10 x2_frz rc=0 2026-11-26T15:21:22-05:00 -> 2026-11-26T15:22:07-05:00 Total Score | 48506067.44
+eval ispd19_test1 x2_all rc=0 2026-11-26T15:22:07-05:00 -> 2026-11-26T15:22:17-05:00 Total Score | 494251.08
+eval ispd19_test1 x2_frz rc=0 2026-11-26T15:22:17-05:00 -> 2026-11-26T15:22:28-05:00 Total Score | 494593.97
+eval ispd19_test2 x2_all rc=0 2026-11-26T15:22:28-05:00 -> 2026-11-26T15:22:50-05:00 Total Score | 21730968.02
+eval ispd19_test2 x2_frz rc=0 2026-11-26T15:22:50-05:00 -> 2026-11-26T15:23:12-05:00 Total Score | 21656060.61
+eval ispd19_test3 x2_all rc=0 2026-11-26T15:23:12-05:00 -> 2026-11-26T15:23:23-05:00 Total Score | 714961.31
+eval ispd19_test3 x2_frz rc=0 2026-11-26T15:23:23-05:00 -> 2026-11-26T15:23:33-05:00 Total Score | 715027.78
+eval ispd19_test4 x2_frz rc=0 2026-11-26T15:23:33-05:00 -> 2026-11-26T15:23:55-05:00 Total Score | 21387849.43
+eval ispd19_test5 x2_all rc=0 2026-11-26T15:23:55-05:00 -> 2026-11-26T15:24:06-05:00 Total Score | 4382304.13
+eval ispd19_test5 x2_frz rc=0 2026-11-26T15:24:06-05:00 -> 2026-11-26T15:24:18-05:00 Total Score | 4381387.87
+eval ispd19_test6 x2_all rc=0 2026-11-26T15:24:18-05:00 -> 2026-11-26T15:25:01-05:00 Total Score | 46189366.97
+eval ispd19_test6 x2_frz rc=0 2026-11-26T15:25:01-05:00 -> 2026-11-26T15:25:46-05:00 Total Score | 46156244.48
+eval ispd19_test7 x2_frz rc=0 2026-11-26T15:25:46-05:00 -> 2026-11-26T15:27:12-05:00 Total Score | 99078612.80
+eval ispd19_test8 x2_all rc=0 2026-11-26T15:27:12-05:00 -> 2026-11-26T15:29:20-05:00 Total Score | 136691293.25
+eval ispd19_test8 x2_frz: missing /home/hadi/drcu/run/nn_p11/ispd19_test8/x2_frz/ispd19_test8.solution.def
+eval ispd19_test9 x2_all rc=0 2026-11-26T15:29:20-05:00 -> 2026-11-26T15:32:49-05:00 Total Score | 211621418.46
+eval ispd19_test9 x2_frz rc=0 2026-11-26T15:32:49-05:00 -> 2026-11-26T15:36:17-05:00 Total Score | 211694653.53
+eval ispd19_test10 x2_all rc=0 2026-11-26T15:36:17-05:00 -> 2026-11-26T15:39:50-05:00 Total Score | 211685476.62
+eval ispd19_test10 x2_frz rc=0 2026-11-26T15:39:50-05:00 -> 2026-11-26T15:43:25-05:00 Total Score | 211714059.57
+EVAL DONE 2026-11-26T15:43:25-05:00
+ispd19_test8 x2_frz rc=0 peak=34G 2026-11-26T15:16:00-05:00 -> 2026-11-26T17:42:31-05:00
+RERUN ROUTER DONE 2026-11-26T17:42:31-05:00
+eval ispd19_test8 x2_frz rc=0 2026-11-26T17:42:31-05:00 -> 2026-11-26T17:44:47-05:00 Total Score | 136595155.34
+RERUN EVAL DONE 2026-11-26T17:44:47-05:00
