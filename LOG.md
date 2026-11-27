@@ -172,3 +172,14 @@
 - -extraRrrFreeze (src_p11d, flags-off byte-identical). x2_frz vs x2_all: 8 better / 6 worse / 6 identical (needed 14);
   on the 16 non-dev designs 5/6/5, mean -0.018 %. The C observation does not generalize. 10 runs hit a /home disk-full
   window on 2026-11-25 ~18:12 (not caused by these runs; dirs kept as *_FAILED_diskfull) and were rerun.
+
+## 2026-11-27 Phase 12: model-LAST within RRR rounds on 20 designs: criterion not met (results/phase12/REPORT.md)
+- Plan and criterion fixed before the runs (results/phase12/PLAN.md, commit 511ed21). build_p8b `-rrrPriorityLast 1`;
+  arms model top-K (K = y_persist12 positives; ISPD-19 phase5 lofo19, ISPD-18 phase4 lofo18 gbdt_nbr_res), size
+  top-K, random fraction of violating nets (2 seeds); baseline reused (byte-identical); official Innovus score.
+  80 runs, all valid, no watchdog kills.
+- model-LAST < baseline 8/20 (needed 14), < both random 11/20 (needed 12), gain over random +1.09 % > spread 0.21 %
+  (only because random-LAST is harmful on ispd18_test10 and ispd19_test4). Size-LAST is as good (11/20, mean −0.23 %).
+  Dev designs: test3 +0.005 %, test4 −0.69 %, test5 +0.58 %.
+- List-independent effect: LAST with large nets roughly halves the router's unresolved count on ispd19_test6–10
+  (test9 39,938 → ~20.7 k vs ~33.1 k random), but the official score moves only −0.3 to −0.9 %.
