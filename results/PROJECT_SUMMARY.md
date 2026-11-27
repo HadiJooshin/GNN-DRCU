@@ -1,6 +1,7 @@
 # Predicting routing-critical nets in Dr. CU 2.0: results and analysis, Phases 0–11
 
-This file collects every phase's question, setup, result and analysis, together with the structure of every model
+This is the short version; the full report with every table and the detailed analysis is
+[PROJECT_REPORT.md](PROJECT_REPORT.md). This file collects every phase's question, setup, result and analysis, together with the structure of every model
 used, for presentations. Each phase ends with a **Takeaway** line that can serve as a slide headline. The detailed
 reports are linked in the file index at the end.
 
