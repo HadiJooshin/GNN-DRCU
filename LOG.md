@@ -190,3 +190,6 @@
   results/cleanup_2026-12-02_deleted_files.tsv.gz. Kept: logs, census CSVs, netvio/vioedges, input lists, summaries,
   all Innovus reports (run/nn_p*_eval), code, results/, data/. p11c/p11d/p12 reports regenerate with identical tables.
   Deleted solutions can be reproduced only by rerunning the router (deterministic).
+- Same day, at the user's request: deleted the July pre-project runs (run/run0710–run0723_d10, run/d4_gpu_offload;
+  D0–D10): 3,347 files, 83.5 GB, list in results/cleanup_2026-12-02_july_deleted_files.tsv.gz. Kept their 61 small
+  report files (Innovus .rpt, d0–d2 reports, logs, cmdlines). Code in run/*.py untouched.
