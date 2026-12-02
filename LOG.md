@@ -183,3 +183,10 @@
   Dev designs: test3 +0.005 %, test4 −0.69 %, test5 +0.58 %.
 - List-independent effect: LAST with large nets roughly halves the router's unresolved count on ispd19_test6–10
   (test9 39,938 → ~20.7 k vs ~33.1 k random), but the official score moves only −0.3 to −0.9 %.
+
+## 2026-12-02 Disk cleanup (user request)
+- Deleted the bulky router outputs in run/nn_v1, nn_p6–p9, nn_p11, nn_p12: guides CSVs, solution DEFs, routed-geometry
+  CSVs (final and iteration 0), Phase 6 guide/history maps. 1,419 files, 556.7 GB; list with sizes in
+  results/cleanup_2026-12-02_deleted_files.tsv.gz. Kept: logs, census CSVs, netvio/vioedges, input lists, summaries,
+  all Innovus reports (run/nn_p*_eval), code, results/, data/. p11c/p11d/p12 reports regenerate with identical tables.
+  Deleted solutions can be reproduced only by rerunning the router (deterministic).
